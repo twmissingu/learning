@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第8课：投资者退出机制</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f5f5f5; color: #333; line-height: 1.8; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+h1 { font-size: 1.6rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+.subtitle { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+h2 { font-size: 1.25rem; color: #16213e; margin: 2rem 0 1rem; padding-left: 0.5rem; border-left: 4px solid #e94560; }
+.core-question { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; font-size: 1.1rem; }
+.core-question strong { display: block; font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.3rem; }
+.key-point { background: #e8f4f8; border-left: 4px solid #2196F3; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.warning { background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.success { background: #e8f5e9; border-left: 4px solid #4caf50; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.quiz { background: #f3e5f5; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.quiz summary { cursor: pointer; font-weight: 700; color: #7b1fa2; }
+.quiz .answer { margin-top: 0.8rem; color: #444; }
+table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+th, td { border: 1px solid #ddd; padding: 0.6rem 0.8rem; text-align: left; font-size: 0.9rem; }
+th { background: #16213e; color: #fff; }
+tr:nth-child(even) { background: #f9f9f9; }
+p { margin-bottom: 1rem; }
+ul, ol { margin: 0.8rem 0 1rem 1.5rem; }
+li { margin-bottom: 0.4rem; }
+.nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+.nav a { color: #e94560; text-decoration: none; font-weight: 600; }
+.nav a:hover { text-decoration: underline; }
+.source { color: #999; font-size: 0.8rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; }
+.case-study { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+.case-study h3 { color: #e94560; font-size: 1.1rem; margin-bottom: 0.8rem; }
+.danger { background: #ffebee; border-left: 4px solid #f44336; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.flow-diagram { background: #1a1a2e; color: #a0e7e5; border-radius: 8px; padding: 1.5rem; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; margin: 1.2rem 0; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>第8课：投资者退出机制</h1>
+<p class="subtitle">IPO退出、并购、回购、清算——投资者怎么把股权变成现金？</p>
+
+<div class="core-question">
+<strong>🎯 核心问题</strong>
+投资者投了钱、拿了股权，最终怎么把股权变成现金？不同退出方式对各方的影响是什么？为什么退出机制如此重要？
+</div>
+
+<h2>1. 为什么退出机制如此重要？</h2>
+
+<div class="key-point">
+<strong>核心逻辑：</strong>VC/PE的投资回报只有在<strong>退出时</strong>才能实现。股权不是现金——只有卖出去，才能拿到钱。退出机制决定了投资者的最终收益，也决定了整个投资链条是否能运转下去。
+</div>
+
+<p>一个简化的VC回报模型：</p>
+<ul>
+<li>基金规模：10亿</li>
+<li>投资10个项目，每个1亿</li>
+<li>预期：7个失败，2个持平，1个成为独角兽</li>
+<li>那1个独角兽的回报必须覆盖所有损失并产生利润</li>
+<li>如果退出渠道不畅，整个模型崩塌</li>
+</ul>
+
+<h2>2. 四种主要退出方式</h2>
+
+<div class="flow-diagram">
+┌───────────────────────────────────────────────────────────────┐
+│                    投资者退出方式全景                           │
+├───────────────────────────────────────────────────────────────┤
+│                                                               │
+│  ┌─────────┐   ┌─────────┐   ┌─────────┐   ┌─────────┐     │
+│  │ IPO退出  │   │ 并购退出 │   │ 回购退出 │   │ 清算退出 │     │
+│  └─────────┘   └─────────┘   └─────────┘   └─────────┘     │
+│       │              │              │              │           │
+│    最优选择      次优选择       下策选择       最差结果        │
+│   回报最高      回报较高       回报有限       可能亏损        │
+│                                                               │
+│  适用条件：     适用条件：     适用条件：     适用条件：        │
+│  企业成功上市   企业被收购     企业未达标     企业失败          │
+│                                                               │
+└───────────────────────────────────────────────────────────────┘
+</div>
+
+<h2>3. IPO退出：最优选择</h2>
+
+<p>IPO是投资者最理想的退出方式。</p>
+
+<table>
+<tr><th>维度</th><th>说明</th></tr>
+<tr><td>回报倍数</td><td>通常5-50倍（取决于入股价格和上市后股价）</td></tr>
+<tr><td>流动性</td><td>上市后可以在二级市场自由买卖</td></tr>
+<tr><td>估值</td><td>公开市场估值通常高于私募市场</td></tr>
+<tr><td>品牌效应</td><td>"XX投资的公司上市了"是最好的PR</td></tr>
+</table>
+
+<div class="warning">
+<strong>⚠️ IPO退出的限制：</strong>
+<ul>
+<li><strong>锁定期：</strong>A股IPO后，原有股东有12-36个月锁定期，不能立即卖出</li>
+<li><strong>减持规则：</strong>大股东减持有严格限制（提前公告、比例限制等）</li>
+<li><strong>市场风险：</strong>锁定期结束后股价可能已经下跌</li>
+</ul>
+</div>
+
+<h2>4. 并购退出：次优选择</h2>
+
+<p>企业被另一家公司收购，投资者通过出售股份退出。</p>
+
+<div class="case-study">
+<h3>📊 并购退出的两种形式</h3>
+<table>
+<tr><th>形式</th><th>逻辑</th><th>投资者收益</th></tr>
+<tr><td>现金收购</td><td>收购方用现金买下目标公司全部股份</td><td>确定性高，直接拿现金</td></tr>
+<tr><td>换股收购</td><td>收购方用自己的股份交换目标公司股份</td><td>不确定性高，取决于收购方股价</td></tr>
+</table>
+</div>
+
+<div class="key-point">
+<strong>并购退出 vs IPO退出：</strong>
+<ul>
+<li><strong>并购：</strong>确定性高、时间短、但估值通常低于IPO</li>
+<li><strong>IPO：</strong>估值高、流动性好、但时间长、不确定性大</li>
+</ul>
+<p>很多企业选择"先并购买掉"而不是"等IPO"，因为并购更快、更确定。</p>
+</div>
+
+<h2>5. 回购退出：下策选择</h2>
+
+<p>创始团队或企业按约定价格回购投资者股份。</p>
+
+<div class="danger">
+<strong>🚨 回购退出的信号：</strong>回购通常意味着企业<strong>没有达到预期目标</strong>——没能上市，也没能被收购。投资者行使回购权，拿回本金（或本金+利息），但回报远低于IPO或并购。
+</div>
+
+<p>回购的触发条件：</p>
+<ul>
+<li>Term Sheet中的回购条款到期（通常3-5年）</li>
+<li>企业未在约定期限内上市</li>
+<li>业绩未达对赌目标</li>
+</ul>
+
+<h2>6. 清算退出：最差结果</h2>
+
+<p>企业终止经营，变卖资产分配给股东和债权人。</p>
+
+<div class="key-point">
+<strong>清算的分配顺序：</strong>
+<ol>
+<li><strong>债权人：</strong>先拿回欠款</li>
+<li><strong>优先股股东：</strong>按优先清算权拿回投资额</li>
+<li><strong>普通股股东：</strong>拿剩余部分（如果有的话）</li>
+</ol>
+<p>大多数情况下，清算意味着投资者亏损。</p>
+</div>
+
+<h2>7. 退出方式对比</h2>
+
+<table>
+<tr><th>维度</th><th>IPO退出</th><th>并购退出</th><th>回购退出</th><th>清算退出</th></tr>
+<tr><td>回报倍数</td><td>5-50x</td><td>2-10x</td><td>1-1.5x</td><td>0-0.5x</td></tr>
+<tr><td>确定性</td><td>中（取决于市场）</td><td>高</td><td>高</td><td>高</td></tr>
+<tr><td>时间</td><td>长（锁定期）</td><td>中</td><td>短</td><td>长</td></tr>
+<tr><td>对创始人影响</td><td>保持控制权</td><td>可能失去控制权</td><td>财务压力大</td><td>公司终止</td></tr>
+<tr><td>对投资者信号</td><td>成功</td><td>较好</td><td>未达预期</td><td>失败</td></tr>
+</table>
+
+<h2>8. 退出机制对中国结算的意义</h2>
+
+<div class="key-point">
+<strong>业务关联：</strong>
+<ul>
+<li><strong>IPO退出：</strong>涉及新股登记、锁定期管理、减持结算</li>
+<li><strong>并购退出：</strong>涉及要约收购结算、换股登记</li>
+<li><strong>大宗交易：</strong>VC/PE通过大宗交易减持，涉及大宗交易结算</li>
+</ul>
+<p>投资者的退出动作最终都要通过中国结算的登记结算系统完成。</p>
+</div>
+
+<h2>🔍 自检一下</h2>
+
+<details class="quiz">
+<summary>问题1：为什么IPO是投资者最理想的退出方式？</summary>
+<div class="answer">IPO提供最高的估值（公开市场通常高于私募市场）、最好的流动性（二级市场自由买卖）、最强的品牌效应。但有锁定期限制（12-36个月）。</div>
+</details>
+
+<details class="quiz">
+<summary>问题2：回购退出通常意味着什么？</summary>
+<div class="answer">意味着企业没有达到预期目标——没能上市，也没能被收购。投资者行使回购权拿回本金，但回报远低于IPO或并购。是下策选择。</div>
+</details>
+
+<details class="quiz">
+<summary>问题3：清算时资金的分配顺序是什么？</summary>
+<div class="answer">债权人先拿回欠款 → 优先股股东按优先清算权拿回投资额 → 普通股股东拿剩余部分。大多数情况下清算意味着投资者亏损。</div>
+</details>
+
+<div class="nav">
+<a href="0007-post-ipo-refinance.html">← 上一课：上市后再融资</a>
+<a href="0009-case-study.html">下一课：综合案例复盘 →</a>
+</div>
+
+<div class="source">来源：《私募股权投资》Josh Lerner、清科研究中心退出报告</div>
+</div>
+</body>
+</html>

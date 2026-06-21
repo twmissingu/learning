@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第七课：经济周期与资产配置</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .allocation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .allocation-grid { grid-template-columns: repeat(2, 1fr); } }
+  .allocation-box { text-align: center; padding: 1rem; border-radius: 8px; color: white; }
+  .allocation-box.best { background: #28a745; }
+  .allocation-box.good { background: #17a2b8; }
+  .allocation-box.neutral { background: #6c757d; }
+  .allocation-box.bad { background: #dc3545; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第七课：经济周期与资产配置</h1>
+<p class="subtitle">什么周期买什么资产 ｜ 学习时间：约35分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+学会根据经济周期阶段调整资产配置，掌握"美林时钟"的实战应用，建立动态配置的思维框架。
+</div>
+
+<h2>一、美林投资时钟</h2>
+
+<p>美林证券在2004年提出了一个经典框架：根据<strong>经济增长</strong>和<strong>通胀</strong>两个维度，把经济周期分为四个阶段，每个阶段有对应的最优资产。</p>
+
+<div class="flow-diagram">
+                    经济增长 ↑
+                        │
+         复苏           │          过热
+      (GDP↑ CPI↓)      │      (GDP↑ CPI↑)
+         股票           │         大宗商品
+                        │
+  ─────────────────────┼──────────────────────
+                        │
+         衰退           │          滞胀
+      (GDP↓ CPI↓)      │      (GDP↓ CPI↑)
+         债券           │          现金
+                        │
+                    经济增长 ↓
+</div>
+
+<h2>二、四个阶段的资产配置</h2>
+
+<h3>阶段一：复苏期（GDP↑ CPI↓）</h3>
+
+<div class="allocation-grid">
+<div class="allocation-box best">股票 ★★★</div>
+<div class="allocation-box good">债券 ★★</div>
+<div class="allocation-box neutral">大宗商品 ★</div>
+<div class="allocation-box bad">现金 ★</div>
+</div>
+
+<div class="card-grid">
+<div class="card">
+<h4>经济特征</h4>
+<ul>
+<li>经济触底回升</li>
+<li>通胀仍在低位</li>
+<li>央行维持宽松</li>
+<li>企业盈利改善</li>
+</ul>
+</div>
+<div class="card">
+<h4>最佳资产</h4>
+<ul>
+<li><strong>股票：</strong>表现最好，成长股领涨</li>
+<li><strong>行业：</strong>科技、消费、金融</li>
+<li><strong>策略：</strong>积极加仓，拥抱风险</li>
+</ul>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>复苏期信号：</strong>PMI重回50以上、社融增加、央行仍在降息、企业盈利触底回升。<br><br>
+<strong>操作：</strong>逐步加仓股票，减少现金和短债。
+</div>
+
+<h3>阶段二：过热期（GDP↑ CPI↑）</h3>
+
+<div class="allocation-grid">
+<div class="allocation-box bad">股票 ★★</div>
+<div class="allocation-box bad">债券 ★</div>
+<div class="allocation-box best">大宗商品 ★★★</div>
+<div class="allocation-box neutral">现金 ★★</div>
+</div>
+
+<div class="card-grid">
+<div class="card">
+<h4>经济特征</h4>
+<ul>
+<li>经济增速高位</li>
+<li>通胀开始上升</li>
+<li>央行开始收紧</li>
+<li>需求旺盛</li>
+</ul>
+</div>
+<div class="card">
+<h4>最佳资产</h4>
+<ul>
+<li><strong>大宗商品：</strong>表现最好</li>
+<li><strong>行业：</strong>能源、有色、农业</li>
+<li><strong>策略：</strong>减少股票久期，增配实物资产</li>
+</ul>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>过热期信号：</strong>CPI持续上升、央行开始加息、商品价格大涨、工资上涨压力。<br><br>
+<strong>操作：</strong>减少成长股，增配周期股和大宗商品，开始增加现金。
+</div>
+
+<h3>阶段三：滞胀期（GDP↓ CPI↑）</h3>
+
+<div class="allocation-grid">
+<div class="allocation-box bad">股票 ★</div>
+<div class="allocation-box neutral">债券 ★★</div>
+<div class="allocation-box bad">大宗商品 ★</div>
+<div class="allocation-box best">现金 ★★★</div>
+</div>
+
+<div class="card-grid">
+<div class="card">
+<h4>经济特征</h4>
+<ul>
+<li>经济开始放缓</li>
+<li>通胀仍在高位</li>
+<li>央行左右为难</li>
+<li>企业成本上升</li>
+</ul>
+</div>
+<div class="card">
+<h4>最佳资产</h4>
+<ul>
+<li><strong>现金：</strong>表现最好</li>
+<li><strong>避险：</strong>黄金、防御性股票</li>
+<li><strong>策略：</strong>防守为主，降低风险敞口</li>
+</ul>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>滞胀期信号：</strong>GDP增速下滑但CPI仍高、企业利润下降、央行不敢轻易降息。<br><br>
+<strong>操作：</strong>大幅减仓股票，增加现金和短债，持有少量黄金对冲。
+</div>
+
+<div class="warning">
+<strong>滞胀是最难投资的阶段</strong>
+经济差（股票跌）+ 通胀高（现金贬值）= 左右为难。历史上滞胀期通常较短（6-12个月），但杀伤力大。
+</div>
+
+<h3>阶段四：衰退期（GDP↓ CPI↓）</h3>
+
+<div class="allocation-grid">
+<div class="allocation-box bad">股票 ★</div>
+<div class="allocation-box best">债券 ★★★</div>
+<div class="allocation-box bad">大宗商品 ★</div>
+<div class="allocation-box good">现金 ★★</div>
+</div>
+
+<div class="card-grid">
+<div class="card">
+<h4>经济特征</h4>
+<ul>
+<li>经济明显放缓</li>
+<li>通胀回落</li>
+<li>央行大幅降息</li>
+<li>企业裁员</li>
+</ul>
+</div>
+<div class="card">
+<h4>最佳资产</h4>
+<ul>
+<li><strong>债券：</strong>表现最好（利率下降）</li>
+<li><strong>行业：</strong>防御性行业（医药、公用事业）</li>
+<li><strong>策略：</strong>持有债券等待复苏信号</li>
+</ul>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>衰退期信号：</strong>GDP负增长或大幅下滑、PMI持续<50、央行连续降息。<br><br>
+<strong>操作：</strong>重仓债券，减少股票，等待复苏信号再加仓。
+</div>
+
+<h2>三、美林时钟的局限性</h2>
+
+<div class="warning">
+<strong>不要机械套用</strong>
+<ol>
+<li><strong>周期不按教科书走：</strong>可能跳过某个阶段，或在某个阶段停留很久</li>
+<li><strong>政策干预：</strong>央行和政府可以延长或缩短某个阶段</li>
+<li><strong>全球化：</strong>中美周期可能不同步</li>
+<li><strong>市场预期：</strong>市场会提前反映，等到你确认阶段时可能已经晚了</li>
+</ol>
+</div>
+
+<div class="case-study">
+<h4>案例：2020-2022年的快速轮转</h4>
+<div class="timeline">
+<p><strong>2020年Q1：</strong>衰退（疫情冲击）→ 债券最优</p>
+<p><strong>2020年Q2-Q3：</strong>复苏（政策刺激）→ 股票最优</p>
+<p><strong>2021年：</strong>过热（通胀上升）→ 大宗商品最优</p>
+<p><strong>2022年：</strong>滞胀（经济放缓+高通胀）→ 现金最优</p>
+<p><strong>特点：</strong>每个阶段只持续半年到一年，轮转极快</p>
+</div>
+</div>
+
+<h2>四、实战资产配置框架</h2>
+
+<h3>核心-卫星策略</h3>
+
+<div class="flow-diagram">
+              核心仓位（60-70%）
+        ┌───────────────────────┐
+        │   宽基指数基金         │
+        │   （沪深300/中证500）   │
+        │   长期持有，不择时      │
+        └───────────────────────┘
+                    +
+              卫星仓位（30-40%）
+        ┌───────────────────────┐
+        │   根据周期调整：        │
+        │   - 行业基金           │
+        │   - 债券基金           │
+        │   - 黄金               │
+        │   - 现金               │
+        └───────────────────────┘
+</div>
+
+<div class="invest-link">
+<strong>简单版配置建议：</strong><br><br>
+<strong>复苏期：</strong>70%股票（偏成长）+ 20%债券 + 10%现金<br>
+<strong>过热期：</strong>50%股票（偏周期）+ 20%商品 + 20%现金 + 10%黄金<br>
+<strong>滞胀期：</strong>30%股票（偏防御）+ 20%黄金 + 50%现金<br>
+<strong>衰退期：</strong>30%股票（偏防御）+ 50%债券 + 20%现金
+</div>
+
+<h2>五、如何判断当前阶段</h2>
+
+<table>
+<tr><th>判断维度</th><th>复苏</th><th>过热</th><th>滞胀</th><th>衰退</th></tr>
+<tr><td>GDP增速</td><td>上升</td><td>高位</td><td>下降</td><td>低位/负</td></tr>
+<tr><td>CPI</td><td>低位</td><td>上升</td><td>高位</td><td>下降</td></tr>
+<tr><td>PMI</td><td>>50且回升</td><td>>52</td><td>回落</td><td><50</td></tr>
+<tr><td>央行态度</td><td>宽松</td><td>收紧</td><td>两难</td><td>宽松</td></tr>
+<tr><td>利率</td><td>低位</td><td>上升</td><td>高位</td><td>下降</td></tr>
+</table>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li>美林时钟：用GDP和CPI两个维度划分四阶段</li>
+<li>复苏买股票、过热买商品、滞胀持有现金、衰退买债券</li>
+<li>不要机械套用——周期轮转速度、政策干预都会打乱节奏</li>
+<li>核心仓位长期不动，卫星仓位根据周期调整</li>
+<li>判断阶段要看GDP+CPI+PMI+央行态度的综合信号</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. 如果GDP增速在下降，但CPI仍在高位，你认为处于什么阶段？应该怎么配置？</summary>
+<div class="answer">
+<p><strong>滞胀期。</strong>经济放缓+通胀高企，是最难投资的阶段。<br>
+配置建议：大幅减仓股票，增加现金和短债，少量持有黄金对冲通胀。等待CPI回落或央行明确转向宽松后再调整。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 为什么说"核心-卫星"策略比全部择时更稳妥？</summary>
+<div class="answer">
+<p><strong>核心仓位</strong>（宽基指数）长期持有，不择时，赚经济增长的钱。<br>
+<strong>卫星仓位</strong>根据周期调整，尝试赚超额收益。<br><br>
+即使卫星仓位判断错误，核心仓位仍然在场，不会完全踏空。这比全部择时的风险小得多——因为择时很难每次都对。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 为什么过热期大宗商品表现好？</summary>
+<div class="answer">
+<p>过热期需求旺盛（经济好）+ 通胀上升（物价涨）= 大宗商品供不应求。<br>
+石油、铜、农产品等大宗商品是通胀的直接载体，价格随通胀上涨。同时，商品是实物资产，在通胀环境下比现金和债券更保值。</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0006-interest-rate-asset-price.html">← 上一课</a>
+<a href="0008-gold-oil-usd-stock.html">下一课：黄金、原油、美元、股市的关联 →</a>
+</div>
+
+<div class="source">
+知识来源：美林证券《投资时钟》、霍华德·马克斯《周期》
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3课：A轮/B轮</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f5f5f5; color: #333; line-height: 1.8; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+h1 { font-size: 1.6rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+.subtitle { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+h2 { font-size: 1.25rem; color: #16213e; margin: 2rem 0 1rem; padding-left: 0.5rem; border-left: 4px solid #e94560; }
+.core-question { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; font-size: 1.1rem; }
+.core-question strong { display: block; font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.3rem; }
+.key-point { background: #e8f4f8; border-left: 4px solid #2196F3; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.warning { background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.success { background: #e8f5e9; border-left: 4px solid #4caf50; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.quiz { background: #f3e5f5; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.quiz summary { cursor: pointer; font-weight: 700; color: #7b1fa2; }
+.quiz .answer { margin-top: 0.8rem; color: #444; }
+table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+th, td { border: 1px solid #ddd; padding: 0.6rem 0.8rem; text-align: left; font-size: 0.9rem; }
+th { background: #16213e; color: #fff; }
+tr:nth-child(even) { background: #f9f9f9; }
+p { margin-bottom: 1rem; }
+ul, ol { margin: 0.8rem 0 1rem 1.5rem; }
+li { margin-bottom: 0.4rem; }
+.nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+.nav a { color: #e94560; text-decoration: none; font-weight: 600; }
+.nav a:hover { text-decoration: underline; }
+.source { color: #999; font-size: 0.8rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; }
+.case-study { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+.case-study h3 { color: #e94560; font-size: 1.1rem; margin-bottom: 0.8rem; }
+.flow-diagram { background: #1a1a2e; color: #a0e7e5; border-radius: 8px; padding: 1.5rem; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; margin: 1.2rem 0; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>第3课：A轮/B轮</h1>
+<p class="subtitle">VC入场后，估值逻辑和控制权博弈如何展开？</p>
+
+<div class="core-question">
+<strong>🎯 核心问题</strong>
+企业拿到天使轮后，如何证明自己值得VC投？A轮和B轮的核心区别是什么？创始人如何在融资中保持控制权？
+</div>
+
+<h2>1. A轮：从"有人做"到"有人买"</h2>
+
+<p>天使轮证明了"这个idea有人愿意做"，A轮要证明的是<strong>"这个产品有人愿意买"</strong>。</p>
+
+<div class="key-point">
+<strong>A轮的核心命题：Product-Market Fit（产品-市场匹配）</strong>
+<p>你需要证明三件事：</p>
+<ol>
+<li>有一群用户真的需要你的产品（需求真实）</li>
+<li>这些用户愿意为此付钱（商业模式成立）</li>
+<li>你可以持续获取这样的用户（可规模化）</li>
+</ol>
+</div>
+
+<p>A轮融资的典型特征：</p>
+<table>
+<tr><th>维度</th><th>A轮</th></tr>
+<tr><td>融资金额</td><td>1000万-5000万人民币</td></tr>
+<tr><td>估值范围</td><td>5000万-3亿人民币</td></tr>
+<tr><td>出让股权</td><td>15%-30%</td></tr>
+<tr><td>投资者</td><td>专业VC机构</td></tr>
+<tr><td>资金用途</td><td>产品完善、初步市场拓展、团队扩充</td></tr>
+<tr><td>里程碑</td><td>找到PMF，有可重复的获客模型</td></tr>
+</table>
+
+<h2>2. B轮：从"有人买"到"大规模卖"</h2>
+
+<p>A轮证明了商业模式可行，B轮要证明的是<strong>"这个模式可以规模化"</strong>。</p>
+
+<div class="key-point">
+<strong>B轮的核心命题：Scalability（可规模化）</strong>
+<p>你需要证明：</p>
+<ol>
+<li>获客成本（CAC）可以被用户生命周期价值（LTV）覆盖</li>
+<li>团队可以支撑10倍以上的业务增长</li>
+<li>市场竞争格局对你有利</li>
+</ol>
+</div>
+
+<p>B轮融资的典型特征：</p>
+<table>
+<tr><th>维度</th><th>B轮</th></tr>
+<tr><td>融资金额</td><td>5000万-3亿人民币</td></tr>
+<tr><td>估值范围</td><td>3亿-15亿人民币</td></tr>
+<tr><td>出让股权</td><td>10%-20%</td></tr>
+<tr><td>投资者</td><td>头部VC + 战略投资者</td></tr>
+<tr><td>资金用途</td><td>市场扩张、团队大规模扩充、竞争壁垒建设</td></tr>
+<tr><td>里程碑</td><td>收入快速增长，市场地位初步确立</td></tr>
+</table>
+
+<h2>3. A轮 vs B轮：本质区别</h2>
+
+<div class="flow-diagram">
+┌───────────────────────────────────────────────────────────────┐
+│                    A轮 vs B轮 本质对比                         │
+├───────────────────────────────────────────────────────────────┤
+│                                                               │
+│   A轮                          B轮                            │
+│   ────                         ────                           │
+│   验证商业模式                   验证规模化能力                  │
+│   "有人买"                      "大规模卖"                     │
+│   产品驱动                       运营驱动                       │
+│   小团队                         大团队                         │
+│   关注用户反馈                   关注财务指标                   │
+│   风险：产品做不出来              风险：规模化后质量下降          │
+│   投资人看：团队+产品             投资人看：数据+增长曲线         │
+│                                                               │
+└───────────────────────────────────────────────────────────────┘
+</div>
+
+<h2>4. 估值方法：从拍脑袋到有逻辑</h2>
+
+<p>天使轮估值靠"拍脑袋"，A轮开始要有<strong>估值逻辑</strong>。常见方法：</p>
+
+<div class="case-study">
+<h3>📊 估值方法对比</h3>
+<table>
+<tr><th>方法</th><th>适用阶段</th><th>逻辑</th><th>局限</th></tr>
+<tr><td>可比公司法</td><td>A轮起</td><td>参考同赛道已融资公司的估值</td><td>市场情绪影响大</td></tr>
+<tr><td>收入倍数法</td><td>B轮起</td><td>估值 = 年收入 × 倍数（如10x）</td><td>早期收入不稳定</td></tr>
+<tr><td>用户价值法</td><td>A轮起</td><td>估值 = 用户数 × 单用户价值</td><td>用户≠付费用户</td></tr>
+<tr><td>DCF法</td><td>C轮起</td><td>未来现金流折现</td><td>假设太多，早期不适用</td></tr>
+</table>
+</div>
+
+<div class="warning">
+<strong>⚠️ 估值虚高的陷阱：</strong>估值不是越高越好。高估值意味着下一轮必须更高，否则就是"Down Round"（估值下降），会触发反稀释条款，严重损害创始人利益。估值要<strong>合理</strong>，不是<strong>越高越好</strong>。
+</div>
+
+<h2>5. 控制权博弈：创始人 vs 投资人</h2>
+
+<p>A轮B轮是创始人和投资人博弈最激烈的阶段。核心矛盾：</p>
+
+<ul>
+<li><strong>创始人想要：</strong>高估值、少出让股权、保持控制权</li>
+<li><strong>投资人想要：</strong>低估值、多股权、保护性条款</li>
+</ul>
+
+<p>常见的控制权博弈点：</p>
+
+<table>
+<tr><th>博弈点</th><th>创始人立场</th><th>投资人立场</th><th>常见妥协</th></tr>
+<tr><td>董事会席位</td><td>创始人占多数</td><td>要求一票否决权</td><td>创始人+独立董事占多数，投资人有观察员席位</td></tr>
+<tr><td>一票否决权</td><td>尽量少给</td><td>重大事项都要否决权</td><td>限定在融资、并购、分红等重大事项</td></tr>
+<tr><td>期权池大小</td><td>越大越好（吸引人才）</td><td>越小越好（减少稀释）</td><td>通常10%-20%</td></tr>
+<tr><td>创始人股份成熟</td><td>不想有</td><td>要求4年成熟期</td><td>4年成熟，1年cliff</td></tr>
+</table>
+
+<div class="key-point">
+<strong>创始人股份成熟（Vesting）是什么？</strong>
+<p>投资人要求创始人的股份分4年"成熟"——如果你在第1年离开，你只能拿到25%的股份，剩下的75%归公司。这是为了防止创始人拿了钱就跑。通常有1年cliff（干满1年才能拿到第一批成熟股份）。</p>
+</div>
+
+<h2>6. VC是怎么赚钱的？</h2>
+
+<p>理解VC的商业模式，才能理解他们的决策逻辑：</p>
+
+<div class="case-study">
+<h3>💰 VC的商业模式</h3>
+<ol>
+<li><strong>募资：</strong>GP向LP募集资金，承诺投资回报</li>
+<li><strong>投资：</strong>GP用基金的钱投资企业，通常基金周期10年</li>
+<li><strong>管理：</strong>GP收取2%年管理费 + 20%业绩分成（Carry）</li>
+<li><strong>退出：</strong>企业上市或被收购后，GP出售股份，收益分配给LP</li>
+</ol>
+<p><strong>关键：</strong>VC的收入来自<strong>退出收益</strong>，不是管理费。这意味着VC和创始人的利益是一致的——都希望企业做大、上市或被高价收购。</p>
+</div>
+
+<h2>🔍 自检一下</h2>
+
+<details class="quiz">
+<summary>问题1：A轮和B轮的核心区别是什么？</summary>
+<div class="answer">A轮验证"产品-市场匹配"（有人买），B轮验证"可规模化"（大规模卖）。A轮关注用户反馈，B轮关注财务指标。</div>
+</details>
+
+<details class="quiz">
+<summary>问题2：为什么估值不是越高越好？</summary>
+<div class="answer">高估值意味着下一轮必须更高，否则就是Down Round，触发反稀释条款，损害创始人利益。估值要合理，不是越高越好。</div>
+</details>
+
+<details class="quiz">
+<summary>问题3：VC的收入来源是什么？这如何影响他们的投资决策？</summary>
+<div class="answer">VC的收入来自退出收益（20% Carry），不是管理费。这意味着VC倾向于投资有高增长潜力、能上市或被高价收购的企业，而不是"小而美"的企业。</div>
+</details>
+
+<div class="nav">
+<a href="0002-angel-round.html">← 上一课：天使轮</a>
+<a href="0004-term-sheet.html">下一课：Term Sheet条款 →</a>
+</div>
+
+<div class="source">来源：《风险投资交易条款清单全解》Brad Feld、清科研究中心VC市场报告</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十三课：投资策略调整框架</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .strategy-box { background: white; border: 2px solid #3498db; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+  .strategy-box h3 { color: #2980b9; margin-top: 0; }
+  .complete { background: #d4edda; border: 2px solid #28a745; border-radius: 12px; padding: 1.5rem; margin: 2rem 0; text-align: center; }
+  .complete h2 { color: #28a745; border: none; margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第十三课：投资策略调整框架</h1>
+<p class="subtitle">整合所学 · 建立体系 · 实战应用 ｜ 学习时间：约45分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+将前12课所学整合成一套完整的投资策略框架，让你在实际投资中有章可循。
+</div>
+
+<h2>一、投资策略的三层架构</h2>
+
+<div class="flow-diagram">
+    第一层：战略配置（长期，60-12个月调整一次）
+    ┌─────────────────────────────────────┐
+    │  根据经济周期阶段，确定大类资产比例   │
+    │  股票：___%  债券：___%  现金：___%  │
+    │  黄金：___%  商品：___%              │
+    └─────────────────────────────────────┘
+                    ↓
+    第二层：战术调整（中期，1-3个月调整一次）
+    ┌─────────────────────────────────────┐
+    │  根据政策变化、数据超预期等调整       │
+    │  行业轮动、风格切换（成长/价值）      │
+    └─────────────────────────────────────┘
+                    ↓
+    第三层：交易执行（短期，随时调整）
+    ┌─────────────────────────────────────┐
+    │  根据市场情绪、技术信号等操作         │
+    │  择时、仓位管理、止损止盈             │
+    └─────────────────────────────────────┘
+</div>
+
+<div class="warning">
+<strong>重要原则</strong>
+<ol>
+<li><strong>先定战略，再做战术：</strong>战略配置决定80%的收益，战术调整只贡献20%</li>
+<li><strong>不要频繁调整：</strong>战略配置一年调整1-2次就够了</li>
+<li><strong>纪律大于判断：</strong>按框架执行，不要被情绪左右</li>
+</ol>
+</div>
+
+<h2>二、战略配置框架</h2>
+
+<h3>基于经济周期的配置</h3>
+
+<div class="strategy-box">
+<h3>复苏期配置</h3>
+<table>
+<tr><th>资产</th><th>配置比例</th><th>原因</th></tr>
+<tr><td>股票</td><td>60-70%</td><td>经济复苏，企业盈利改善</td></tr>
+<tr><td>债券</td><td>20-25%</td><td>仍有降息空间，债券仍有表现</td></tr>
+<tr><td>现金</td><td>5-10%</td><td>保留灵活性</td></tr>
+<tr><td>黄金</td><td>0-5%</td><td>避险需求低</td></tr>
+</table>
+<p><strong>股票偏好：</strong>成长股 > 价值股，科技、消费、金融</p>
+</div>
+
+<div class="strategy-box">
+<h3>过热期配置</h3>
+<table>
+<tr><th>资产</th><th>配置比例</th><th>原因</th></tr>
+<tr><td>股票</td><td>40-50%</td><td>估值高企，风险累积</td></tr>
+<tr><td>商品</td><td>15-20%</td><td>通胀上行，商品受益</td></tr>
+<tr><td>债券</td><td>15-20%</td><td>利率上升，债券承压</td></tr>
+<tr><td>现金</td><td>15-20%</td><td>为衰退期储备</td></tr>
+</table>
+<p><strong>股票偏好：</strong>周期股 > 成长股，能源、有色、农业</p>
+</div>
+
+<div class="strategy-box">
+<h3>滞胀期配置</h3>
+<table>
+<tr><th>资产</th><th>配置比例</th><th>原因</th></tr>
+<tr><td>现金</td><td>40-50%</td><td>避险为王</td></tr>
+<tr><td>黄金</td><td>15-20%</td><td>抗通胀+避险</td></tr>
+<tr><td>股票</td><td>20-25%</td><td>防御性行业为主</td></tr>
+<tr><td>债券</td><td>10-15%</td><td>利率高位，债券承压</td></tr>
+</table>
+<p><strong>股票偏好：</strong>防御股 > 周期股，医药、公用事业、必选消费</p>
+</div>
+
+<div class="strategy-box">
+<h3>衰退期配置</h3>
+<table>
+<tr><th>资产</th><th>配置比例</th><th>原因</th></tr>
+<tr><td>债券</td><td>50-60%</td><td>利率下降，债券上涨</td></tr>
+<tr><td>股票</td><td>20-25%</td><td>等待复苏信号</td></tr>
+<tr><td>现金</td><td>15-20%</td><td>保留灵活性</td></tr>
+<tr><td>黄金</td><td>5-10%</td><td>对冲不确定性</td></tr>
+</table>
+<p><strong>股票偏好：</strong>防御股为主，医药、公用事业、高股息</p>
+</div>
+
+<h2>三、战术调整框架</h2>
+
+<h3>触发调整的信号</h3>
+
+<table>
+<tr><th>信号类型</th><th>具体信号</th><th>调整动作</th></tr>
+<tr><td>数据超预期</td><td>GDP、PMI、CPI等大幅超预期</td><td>调整行业配置</td></tr>
+<tr><td>政策转向</td><td>央行降息/加息、财政刺激</td><td>调整资产比例</td></tr>
+<tr><td>外部冲击</td><td>地缘冲突、疫情、金融危机</td><td>增加避险资产</td></tr>
+<tr><td>估值极端</td><td>PE/PB处于历史极端位置</td><td>逆向调整</td></tr>
+</table>
+
+<div class="invest-link">
+<strong>战术调整原则：</strong><br>
+- 调整幅度：±10-15%（不要大幅调仓）<br>
+- 调整频率：1-3个月一次（不要太频繁）<br>
+- 调整依据：明确的信号，不是感觉
+</div>
+
+<h3>行业轮动框架</h3>
+
+<div class="flow-diagram">
+    经济复苏初期
+        ↓
+    利率低 + 信贷扩张
+        ↓
+    利好：金融、地产、科技
+
+    经济扩张中期
+        ↓
+    需求旺盛 + 通胀温和
+        ↓
+    利好：消费、可选消费
+
+    经济过热后期
+        ↓
+    通胀上行 + 央行收紧
+        ↓
+    利好：能源、有色、农业
+
+    经济衰退期
+        ↓
+    需求低迷 + 避险情绪
+        ↓
+    利好：医药、公用事业、必选消费
+</div>
+
+<h2>四、风险管理框架</h2>
+
+<h3>1. 仓位管理</h3>
+
+<div class="card-grid">
+<div class="card">
+<h4>核心仓位（60-70%）</h4>
+<p>长期持有，不择时。以宽基指数基金为主。</p>
+<p><strong>作用：</strong>赚经济增长的长期收益</p>
+</div>
+<div class="card">
+<h4>卫星仓位（30-40%）</h4>
+<p>根据周期和政策调整。行业基金、债券、黄金等。</p>
+<p><strong>作用：</strong>尝试赚超额收益</p>
+</div>
+</div>
+
+<h3>2. 止损止盈</h3>
+
+<div class="flow-diagram">
+    止损规则：
+    - 单只基金亏损 > 15% → 考虑止损
+    - 判断逻辑变了 → 止损（不是因为跌了）
+    - 黑天鹅事件 → 先止损再评估
+
+    止盈规则：
+    - 达到目标收益（如20%）→ 分批止盈
+    - 估值进入极端高位 → 分批止盈
+    - 周期阶段转变 → 调整配置（不是止盈）
+</div>
+
+<div class="warning">
+<strong>止损的核心原则</strong>
+止损不是因为"跌了"，而是因为"投资逻辑变了"。<br><br>
+如果逻辑没变（经济复苏趋势仍在），下跌反而是加仓机会。<br>
+如果逻辑变了（从复苏变成衰退），即使没跌也要减仓。
+</div>
+
+<h3>3. 情绪管理</h3>
+
+<div class="danger">
+<strong>投资中的情绪陷阱</strong>
+<ol>
+<li><strong>贪婪：</strong>市场涨了还想涨，不舍得止盈</li>
+<li><strong>恐惧：</strong>市场跌了怕更跌，不敢加仓</li>
+<li><strong>从众：</strong>别人都买我也买，别人都卖我也卖</li>
+<li><strong>锚定：</strong>总想着"当初买的价格"，不看未来</li>
+</ol>
+</div>
+
+<div class="invest-link">
+<strong>克服情绪的方法：</strong><br>
+1. <strong>按框架执行：</strong>提前定好策略，按信号操作，不临时决策<br>
+2. <strong>定期复盘：</strong>每月回顾一次，看逻辑是否变化<br>
+3. <strong>分散投资：</strong>不要All in单一资产，分散降低波动<br>
+4. <strong>长期视角：</strong>短期波动是噪音，长期趋势是信号
+</div>
+
+<h2>五、完整的投资决策流程</h2>
+
+<div class="flow-diagram">
+    每月投资决策流程
+
+    第一步：看经济数据
+    ┌─────────────────────────────────────┐
+    │  GDP、CPI、PMI、社融、利率           │
+    │  判断：经济在变好还是变差？           │
+    └─────────────────────────────────────┘
+                    ↓
+    第二步：判断周期阶段
+    ┌─────────────────────────────────────┐
+    │  复苏/过热/滞胀/衰退？               │
+    │  信号是否一致？有无矛盾？            │
+    └─────────────────────────────────────┘
+                    ↓
+    第三步：看政策动向
+    ┌─────────────────────────────────────┐
+    │  央行表态是否变化？                   │
+    │  财政政策是否加码？                   │
+    │  中美政策是否分化？                   │
+    └─────────────────────────────────────┘
+                    ↓
+    第四步：调整资产配置
+    ┌─────────────────────────────────────┐
+    │  战略配置是否需要调整？               │
+    │  战术层面是否需要微调？               │
+    │  行业配置是否需要轮动？               │
+    └─────────────────────────────────────┘
+                    ↓
+    第五步：执行并记录
+    ┌─────────────────────────────────────┐
+    │  按计划执行操作                       │
+    │  记录决策逻辑和预期                   │
+    │  设置下次检查时间                     │
+    └─────────────────────────────────────┘
+</div>
+
+<h2>六、课程总结</h2>
+
+<div class="complete">
+<h2>🎉 恭喜完成全部课程！</h2>
+<p>你已经建立了完整的经济学分析框架</p>
+</div>
+
+<div class="flow-diagram">
+    你的知识体系
+
+    第一阶段：经济学语言
+    └── 供需、价格、GDP、CPI、通胀、利率、PMI、社融、M2
+
+    第二阶段：宏观经济框架
+    └── 经济周期、货币政策、财政政策
+
+    第三阶段：市场联动逻辑
+    └── 利率→资产价格、周期→资产配置
+    └── 黄金/原油/美元/股市关联
+    └── 中美经济互动
+
+    第四阶段：实战分析能力
+    └── 读数据、判周期、预判政策、调整策略
+</div>
+
+<div class="success">
+<strong>核心能力清单</strong>
+<ol>
+<li>✅ 看懂经济数据，提取投资信号</li>
+<li>✅ 判断经济周期阶段</li>
+<li>✅ 预判货币政策和财政政策走向</li>
+<li>✅ 理解黄金、原油、美元、股市的联动</li>
+<li>✅ 理解中美经济互动的影响</li>
+<li>✅ 根据周期调整资产配置</li>
+<li>✅ 建立完整的投资决策框架</li>
+</ol>
+</div>
+
+<h2>下一步建议</h2>
+
+<div class="invest-link">
+<strong>持续学习：</strong><br>
+1. <strong>每天看财经新闻：</strong>用学到的框架解读<br>
+2. <strong>每月复盘数据：</strong>更新你的经济周期判断<br>
+3. <strong>每季度调整配置：</strong>根据周期变化调整资产比例<br>
+4. <strong>阅读推荐书籍：</strong>《周期》《投资最重要的事》《货币金融学》<br>
+5. <strong>关注社区：</strong>雪球、华尔街见闻、财新
+</div>
+
+<div class="warning">
+<strong>最后的提醒</strong>
+<ol>
+<li>投资是概率游戏，没有确定性——保持谦逊</li>
+<li>框架是工具，不是圣旨——灵活运用</li>
+<li>短期波动是噪音，长期趋势是信号——保持耐心</li>
+<li>最好的投资是投资自己——持续学习</li>
+</ol>
+</div>
+
+<div class="nav">
+<a href="0012-predicting-policy.html">← 上一课</a>
+<a href="../index.html">← 课程首页</a>
+</div>
+
+<div class="source">
+知识来源：美林投资时钟、霍华德·马克斯《周期》、《投资最重要的事》
+</div>
+
+</div>
+</body>
+</html>

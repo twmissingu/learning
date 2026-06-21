@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>第一课：什么是 Loop Engineering</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; }
+h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; }
+h2 { color: #1e40af; margin-top: 30px; }
+h3 { color: #374151; }
+.code-block { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9em; }
+.key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.danger { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+th { background: #f8fafc; }
+.flow-diagram { background: #f8fafc; border: 2px solid #e5e7eb; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; font-family: monospace; }
+.nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; }
+.nav a { color: #2563eb; text-decoration: none; }
+.quiz { background: #f0fdf4; border: 2px solid #22c55e; padding: 16px; border-radius: 8px; margin: 20px 0; }
+.quiz summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>第一课：什么是 Loop Engineering</h1>
+<p><strong>学习目标</strong>：理解 Loop Engineering 的本质，能用一句话向同事解释清楚。</p>
+
+<h2>1. 一句话定义</h2>
+
+<div class="key-point">
+<strong>Loop Engineering</strong> = 设计 AI agent 的自主运行循环，让 agent 自己决定下一步做什么，直到达成可验证的目标。
+<br><br>
+区别于 Prompt Engineering（你写指令给 AI），Loop Engineering 是你设计"写指令的机制"。
+</div>
+
+<h2>2. 为什么现在出现了？</h2>
+
+<p>这不是一个全新概念，而是范式演进的最新阶段：</p>
+
+<table>
+<tr><th>阶段</th><th>时间</th><th>你在做什么</th><th>AI 在做什么</th></tr>
+<tr><td>Prompt Engineering</td><td>2023</td><td>写精心设计的指令</td><td>一次性回答</td></tr>
+<tr><td>Context Engineering</td><td>2024</td><td>管理上下文窗口</td><td>基于上下文回答</td></tr>
+<tr><td>Harness Engineering</td><td>2025</td><td>在模型外建系统</td><td>在系统内执行</td></tr>
+<tr><td><strong>Loop Engineering</strong></td><td><strong>2026.6</strong></td><td><strong>设计循环机制</strong></td><td><strong>自主循环运行</strong></td></tr>
+</table>
+
+<div class="warning">
+<strong>关键转折点</strong>：2026年6月，Boris Cherny（Claude Code 负责人）公开说："我不再直接 prompt Claude 了。我的工作是写 loop。" 这句话标志着范式转变。
+</div>
+
+<h2>3. Loop vs 你现在的用法</h2>
+
+<p>你现在用 Hermes cron job 做每日热点推送，本质上已经是一个简单 loop：</p>
+
+<div class="flow-diagram">
+┌─────────────┐    ┌──────────────┐    ┌───────────────┐
+│  定时触发    │───→│  AI 抓取热点  │───→│  推送到飞书    │
+│  (cron job)  │    │  整理摘要     │    │  任务完成 ✓    │
+└─────────────┘    └──────────────┘    └───────────────┘
+</div>
+
+<p>但这个 loop 没有<strong>决策能力</strong>——它不会判断"今天没有值得推送的热点"就跳过，也不会在推送失败时换一种格式重试。</p>
+
+<p>一个真正的 Loop Engineering 设计会是：</p>
+
+<div class="flow-diagram">
+┌──────────┐    ┌──────────────┐    ┌──────────────┐    ┌───────────────┐
+│  定时触发 │───→│  抓取 + 评估  │───→│  值得推送？    │───→│  推送 + 验证   │
+│          │    │  质量打分     │    │  No → 跳过    │    │  失败 → 重试   │
+└──────────┘    └──────────────┘    └──────────────┘    │  2次失败 → 通知│
+                                                         └───────────────┘
+</div>
+
+<div class="success">
+<strong>核心区别</strong>：Loop 里有 agent 做决策，不只是按脚本执行。agent 能根据结果调整行为。
+</div>
+
+<h2>4. 谁在用？</h2>
+
+<table>
+<tr><th>人物</th><th>身份</th><th>怎么用</th></tr>
+<tr><td>Boris Cherny</td><td>Claude Code 负责人，Anthropic</td><td>写 loop 让 Claude 自主编码，不再手动 prompt</td></tr>
+<tr><td>Peter Steinberger</td><td>OpenClaw 创始人</td><td>"用 Claw 监督 Codex"——一个 agent 管理另一个 agent 的 loop</td></tr>
+<tr><td>Simon Willison</td><td>知名开发者布道者</td><td>2025年9月开始系统化设计 agentic loop</td></tr>
+<tr><td>Addy Osmani</td><td>Google Chrome 工程负责人</td><td>总结了 loop 的六大组件架构</td></tr>
+</table>
+
+<h2>5. 你的起点</h2>
+
+<p>你已经在用的工具天然支持 loop 设计：</p>
+
+<table>
+<tr><th>你已有的</th><th>对应 Loop 组件</th><th>还缺什么</th></tr>
+<tr><td>Hermes cronjob</td><td>Automations（触发器）</td><td>—</td></tr>
+<tr><td>CLAUDE.md / Skills</td><td>Skills（知识层）</td><td>—</td></tr>
+<tr><td>AiToEarn MCP / Agnes AI</td><td>Plugins（工具集成）</td><td>—</td></tr>
+<tr><td>delegate_task</td><td>Sub-agents</td><td>—</td></tr>
+<tr><td>memory / 文件系统</td><td>Memory</td><td>—</td></tr>
+<tr><td>—</td><td>Verifiable Goal</td><td>需要定义每条 loop 的终止条件</td></tr>
+<tr><td>—</td><td>Guardrails</td><td>需要设定迭代上限和预算</td></tr>
+</table>
+
+<div class="key-point">
+<strong>结论</strong>：你的基础设施已经就绪 80%。缺的是"目标定义"和"护栏设计"——这正是后面课程要学的。
+</div>
+
+<h2>自检题</h2>
+<div class="quiz">
+<details>
+<summary>Q1: Loop Engineering 和 Prompt Engineering 最本质的区别是什么？</summary>
+<p>Prompt Engineering 优化的是"一次交互"；Loop Engineering 设计的是"持续运行的机制"。前者你写指令，后者你设计写指令的系统。</p>
+</details>
+<details>
+<summary>Q2: 一个 loop 必须包含哪三个核心要素？</summary>
+<p>触发器（Trigger）+ 可验证目标（Verifiable Goal）+ 护栏（Guardrails）。缺任何一个都会出问题：没触发器不会跑，没目标不知道何时停，没护栏可能无限循环。</p>
+</details>
+<details>
+<summary>Q3: 你现在的 Hermes cron job 为什么还不是完整的 loop？</summary>
+<p>缺少 agent 决策和可验证目标。当前是固定脚本执行，不会根据结果调整行为，也没有明确的成功/失败判定。</p>
+</details>
+</div>
+
+<div class="nav">
+<a href="glossary.html">← 术语表</a>
+<a href="0002-loop-architecture.html">下一课：Loop 架构六要素 →</a>
+</div>
+
+<p style="margin-top: 40px; color: #6b7280; font-size: 0.85em;">
+  来源：Louis-François Bouchard "Loop Engineering Explained"、Data Science Dojo "Agentic Loops 2026 Guide"
+</p>
+
+</body>
+</html>

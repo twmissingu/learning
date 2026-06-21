@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三课 · 结算参与人体系</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 20px; line-height: 1.7; }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .meta { color: #6e6e73; font-size: 0.85rem; margin-bottom: 24px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 12px; color: #1d1d1f; }
+  p { margin-bottom: 14px; font-size: 0.95rem; }
+  .key-point { background: #f0f7ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .key-point::before { content: "核心要点"; display: block; font-weight: 700; color: #1a5276; margin-bottom: 4px; }
+  .warning { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .warning::before { content: "⚠️ 注意"; display: block; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+  .success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .success::before { content: "✅ 关键认知"; display: block; font-weight: 700; color: #166534; margin-bottom: 4px; }
+  .flow-diagram { background: #1d1d1f; color: #f5f5f7; padding: 20px; border-radius: 12px; margin: 16px 0; font-family: "SF Mono", "Menlo", monospace; font-size: 0.85rem; line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .quiz { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; margin: 16px 0; }
+  .quiz summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: #3b82f6; }
+  .quiz .content { padding: 0 18px 14px; font-size: 0.95rem; }
+  .analogy { background: #fdf4ff; border-left: 4px solid #a855f7; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .analogy::before { content: "💡 类比"; display: block; font-weight: 700; color: #6b21a8; margin-bottom: 4px; }
+  nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
+  nav a { color: #3b82f6; text-decoration: none; font-size: 0.9rem; }
+  .footer { margin-top: 32px; font-size: 0.75rem; color: #999; text-align: center; }
+  .oneliner { background: #1d1d1f; color: #f5f5f7; padding: 18px; border-radius: 12px; margin: 24px 0; text-align: center; font-size: 1.05rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  th { background: #f5f5f7; text-align: left; padding: 10px 14px; border-bottom: 2px solid #e5e5e5; }
+  td { padding: 10px 14px; border-bottom: 1px solid #e5e5e5; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第三课：结算参与人体系</h1>
+<p class="meta">模块A · 证券市场基础架构 · 阅读约12分钟</p>
+
+<h2>谁有资格直接和中国结算打交道？</h2>
+
+<p>中国结算不是谁都能直接"对接"的。能直接参与清算交收的机构，叫<strong>结算参与人</strong>。</p>
+
+<div class="key-point">
+  结算参与人 = 有资格直接在中国结算开立结算账户、参与清算交收的机构。普通投资者不能直接参与，必须通过结算参与人间接参与。
+</div>
+
+<h2>结算参与人的分类</h2>
+
+<table>
+  <tr><th>类型</th><th>典型机构</th><th>特点</th></tr>
+  <tr><td><strong>一般结算参与人</strong></td><td>证券公司</td><td>直接参与结算，自负其责</td></tr>
+  <tr><td><strong>特别结算参与人</strong></td><td>中国结算认可的特殊机构</td><td>为特定业务设立（如期权做市商）</td></tr>
+  <tr><td><strong>托管人结算</strong></td><td>托管银行</td><td>代表基金等产品参与结算</td></tr>
+</table>
+
+<div class="analogy">
+  结算参与人就像"会员制俱乐部"——只有拿到会员资格（在中国结算开户）的机构才能直接进场交易。普通投资者通过会员（券商）间接参与。
+</div>
+
+<h2>结算账户体系</h2>
+
+<p>每个结算参与人在中国结算开立多个账户：</p>
+
+<div class="flow-diagram">
+结算参与人（某券商）
+    │
+    ├── 证券账户（按投资者分）
+    │     ├── 客户证券账户（投资者A的股票）
+    │     ├── 客户证券账户（投资者B的股票）
+    │     └── 自营证券账户（券商自己的股票）
+    │
+    ├── 结算备付金账户
+    │     ├── 客户备付金（投资者的钱）
+    │     └── 自营备付金（券商自己的钱）
+    │
+    └── 结算保证金账户
+          └── 交收履约担保
+</div>
+
+<div class="key-point">
+  "客户"和"自营"必须分账管理——投资者的钱和券不能和券商自己的混在一起。这是保护投资者的核心制度。
+</div>
+
+<h2>结算参与人的义务</h2>
+
+<p>成为结算参与人不是白拿好处，要承担一系列义务：</p>
+
+<ol style="margin: 12px 0 12px 20px; font-size: 0.95rem;">
+  <li><strong>缴存备付金</strong>：按要求存入足够的结算备付金</li>
+  <li><strong>缴存保证金</strong>：交存结算保证金用于履约担保</li>
+  <li><strong>按时交收</strong>：在规定时间内完成资金和证券的划转</li>
+  <li><strong>报送数据</strong>：及时、准确地报送交易和持仓数据</li>
+  <li><strong>配合风控</strong>：接受中国结算的风险监测和管理措施</li>
+</ol>
+
+<div class="warning">
+  如果结算参与人违反义务（如备付金不足、交收违约），中国结算可以采取限制措施，严重的可以取消其结算参与人资格。
+</div>
+
+<h2>普通投资者的位置</h2>
+
+<p>你在整个体系中的位置：</p>
+
+<div class="flow-diagram">
+投资者（你）
+    │
+    │  开户、下单、资金存取
+    ▼
+证券公司（结算参与人）
+    │
+    │  汇总投资者指令，统一清算
+    ▼
+中国结算
+    │
+    │  完成资金和证券的最终交收
+    ▼
+中央证券存管（CSD）
+</div>
+
+<div class="success">
+  你不需要知道"结算参与人"这个概念也能买卖股票——因为券商替你处理了一切。但理解这个体系，你就能明白为什么券商有那么多"合规要求"，以及为什么你的钱和券是安全的。
+</div>
+
+<h2>一句话总结</h2>
+
+<div class="oneliner">
+  结算参与人是连接投资者和中国结算的"会员"；客户与自营必须分账；普通投资者通过券商间接参与清算交收。
+</div>
+
+<h2>自检题</h2>
+
+<details class="quiz">
+  <summary>Q1：什么是结算参与人？</summary>
+  <div class="content">有资格直接在中国结算开立结算账户、参与清算交收的机构。普通投资者不是结算参与人，必须通过券商间接参与。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q2：为什么客户的证券和资金要和券商自营的分开？</summary>
+  <div class="content">这是"客户资产保护"的核心制度。如果混在一起，券商破产时客户的资产可能被拿去偿还券商的债务。分账管理确保客户的资产独立于券商。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q3：托管银行在结算体系中扮演什么角色？</summary>
+  <div class="content">托管银行作为"托管人结算"类型的结算参与人，代表基金等产品参与结算。它保管基金资产，监督基金管理人的投资行为，确保基金资产独立安全。</div>
+</details>
+
+<nav>
+  <a href="0002-t-plus-1-and-settlement-cycle.html">← 上一课：T+1交收周期</a>
+  <a href="0004-stock-connect-settlement.html">下一课：港股通结算机制 →</a>
+</nav>
+
+<div class="footer">第三课 · 结算参与人体系 · 来源：中国结算结算规则、证券登记结算管理办法</div>
+
+</div>
+</body>
+</html>

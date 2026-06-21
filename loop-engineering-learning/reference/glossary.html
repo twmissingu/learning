@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Loop Engineering 术语表</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; }
+h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; }
+h2 { color: #1e40af; margin-top: 30px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+th { background: #f8fafc; }
+.key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>Loop Engineering 术语表</h1>
+<p>所有课件共用的核心术语定义。遇到不确定的概念查这里。</p>
+
+<h2>核心概念</h2>
+<table>
+<tr><th>术语</th><th>英文</th><th>定义</th></tr>
+<tr><td>循环</td><td>Loop</td><td>AI agent 的自主运行周期：触发→感知→推理→行动→观察→判断是否继续。区别于一次性 prompt 的"问→答"模式</td></tr>
+<tr><td>触发器</td><td>Trigger</td><td>启动 loop 的事件。三种类型：事件驱动（PR 创建、文件变更）、定时（cron job）、人工（用户输入命令）</td></tr>
+<tr><td>可验证目标</td><td>Verifiable Goal</td><td>loop 的终止条件，必须能被程序自动判定真假。例如"测试全部通过"、"PR 已创建"。模糊目标（"写得好一点"）无法作为 loop 目标</td></tr>
+<tr><td>护栏</td><td>Guardrails</td><td>防止 loop 失控的安全机制：最大迭代数、token 预算、无进展检测、超时</td></tr>
+<tr><td>技能层</td><td>Skills</td><td>可复用的 markdown 知识文件，包含项目规范、规则、测试命令、示例。让 agent 不用每次从零学习</td></tr>
+</table>
+
+<h2>范式演进</h2>
+<table>
+<tr><th>阶段</th><th>核心动作</th><th>类比</th></tr>
+<tr><td>Prompt Engineering</td><td>优化单次指令</td><td>写一封好邮件</td></tr>
+<tr><td>Context Engineering</td><td>管理模型可访问的上下文</td><td>整理邮件附件</td></tr>
+<tr><td>Harness Engineering</td><td>在模型外围建系统</td><td>建邮件自动回复系统</td></tr>
+<tr><td>Loop Engineering</td><td>设计循环机制，让系统自主运行</td><td>设计整个客服流程</td></tr>
+</table>
+
+<h2>Loop 架构组件（Addy Osmani 六要素）</h2>
+<table>
+<tr><th>组件</th><th>作用</th><th>你的场景对应</th></tr>
+<tr><td>Automations</td><td>触发机制</td><td>Hermes cronjob / Claude Code /goal</td></tr>
+<tr><td>Worktrees</td><td>隔离环境，防止并行冲突</td><td>Git worktree / 子 agent 独立会话</td></tr>
+<tr><td>Skills</td><td>项目规范和知识</td><td>CLAUDE.md / Hermes skills</td></tr>
+<tr><td>Plugins</td><td>外部工具集成</td><td>AiToEarn MCP / Agnes AI</td></tr>
+<tr><td>Sub-agents</td><td>专项子 agent</td><td>Hermes delegate_task</td></tr>
+<tr><td>Memory</td><td>跨迭代持久状态</td><td>Hermes memory / 文件系统</td></tr>
+</table>
+
+<h2>Loop 类型速查</h2>
+<table>
+<tr><th>类型</th><th>特点</th><th>适用场景</th></tr>
+<tr><td>ReAct</td><td>推理→行动→观察，基础模式</td><td>单步问题排查</td></tr>
+<tr><td>Plan-and-Execute</td><td>先规划再执行，不回头</td><td>明确的多步骤任务</td></tr>
+<tr><td>OODA Loop</td><td>观察→定位→决策→行动，多一层"定位"</td><td>需要上下文理解的复杂场景</td></tr>
+<tr><td>Ralph Loop</td><td>无限 shell 循环 + 文件状态，每轮重置上下文</td><td>长周期维护任务</td></tr>
+<tr><td>/goal Loop</td><td>设定目标，agent 自主运行直到达成</td><td>Claude Code 原生支持</td></tr>
+</table>
+
+<div class="key-point">
+<strong>核心公式</strong>：Loop = Trigger + Verifiable Goal + Guardrails + Agent Decision-Making
+</div>
+
+<p style="margin-top: 40px; color: #6b7280; font-size: 0.85em;">
+  来源：综合 Louis-François Bouchard、Data Science Dojo、Addy Osmani 分析
+</p>
+
+</body>
+</html>

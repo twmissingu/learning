@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>第三课：设计你的内容分发 Loop</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; }
+h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; }
+h2 { color: #1e40af; margin-top: 30px; }
+h3 { color: #374151; }
+.code-block { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9em; }
+.key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.danger { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+th { background: #f8fafc; }
+.flow-diagram { background: #f8fafc; border: 2px solid #e5e7eb; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; font-family: monospace; }
+.nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; }
+.nav a { color: #2563eb; text-decoration: none; }
+.quiz { background: #f0fdf4; border: 2px solid #22c55e; padding: 16px; border-radius: 8px; margin: 20px 0; }
+.quiz summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>第三课：设计你的内容分发 Loop</h1>
+<p><strong>学习目标</strong>：用 Loop Engineering 六要素模型，设计一条可落地的内容分发 loop。</p>
+
+<h2>1. 定义 Loop 的三个核心</h2>
+
+<div class="key-point">
+<strong>你的 P1 Loop</strong>：<br>
+<strong>触发</strong>：内容草稿就绪（图文或视频完成生产）<br>
+<strong>目标</strong>：内容成功发布到 4 个平台（公众号/小红书/抖音/视频号）<br>
+<strong>护栏</strong>：单平台最多重试 2 次，总 token 预算上限，发布失败立即通知
+</div>
+
+<h2>2. Loop 完整流程图</h2>
+
+<div class="flow-diagram">
+┌──────────────────────────────────────────────────────────────────────┐
+│                      内容分发 Loop                                    │
+│                                                                      │
+│  ┌─────────┐    ┌──────────────┐    ┌──────────────┐                │
+│  │  触发    │───→│  内容类型判断  │───→│  格式适配     │                │
+│  │ 草稿就绪 │    │  图文 vs 视频  │    │  4平台并行    │                │
+│  └─────────┘    └──────────────┘    └──────┬───────┘                │
+│                                            │                        │
+│                    ┌───────────────────────┼────────────────┐       │
+│                    ▼           ▼           ▼           ▼    │       │
+│              ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────┐│       │
+│              │  公众号   │ │  小红书   │ │  抖音    │ │视频号 ││       │
+│              │  发布     │ │  发布    │ │  发布    │ │ 发布  ││       │
+│              └────┬─────┘ └────┬─────┘ └────┬─────┘ └──┬───┘│       │
+│                   │           │            │          │    │       │
+│                   ▼           ▼            ▼          ▼    │       │
+│              ┌──────────────────────────────────────────┐  │       │
+│              │          验证：发布记录查询                │  │       │
+│              │  成功 → 记录 | 失败 → 重试(≤2) → 通知    │  │       │
+│              └──────────────────────────────────────────┘  │       │
+└──────────────────────────────────────────────────────────────────────┘
+</div>
+
+<h2>3. 各要素具体设计</h2>
+
+<h3>Automations — 触发器</h3>
+<p>两种触发方式，选一个开始：</p>
+<table>
+<tr><th>方式</th><th>实现</th><th>优缺点</th></tr>
+<tr><td>手动触发</td><td>在 Hermes 中输入"发布这个草稿"</td><td>✅ 可控，❌ 需要人</td></tr>
+<tr><td>定时扫描</td><td>cronjob 每 30 分钟检查草稿组是否有新内容</td><td>✅ 全自动，❌ 可能误发</td></tr>
+</table>
+<div class="key-point">
+<strong>建议</strong>：先用手动触发跑通全流程，确认无误后再切定时扫描。
+</div>
+
+<h3>Skills — 知识层</h3>
+<p>你需要为 loop 准备的知识文件：</p>
+<div class="code-block">
+<pre>
+# content-distribution-spec.md
+
+## 公众号格式要求
+- 标题：≤64 字符
+- 正文：支持 HTML，图片需先上传获取 URL
+- 封面：必填，16:9 比例
+- 作者：8 字以内
+
+## 小红书格式要求
+- 标题：≤20 字符
+- 正文：≤1000 字，带话题标签
+- 图片：3-9 张，1:1 或 3:4
+- 视频：≤15 分钟
+
+## 抖音格式要求
+- 标题：≤55 字符
+- 视频：≤15 分钟，9:16 竖屏优先
+- 短标题：≤12 字符
+
+## 视频号格式要求
+- 标题：≤30 字符
+- 视频：≤30 分钟
+- 封面：可选
+</pre>
+</div>
+
+<h3>Plugins — 工具链</h3>
+<table>
+<tr><th>步骤</th><th>工具</th><th>MCP 接口</th></tr>
+<tr><td>创建草稿</td><td>AiToEarn MCP</td><td><code>createChannelPublishFlow</code></td></tr>
+<tr><td>发布</td><td>AiToEarn MCP</td><td><code>publishChannelTaskNow</code></td></tr>
+<tr><td>验证</td><td>AiToEarn MCP</td><td><code>getChannelPublishRecordByTaskId</code></td></tr>
+<tr><td>重试</td><td>AiToEarn MCP</td><td><code>requestChannelPublishUpdate</code></td></tr>
+</table>
+
+<h3>Guardrails — 护栏</h3>
+<div class="code-block">
+<pre>
+# 护栏配置
+MAX_RETRIES = 2          # 单平台最大重试次数
+TOKEN_BUDGET = 50000     # 单次 loop 最大 token
+TIMEOUT = 300            # 超时秒数
+NOTIFY_ON_FAILURE = true # 失败通知
+</pre>
+</div>
+
+<div class="danger">
+<strong>必须有</strong>：没有护栏的 loop 就是定时炸弹。token 可以无限烧，重试可以无限循环。
+</div>
+
+<h2>4. 实现路径（分三步）</h2>
+
+<table>
+<tr><th>阶段</th><th>目标</th><th>怎么做</th></tr>
+<tr><td>Step 1</td><td>手动触发，单平台</td><td>用 Hermes 交互式执行，只发小红书，验证格式适配逻辑</td></tr>
+<tr><td>Step 2</td><td>手动触发，4 平台</td><td>格式适配逻辑确认后，扩展到 4 平台并行发布</td></tr>
+<tr><td>Step 3</td><td>自动触发，4 平台</td><td>用 cronjob 定时扫描草稿组，有新内容自动触发发布</td></tr>
+</table>
+
+<div class="success">
+<strong>里程碑</strong>：当 Step 3 跑稳一周无异常，这条 loop 就算建成了。之后用同样的模式扩展到 P2（内容生产 loop）和 P3（代码维护 loop）。
+</div>
+
+<h2>5. Loop vs 你现在的做法</h2>
+
+<table>
+<tr><th>环节</th><th>现在</th><th>Loop 之后</th></tr>
+<tr><td>格式适配</td><td>手动调整每个平台的标题/正文/封面</td><td>自动根据规范适配</td></tr>
+<tr><td>发布</td><td>逐个平台手动操作</td><td>4 平台并行自动发布</td></tr>
+<tr><td>验证</td><td>自己去各平台检查</td><td>自动查询发布记录，失败通知</td></tr>
+<tr><td>耗时</td><td>~30 分钟/篇</td><td>~2 分钟/篇（含验证）</td></tr>
+</table>
+
+<h2>自检题</h2>
+<div class="quiz">
+<details>
+<summary>Q1: 为什么建议先手动触发而不是直接上定时？</summary>
+<p>手动触发让你能看到每一步的中间结果，确认逻辑正确后再放手。直接上定时，如果格式适配有 bug，可能连续发错 4 个平台的内容。</p>
+</details>
+<details>
+<summary>Q2: 4 个平台并行发布时，如果 2 个成功 2 个失败，loop 应该怎么处理？</summary>
+<p>只重试失败的 2 个，不重新发布成功的。用 <code>getChannelPublishRecordByTaskId</code> 检查每个平台的状态，只对失败的调用 <code>requestChannelPublishUpdate</code> 重试。</p>
+</details>
+<details>
+<summary>Q3: 这条 loop 的"可验证目标"具体怎么判定？</summary>
+<p>查询 4 个平台的发布记录，每个平台状态为"已发布"则计为成功。4/4 成功 = loop 目标达成。任一平台连续 2 次重试仍失败 = 触发通知，loop 终止。</p>
+</details>
+</div>
+
+<div class="nav">
+<a href="0002-loop-architecture.html">← 上一课：Loop 架构六要素</a>
+<a href="0004-loop-guardrails.html">下一课：护栏设计与成本控制 →</a>
+</div>
+
+<p style="margin-top: 40px; color: #6b7280; font-size: 0.85em;">
+  来源：基于用户实际工具链（AiToEarn MCP + Hermes cronjob）设计，参考 Addy Osmani 六要素模型
+</p>
+
+</body>
+</html>

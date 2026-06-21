@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2期：魏晋南北朝 vs 欧洲中世纪早期</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+    line-height: 1.8; color: #1a1a1a; background: #f8f9fa;
+    max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; color: #1a1a1a; }
+  h2 { font-size: 1.4rem; margin: 2rem 0 1rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.3rem; }
+  h3 { font-size: 1.15rem; margin: 1.5rem 0 0.8rem; color: #34495e; }
+  h4 { font-size: 1.05rem; margin: 1.2rem 0 0.6rem; color: #555; }
+  p { margin-bottom: 1rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .nav { display: flex; justify-content: space-between; margin: 2rem 0; padding: 1rem; background: #ecf0f1; border-radius: 8px; }
+  .nav a { color: #3498db; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .card { border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1rem 0; }
+  .card-title { font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #3498db; }
+  .warning { background: #fef9e7; border-left: 4px solid #f39c12; }
+  .success { background: #eafaf1; border-left: 4px solid #27ae60; }
+  .danger { background: #fdedec; border-left: 4px solid #e74c3c; }
+  .story { background: #fdf6e3; border-left: 4px solid #e67e22; }
+  .person { background: #f4ecf7; border-left: 4px solid #8e44ad; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+  th { background: #2c3e50; color: white; padding: 0.8rem 1rem; text-align: left; }
+  td { padding: 0.7rem 1rem; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) { background: #f2f2f2; }
+  tr:hover { background: #e8f4fd; }
+  .flow-diagram {
+    background: #2c3e50; color: #ecf0f1; padding: 1.5rem;
+    border-radius: 8px; font-family: "Courier New", monospace;
+    font-size: 0.9rem; line-height: 1.6; overflow-x: auto;
+    margin: 1rem 0; white-space: pre;
+  }
+  .timeline { position: relative; padding-left: 2rem; margin: 1.5rem 0; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0;
+    width: 3px; background: #3498db;
+  }
+  .timeline-item { position: relative; margin-bottom: 1.5rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -1.65rem; top: 0.5rem;
+    width: 12px; height: 12px; background: #3498db; border-radius: 50%;
+  }
+  .timeline-year { font-weight: 700; color: #2c3e50; }
+  .timeline-desc { color: #555; }
+  .quiz { margin: 1.5rem 0; }
+  .quiz summary {
+    cursor: pointer; font-weight: 600; color: #3498db;
+    padding: 0.8rem; background: #e8f4fd; border-radius: 6px;
+    list-style: none;
+  }
+  .quiz summary::before { content: "📝 "; }
+  .quiz[open] summary { border-radius: 6px 6px 0 0; }
+  .quiz-content { padding: 1rem; background: #fff; border: 1px solid #e8f4fd; border-radius: 0 0 6px 6px; }
+  .quiz-content p { margin-bottom: 0.5rem; }
+  .answer { color: #27ae60; font-weight: 600; }
+  .sources { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ddd; font-size: 0.85rem; color: #888; }
+  .sources li { margin-bottom: 0.3rem; }
+  .open-question {
+    background: #f0e6ff; border-left: 4px solid #8e44ad;
+    padding: 1rem 1.5rem; margin: 1rem 0; border-radius: 0 8px 8px 0;
+  }
+  .open-question strong { color: #8e44ad; }
+  .allusion {
+    background: #fff8e1; border: 1px dashed #e67e22; border-radius: 8px;
+    padding: 1rem 1.5rem; margin: 0.8rem 0;
+  }
+  .allusion-title { font-weight: 700; color: #e67e22; margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+
+<h1>第2期：魏晋南北朝 vs 欧洲中世纪早期</h1>
+<p class="subtitle">约220年 — 589年 · 中外对比通史系列</p>
+
+<div class="nav">
+  <a href="0001-qinhan-vs-mediterranean.html">← 上一期：秦汉 vs 古代地中海世界</a>
+  <a href="0003-suitang-vs-islamic-golden.html">下一期：隋唐 vs 伊斯兰黄金时代 →</a>
+</div>
+
+<!-- ========== 时间线定位 ========== -->
+<h2>⏱ 时间线定位</h2>
+
+<div class="card key-point">
+  <div class="card-title">这一期覆盖什么？</div>
+  <p>从东汉灭亡（220年）到隋朝统一（589年），约370年。这是<strong>东西方同时陷入分裂</strong>的时期——中国经历了三国、西晋短暂统一、五胡十六国、南北朝对峙；欧洲则在西罗马灭亡后进入"中世纪早期"。表面看是"乱世"，实际上是<strong>文明底层基因形成的关键时期</strong>。</p>
+</div>
+
+<div class="flow-diagram">
+  220年        280年        316年        386年        420年        476年        589年
+    |            |            |            |            |            |            |
+  三国鼎立    西晋统一    西晋灭亡    北魏建立    南朝开始    西罗马灭亡    隋朝统一
+    |            |            |            |            |            |
+    ├── 三国 ──┤            |            |            |            |
+    | (60年)    ├ 西晋 ────┤            |            |            |
+    |           | (36年)     ├── 东晋+十六国 ────────┤            |
+    |           |            |  (南北朝对峙约170年)              |
+    |           |            |            ├──── 南北朝 ─────────┤
+</div>
+
+<!-- ================================================================== -->
+<!--                   中国主线·三国                                     -->
+<!-- ================================================================== -->
+<h2>🏮 中国主线 · 三国篇（220年—280年）</h2>
+
+<h3>1. 三国鼎立的形成</h3>
+
+<p>东汉末年天下大乱，经过数十年混战，最终形成三个国家：</p>
+
+<table>
+  <tr><th>国家</th><th>建立者</th><th>都城</th><th>疆域</th><th>特点</th></tr>
+  <tr><td><strong>魏</strong></td><td>曹丕（曹操之子）</td><td>洛阳</td><td>北方中国</td><td>实力最强，占天下三分之二</td></tr>
+  <tr><td><strong>蜀汉</strong></td><td>刘备</td><td>成都</td><td>四川、云南</td><td>以"汉室正统"自居</td></tr>
+  <tr><td><strong>吴</strong></td><td>孙权</td><td>建业（南京）</td><td>江南、岭南</td><td>水军强大，开发江南</td></tr>
+</table>
+
+<h3>2. 曹操：被误解的枭雄</h3>
+
+<div class="card person">
+  <div class="card-title">👤 曹操（155年—220年）</div>
+  <p><strong>身份</strong>：宦官养子之后，起兵讨董卓，统一北方</p>
+  <p><strong>能力</strong>：中国历史上罕见的"全才"——军事家（官渡之战）、政治家（屯田制）、文学家（"对酒当歌，人生几何"）、书法家</p>
+  <p><strong>治国理念</strong>："唯才是举"——不看出身只看能力，三次发布"求贤令"，打破了汉代以来的门第观念</p>
+  <p><strong>历史评价</strong>：戏曲中是"白脸奸臣"，但现代史学界普遍认为他是杰出的政治家。鲁迅说："曹操至少是一个英雄。"</p>
+</div>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：望梅止渴</div>
+  <p>曹操率军行军，士兵口渴找不到水。曹操说"前面有一大片梅林，梅子又酸又甜"。士兵听了流口水，不那么渴了，坚持走到了水源。</p>
+  <p><strong>深层含义</strong>：这是心理学中的"条件反射"应用——用语言激发生理反应。但更深的含义是：领袖的核心能力之一是给团队<strong>想象一个可期待的未来</strong>。</p>
+</div>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：官渡之战（200年）</div>
+  <p>袁绍率10万大军南下攻曹操，曹操只有2万人。袁绍谋士许攸来投，献计偷袭袁绍粮仓乌巢。曹操亲率5000精兵夜袭乌巢，烧毁袁绍全部军粮。袁绍大军崩溃。</p>
+  <p><strong>深层含义</strong>：以少胜多的关键往往不是正面硬碰硬，而是找到对方的<strong>关键弱点</strong>（粮草）。信息和决策速度比兵力更重要。</p>
+</div>
+
+<h3>3. 刘备与诸葛亮：理想主义的悲歌</h3>
+
+<div class="card person">
+  <div class="card-title">👤 刘备（161年—223年）</div>
+  <p><strong>出身</strong>：自称中山靖王之后（汉室远亲），实际以织席贩履为生</p>
+  <p><strong>性格</strong>：仁厚宽和，善于收拢人心，但军事能力一般</p>
+  <p><strong>崛起之路</strong>：颠沛流离大半生，投靠过公孙瓒、陶谦、曹操、袁绍、刘表，直到47岁三顾茅庐请出诸葛亮，才有了明确的战略方向</p>
+</div>
+
+<div class="card person">
+  <div class="card-title">👤 诸葛亮（181年—234年）</div>
+  <p><strong>身份</strong>：琅琊阳都人，隐居隆中，被刘备三顾茅庐请出</p>
+  <p><strong>核心贡献</strong>：《隆中对》战略——先取荆州，再取益州，联合孙权抗曹，三分天下后再图中原</p>
+  <p><strong>治国</strong>：治理蜀汉期间，法令严明，发展农业，安抚南中（七擒孟获），蜀地百姓至今感念</p>
+  <p><strong>北伐</strong>：六出祁山（实际五次北伐），未能成功，病死五丈原</p>
+  <p><strong>历史地位</strong>：中国传统文化中"忠臣"和"智慧"的最高象征。杜甫诗："出师未捷身先死，长使英雄泪满襟。"</p>
+</div>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：三顾茅庐</div>
+  <p>刘备听说诸葛亮有大才，亲自去隆中拜访。前两次诸葛亮不在，第三次终于见到。诸葛亮在草庐中为刘备分析天下大势（《隆中对》），刘备大叹："孤之有孔明，犹鱼之有水也。"</p>
+  <p><strong>深层含义</strong>：这不只是"礼贤下士"的故事。更深层的是：<strong>人才需要被发现，但真正的人才不会主动投靠——你需要证明自己值得追随</strong>。刘备前两次扑空，第三次才见到，这个过程本身就是诸葛亮在考验刘备的诚意。</p>
+</div>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：鞠躬尽瘁，死而后已</div>
+  <p>诸葛亮在《后出师表》中写道："臣鞠躬尽瘁，死而后已。"他用一生践行了这句话——从27岁出山到54岁病死五丈原，27年如一日为蜀汉殚精竭虑。</p>
+  <p>五丈原临终前，诸葛亮还在安排撤军事宜，确保蜀军安全撤退。司马懿查看诸葛亮留下的营寨，叹道："天下奇才也！"</p>
+</div>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：乐不思蜀</div>
+  <p>蜀汉灭亡后，后主刘禅被带到洛阳。司马昭宴请他，故意安排蜀地歌舞。旁人问刘禅"你想不想蜀地？"刘禅说："此间乐，不思蜀。"（这里很快乐，不想蜀地了。）</p>
+  <p><strong>两种解读</strong>：一种认为刘禅昏庸无能；另一种认为这是"装傻保命"的生存智慧——如果他说想回去，司马昭就会杀了他。真相已不可考，但这个典故成为中国文化中"没心没肺"的代名词。</p>
+</div>
+
+<h3>4. 赤壁之战：三分天下的关键</h3>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：草船借箭与借东风</div>
+  <p>208年，曹操率80万大军（实际约20万）南下，要统一全国。刘备和孙权联合抗曹。</p>
+  <p><strong>赤壁之战</strong>中，周瑜用黄盖诈降计，火烧曹操战船。曹操大败，退回北方，从此无力统一南方。三国鼎立的格局基本形成。</p>
+  <p>小说《三国演义》中的"草船借箭""借东风"都是虚构的，但赤壁之战本身是真实的——它是<strong>以少胜多、改变历史走向</strong>的经典战例。</p>
+</div>
+
+<!-- ================================================================== -->
+<!--                   中国主线·西晋                                     -->
+<!-- ================================================================== -->
+<h2>🏮 中国主线 · 西晋篇（265年—316年）</h2>
+
+<h3>1. 短暂统一与迅速崩溃</h3>
+
+<p>263年魏灭蜀，265年司马炎篡魏建立西晋，280年灭吴统一全国。但这个统一<strong>只维持了36年</strong>就崩溃了。</p>
+
+<div class="card danger">
+  <div class="card-title">💀 西晋速亡的三大原因</div>
+  <p><strong>1. 门阀政治</strong>：曹魏的"九品中正制"变成了门阀世族的垄断工具，"上品无寒门，下品无世族"。社会流动性冻结。</p>
+  <p><strong>2. 八王之乱</strong>：司马家族内部为了争夺皇位，八个藩王互相攻杀（291年—306年），打了16年，把西晋的军事力量消耗殆尽。</p>
+  <p><strong>3. 五胡乱华</strong>：北方游牧民族趁虚而入。316年，匈奴刘聪攻破长安，西晋灭亡。</p>
+</div>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：何不食肉糜</div>
+  <p>西晋惠帝司马衷时期，天下大饥荒，百姓饿死无数。大臣报告灾情，司马衷问："他们为什么不吃肉粥呢？"（"何不食肉糜？"）</p>
+  <p><strong>深层含义</strong>：这不是一个人的愚蠢，而是<strong>整个统治阶层与底层社会完全脱节</strong>的象征。当权力者不了解真实世界时，灾难就不可避免。</p>
+</div>
+
+<!-- ================================================================== -->
+<!--                中国主线·东晋与十六国                                -->
+<!-- ================================================================== -->
+<h2>🏮 中国主线 · 东晋与十六国（317年—420年）</h2>
+
+<h3>1. 衣冠南渡：中国历史上的第一次大规模人口南迁</h3>
+
+<p>西晋灭亡后，司马睿在建康（南京）建立东晋。大批北方士族和百姓南迁，史称"衣冠南渡"：</p>
+
+<div class="card key-point">
+  <div class="card-title">🔑 衣冠南渡的深远影响</div>
+  <ul>
+    <li><strong>经济重心南移</strong>：江南从"蛮荒之地"开始成为中国经济中心</li>
+    <li><strong>文化融合</strong>：北方士族带来了先进的文化和技术，与南方本土文化融合</li>
+    <li><strong>门阀政治巅峰</strong>："王与马，共天下"——琅琊王氏等大族与皇权共治</li>
+  </ul>
+</div>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：东山再起</div>
+  <p><strong>谢安</strong>出身陈郡谢氏，年轻时隐居东山，不愿出仕。朝廷多次征召，他都拒绝。直到谢氏家族需要有人支撑门面，他才出山，人称"东山再起"。</p>
+  <p>后来<strong>淝水之战</strong>（383年），前秦苻坚率87万大军南侵，东晋只有8万军队。谢安坐镇后方，其侄谢玄在前线以少胜多，大败前秦。捷报传来时，谢安正在下棋，看了一眼就继续下棋，淡淡地说了句"小儿辈大破贼"。其实他内心狂喜，回屋时门槛都踩断了。</p>
+</div>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：风声鹤唳，草木皆兵</div>
+  <p>淝水之战中，苻坚登上城头望见八公山上的草木，以为都是东晋军队（"草木皆兵"）。前秦军队溃败时，听到风声和鹤叫都以为是追兵（"风声鹤唳"）。</p>
+  <p><strong>深层含义</strong>：淝水之战是中国历史上最经典的"以少胜多"战例之一。苻坚的失败不在于兵力不够，而在于<strong>内部不团结</strong>——87万大军由不同民族拼凑而成，军心不稳，一败就全线崩溃。</p>
+</div>
+
+<h3>2. 五胡十六国：北方的大混战</h3>
+
+<p>西晋灭亡后，北方先后建立了十几个政权，主要有：</p>
+
+<table>
+  <tr><th>民族</th><th>代表政权</th><th>代表人物</th><th>特点</th></tr>
+  <tr><td>匈奴</td><td>汉赵（前赵）</td><td>刘渊、刘聪</td><td>最早灭亡西晋</td></tr>
+  <tr><td>羯</td><td>后赵</td><td>石勒、石虎</td><td>石勒从奴隶到皇帝</td></tr>
+  <tr><td>鲜卑</td><td>前燕、后燕、北魏</td><td>慕容氏、拓跋氏</td><td>最终统一北方</td></tr>
+  <tr><td>氐</td><td>前秦</td><td>苻坚、王猛</td><td>一度统一北方，淝水之战后崩溃</td></tr>
+  <tr><td>羌</td><td>后秦</td><td>姚苌</td><td>灭前秦残余</td></tr>
+</table>
+
+<div class="card warning">
+  <div class="card-title">⚠️ 这段历史的复杂性</div>
+  <p>十六国时期是中国历史上最混乱的时期之一，政权更迭极快，很多国家只存在了几十年。但<strong>核心线索只有一条</strong>：北方各民族在混战中逐渐汉化，最终由最彻底汉化的<strong>北魏</strong>统一了北方。</p>
+</div>
+
+<!-- ================================================================== -->
+<!--                中国主线·南北朝                                      -->
+<!-- ================================================================== -->
+<h2>🏮 中国主线 · 南北朝（420年—589年）</h2>
+
+<h3>1. 北魏孝文帝改革：中国历史的关键转折</h3>
+
+<div class="card person">
+  <div class="card-title">👤 拓跋宏/元宏（北魏孝文帝，467年—499年）</div>
+  <p><strong>身份</strong>：鲜卑族北魏皇帝，5岁即位，由冯太后执政</p>
+  <p><strong>核心改革</strong>：全面汉化——迁都洛阳、改鲜卑姓为汉姓（拓跋→元）、禁止鲜卑语、穿汉服、与汉族通婚</p>
+  <p><strong>意义</strong>：这是中国历史上<strong>最重要的一次民族融合</strong>。鲜卑族不是被汉人打败后被迫汉化，而是主动选择汉化——因为他们认识到汉文化的制度优势。</p>
+</div>
+
+<div class="card key-point">
+  <div class="card-title">🔑 孝文帝改革的深层逻辑</div>
+  <p>为什么一个征服民族要主动放弃自己的文化？</p>
+  <p><strong>根本原因</strong>：统治中原需要一套有效的行政体系，而当时只有汉文化提供了这套体系（儒学、官僚制、文字系统）。鲜卑族的部落制无法管理农耕社会。</p>
+  <p><strong>类比</strong>：就像后来的蒙古族和满族入主中原后也逐渐汉化——不是因为汉人武力更强，而是因为汉文化的<strong>行政效率</strong>更高。</p>
+</div>
+
+<h3>2. 南朝：门阀政治的黄昏</h3>
+
+<p>南方经历了宋、齐、梁、陈四个朝代（420年—589年），每个朝代都很短命：</p>
+
+<table>
+  <tr><th>朝代</th><th>建立者</th><th>存续</th><th>特点</th></tr>
+  <tr><td>宋</td><td>刘裕</td><td>60年</td><td>寒门出身的军阀，南朝最强</td></tr>
+  <tr><td>齐</td><td>萧道成</td><td>24年</td><td>内乱频繁</td></tr>
+  <tr><td>梁</td><td>萧衍</td><td>86年</td><td>梁武帝崇佛，侯景之乱</td></tr>
+  <tr><td>陈</td><td>陈霸先</td><td>33年</td><td>南朝最弱，被隋所灭</td></tr>
+</table>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：侯景之乱（548年—552年）</div>
+  <p><strong>侯景</strong>原是东魏叛将，投奔南梁。梁武帝萧衍接纳了他，但后来想用他换回被东魏俘虏的侄子。侯景大怒，起兵叛乱，攻破建康，饿死梁武帝。</p>
+  <p>侯景之乱是南方的浩劫——建康城被毁，江南经济遭到严重破坏，门阀世族大量被杀。从此南方政权再也没有恢复元气，为后来隋朝统一全国创造了条件。</p>
+</div>
+
+<!-- ================================================================== -->
+<!--                    世界主线                                         -->
+<!-- ================================================================== -->
+<h2>🌍 世界主线</h2>
+
+<h3>1. 西罗马帝国的衰亡（3世纪—476年）</h3>
+
+<p>罗马帝国在3世纪陷入"三世纪危机"——50年内换了26个皇帝，大部分死于非命。帝国分裂为东西两部分后，西罗马在蛮族冲击下步步崩溃：</p>
+
+<table>
+  <tr><th>时间</th><th>事件</th><th>影响</th></tr>
+  <tr><td>313年</td><td>君士坦丁颁布米兰敕令</td><td>基督教合法化</td></tr>
+  <tr><td>395年</td><td>罗马帝国正式分裂</td><td>东西罗马分治</td></tr>
+  <tr><td>410年</td><td>西哥特人洗劫罗马城</td><td>"永恒之城"首次陷落，震撼整个地中海世界</td></tr>
+  <tr><td>476年</td><td>日耳曼雇佣兵首领废黜最后一位西罗马皇帝</td><td>西罗马帝国正式灭亡</td></tr>
+</table>
+
+<h3>2. 基督教的崛起</h3>
+
+<div class="card key-point">
+  <div class="card-title">🔑 基督教为什么能成为罗马国教？</div>
+  <p>基督教最初是犹太教的一个小教派，被罗马帝国迫害了近300年。但它有几个独特优势：</p>
+  <ul>
+    <li><strong>普世性</strong>：不分民族、阶级、性别，所有人都可以成为基督徒</li>
+    <li><strong>组织性</strong>：教会体系（主教→神父→信徒）提供了社会凝聚力</li>
+    <li><strong>来世许诺</strong>：在现世苦难中提供精神慰藉</li>
+    <li><strong>填补权力真空</strong>：西罗马灭亡后，教会成为唯一有组织的社会力量</li>
+  </ul>
+  <p>380年，狄奥多西一世将基督教定为罗马国教。476年西罗马灭亡后，基督教会接管了欧洲的文化、教育和政治话语权。</p>
+</div>
+
+<h3>3. 欧洲中世纪早期的封建制度</h3>
+
+<p>西罗马灭亡后，欧洲没有统一政权，取而代之的是<strong>封建制度</strong>：</p>
+
+<div class="flow-diagram">
+  封建制度的权力结构：
+
+  国王（名义上的最高统治者）
+      ↓ 土地分封
+  贵族/领主（实际控制土地和军队）
+      ↓ 保护与效忠
+  骑士（军事阶层）
+      ↓ 劳役和赋税
+  农奴（被束缚在土地上）
+
+  核心原则：我的附庸的附庸，不是我的附庸
+  （国王无法直接命令贵族的下属）
+</div>
+
+<div class="card key-point">
+  <div class="card-title">🔑 对比视角：中国的郡县制 vs 欧洲的封建制</div>
+  <p><strong>中国（秦汉以来）</strong>：官员由中央任命，不世袭，可调换。中央对地方有直接控制权。</p>
+  <p><strong>欧洲（中世纪）</strong>：领主世袭，土地不可剥夺。国王对领主的下属没有直接控制权。</p>
+  <p><strong>结果</strong>：中国在分裂后总能重新统一（因为郡县制的遗产）；欧洲在罗马之后再未统一（因为封建制的碎片化）。</p>
+</div>
+
+<!-- ================================================================== -->
+<!--                  佛教与基督教的传播                                 -->
+<!-- ================================================================== -->
+<h2>🙏 佛教东传 vs 基督教传播</h2>
+
+<p>这个时期，东西方都经历了一场<strong>宗教革命</strong>：</p>
+
+<table>
+  <tr><th>维度</th><th>佛教传入中国</th><th>基督教成为罗马国教</th></tr>
+  <tr><td>时间</td><td>西汉末年开始传入，魏晋南北朝大规模传播</td><td>313年合法化，380年成为国教</td></tr>
+  <tr><td>传播路径</td><td>经丝绸之路从印度→中亚→中国</td><td>从犹太地区→罗马帝国全境</td></tr>
+  <tr><td>关键推动者</td><td>鸠摩罗什翻译佛经、梁武帝崇佛</td><td>君士坦丁大帝、狄奥多西一世</td></tr>
+  <tr><td>与政治的关系</td><td>与儒道融合，形成中国化佛教</td><td>教会与世俗权力长期博弈</td></tr>
+  <tr><td>对中国/欧洲的影响</td><td>影响了哲学、文学、艺术、建筑</td><td>塑造了整个中世纪欧洲的世界观</td></tr>
+</table>
+
+<div class="allusion">
+  <div class="allusion-title">📖 典故：南朝四百八十寺</div>
+  <p>梁武帝萧衍是中国历史上最虔诚的佛教徒皇帝。他四次"舍身"出家，每次都要大臣花巨资把他"赎"回来。唐代杜牧诗："南朝四百八十寺，多少楼台烟雨中。"反映了南朝佛教的兴盛。</p>
+  <p><strong>深层含义</strong>：当统治者过度沉迷宗教时，往往导致政治荒废。梁武帝最终被侯景饿死在台城，与他晚年的昏聩直接相关。</p>
+</div>
+
+<!-- ================================================================== -->
+<!--                     重要人物关系网                                  -->
+<!-- ================================================================== -->
+<h2>🕸 重要人物关系网</h2>
+
+<div class="flow-diagram">
+  三国人物关系：
+
+  曹操 ──→ 曹丕（篡汉建魏）
+  │         └→ 司马懿 → 司马昭 → 司马炎（篡魏建晋）
+  ├── 荀彧（首席谋士，因反对曹操称王而被赐死）
+  ├── 郭嘉（英年早逝，曹操哭祭）
+  └── 关羽（曹操厚待，但关羽"身在曹营心在汉"）
+
+  刘备 ──→ 诸葛亮（三顾茅庐，鞠躬尽瘁）
+  │         ├── 关羽（义绝，败走麦城）
+  │         ├── 张飞（猛张飞，被部下所杀）
+  │         └── 赵云（七进七出救阿斗）
+  └→ 刘禅（乐不思蜀）
+
+  孙权 ──→ 周瑜（赤壁之战主帅）
+            ├── 鲁肃（联刘抗曹的战略家）
+            └── 吕蒙（白衣渡江杀关羽）
+
+  ──────────────────────────────────────
+
+  东晋关键人物：
+
+  司马睿（东晋开国，"王与马共天下"）
+  ├── 王导（琅琊王氏，实际掌权者）
+  ├── 祖逖（闻鸡起舞，中流击楫）
+  ├── 谢安（东山再起，淝水之战总指挥）
+  └── 陶渊明（不为五斗米折腰，归隐田园）
+
+  ──────────────────────────────────────
+
+  北魏关键人物：
+
+  拓跋珪（北魏开国）
+  → 冯太后（实际推动汉化改革）
+  → 孝文帝拓跋宏/元宏（全面汉化改革）
+</div>
+
+<!-- ================================================================== -->
+<!--                        对比洞察                                    -->
+<!-- ================================================================== -->
+<h2>🔍 对比洞察</h2>
+
+<table>
+  <tr><th>维度</th><th>中国（魏晋南北朝）</th><th>欧洲（中世纪早期）</th></tr>
+  <tr><td>分裂程度</td><td>多次短暂统一，有"大一统"共识</td><td>彻底碎片化，无统一共识</td></tr>
+  <tr><td>民族融合</td><td>五胡汉化——少数民族主动融入汉文化</td><td>日耳曼人定居后形成独立王国，文化多元</td></tr>
+  <tr><td>宗教角色</td><td>佛教传入但未取代儒学，最终儒释道融合</td><td>基督教成为唯一主导力量</td></tr>
+  <tr><td>制度遗产</td><td>九品中正制→科举制的过渡期</td><td>封建制确立，领主世袭</td></tr>
+  <tr><td>文化走向</td><td>玄学兴起，文学自觉（建安文学、陶渊明）</td><td>古典文化衰落，"黑暗时代"</td></tr>
+</table>
+
+<div class="card key-point">
+  <div class="card-title">🔑 最关键的对比</div>
+  <p><strong>同样是分裂和蛮族入侵，为什么中国最终重新统一，而欧洲没有？</strong></p>
+  <ul>
+    <li><strong>文字统一</strong>：中国有统一的文字系统，不同方言区可以通过书面语交流。欧洲在罗马灭亡后，拉丁文只在教会中使用，民间语言分化严重。</li>
+    <li><strong>"大一统"观念</strong>：中国从秦汉以来就有"天下一统"的政治理念，分裂被视为不正常。欧洲从未有过类似的统一观念。</li>
+    <li><strong>少数民族的选择</strong>：五胡主动汉化（尤其北魏孝文帝），融入了中华文明。日耳曼人则建立了独立的民族国家。</li>
+  </ul>
+</div>
+
+<!-- ================================================================== -->
+<!--                      关键转折点                                    -->
+<!-- ================================================================== -->
+<h2>🔄 关键转折点</h2>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <span class="timeline-year">200年 — 官渡之战</span>
+    <p class="timeline-desc">曹操以少胜多击败袁绍，奠定统一北方的基础。</p>
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-year">208年 — 赤壁之战</span>
+    <p class="timeline-desc">孙刘联军击败曹操，三分天下格局形成。</p>
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-year">316年 — 西晋灭亡</span>
+    <p class="timeline-desc">五胡乱华开始，中国进入长达近300年的南北分裂期。</p>
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-year">383年 — 淝水之战</span>
+    <p class="timeline-desc">东晋以8万击败前秦87万，延续了南方汉族政权的生存。</p>
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-year">476年 — 西罗马灭亡</span>
+    <p class="timeline-desc">欧洲进入中世纪，古典文明中断，封建制确立。</p>
+  </div>
+  <div class="timeline-item">
+    <span class="timeline-year">494年 — 北魏迁都洛阳</span>
+    <p class="timeline-desc">孝文帝全面汉化改革，鲜卑族融入中华文明，为隋唐统一奠定基础。</p>
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!--                       留白问题                                     -->
+<!-- ================================================================== -->
+<h2>💭 留白问题</h2>
+
+<div class="open-question">
+  <p><strong>问题1</strong>：诸葛亮明知北伐难以成功，为什么还要坚持？这是"知其不可而为之"的伟大，还是不识时务的固执？</p>
+</div>
+
+<div class="open-question">
+  <p><strong>问题2</strong>：北魏孝文帝全面汉化，让鲜卑族融入了中华文明，但也导致鲜卑族作为一个独立民族消失了。这种"融合"是文明的进步，还是文化多样性的丧失？</p>
+</div>
+
+<div class="open-question">
+  <p><strong>问题3</strong>：同样是"蛮族入侵"后的分裂期，中国最终重新统一，欧洲却没有。你认为最关键的因素是什么？</p>
+</div>
+
+<!-- ================================================================== -->
+<!--                      自检测验                                      -->
+<!-- ================================================================== -->
+<h2>📝 自检测验</h2>
+
+<details class="quiz">
+  <summary>点击展开测验（15题）</summary>
+  <div class="quiz-content">
+
+    <h4>三国部分</h4>
+    <p><strong>1. 官渡之战的双方是谁？结果如何？</strong></p>
+    <p class="answer">→ 曹操（约2万）vs 袁绍（约10万）。曹操夜袭乌巢烧毁袁绍军粮，以少胜多。</p>
+
+    <p><strong>2. 赤壁之战的意义是什么？</strong></p>
+    <p class="answer">→ 孙刘联军击败曹操，三分天下格局基本形成。</p>
+
+    <p><strong>3. 诸葛亮《隆中对》的核心战略是什么？</strong></p>
+    <p class="answer">→ 先取荆州，再取益州，联合孙权抗曹，三分天下后再图中原。</p>
+
+    <p><strong>4. "乐不思蜀"说的是谁？可能有哪两种解读？</strong></p>
+    <p class="answer">→ 刘禅。一种解读是他昏庸无能；另一种是他"装傻保命"。</p>
+
+    <h4>西晋与东晋部分</h4>
+    <p><strong>5. 西晋速亡的三大原因是什么？</strong></p>
+    <p class="answer">→ 门阀政治（社会流动性冻结）、八王之乱（16年内战消耗军事力量）、五胡乱华（北方游牧民族趁虚而入）</p>
+
+    <p><strong>6. "何不食肉糜"说明了什么政治问题？</strong></p>
+    <p class="answer">→ 统治阶层与底层社会完全脱节</p>
+
+    <p><strong>7. 淝水之战的双方兵力对比是怎样的？</strong></p>
+    <p class="answer">→ 东晋8万 vs 前秦87万，东晋以少胜多</p>
+
+    <p><strong>8. "东山再起"说的是谁？</strong></p>
+    <p class="answer">→ 谢安。他隐居东山后出仕，在淝水之战中坐镇后方指挥。</p>
+
+    <h4>南北朝部分</h4>
+    <p><strong>9. 北魏孝文帝改革的核心内容是什么？</strong></p>
+    <p class="answer">→ 全面汉化：迁都洛阳、改鲜卑姓为汉姓、禁鲜卑语、穿汉服、与汉族通婚</p>
+
+    <p><strong>10. 为什么鲜卑族要主动汉化？</strong></p>
+    <p class="answer">→ 统治中原需要有效的行政体系，而当时只有汉文化提供了这套体系（儒学、官僚制、文字系统）</p>
+
+    <p><strong>11. 侯景之乱对南方造成了什么影响？</strong></p>
+    <p class="answer">→ 建康城被毁，江南经济遭严重破坏，门阀大量被杀，南方政权再未恢复元气</p>
+
+    <h4>世界史部分</h4>
+    <p><strong>12. 西罗马帝国灭亡于哪一年？</strong></p>
+    <p class="answer">→ 476年</p>
+
+    <p><strong>13. 基督教为什么能在罗马帝国崛起？</strong></p>
+    <p class="answer">→ 普世性（不分民族阶级）、组织性（教会体系）、来世许诺（精神慰藉）、填补权力真空</p>
+
+    <p><strong>14. 欧洲中世纪的封建制与中国秦汉的郡县制有什么根本区别？</strong></p>
+    <p class="answer">→ 封建制：领主世袭，"我的附庸的附庸不是我的附庸"；郡县制：官员中央任命，不世袭，可调换</p>
+
+    <p><strong>15. 同样是分裂和蛮族入侵，为什么中国能重新统一而欧洲不能？</strong></p>
+    <p class="answer">→ 三个关键因素：统一文字、"大一统"观念、少数民族主动汉化融入中华文明</p>
+  </div>
+</details>
+
+<!-- ========== 下期预告 ========== -->
+<h2>📢 下期预告</h2>
+<div class="card key-point">
+  <div class="card-title">第3期：隋唐 vs 伊斯兰黄金时代（581年—907年）</div>
+  <p>经过370年的分裂，中国重新统一，迎来了辉煌的隋唐盛世。几乎同时，阿拉伯半岛崛起了伊斯兰文明，建立了横跨亚非欧的庞大帝国。长安和巴格达，成为当时世界上两座最伟大的城市。</p>
+</div>
+
+<div class="nav">
+  <a href="0001-qinhan-vs-mediterranean.html">← 上一期：秦汉 vs 古代地中海世界</a>
+  <a href="0003-suitang-vs-islamic-golden.html">下一期：隋唐 vs 伊斯兰黄金时代 →</a>
+</div>
+
+<div class="sources">
+  <h3>知识来源</h3>
+  <ul>
+    <li>《三国志》陈寿 — 魏书、蜀书、吴书</li>
+    <li>《资治通鉴》司马光 — 汉纪、魏纪、晋纪</li>
+    <li>《世说新语》刘义庆 — 魏晋名士风流</li>
+    <li>《晋书》— 八王之乱、五胡十六国</li>
+    <li>《魏书》— 北魏孝文帝改革</li>
+    <li>《全球通史》斯塔夫里阿诺斯 — 第8-11章</li>
+    <li>《罗马帝国衰亡史》吉本 — 第4-10章</li>
+  </ul>
+</div>
+
+</body>
+</html>

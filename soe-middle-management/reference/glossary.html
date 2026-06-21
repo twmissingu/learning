@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>术语表与速查卡——国企中层管理技巧</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  h2 { font-size: 1.2rem; color: #16213e; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #3f51b5; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  th { background: #3f51b5; color: #fff; padding: 0.6rem 1rem; text-align: left; font-weight: 600; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid #eee; }
+  tr:last-child td { border-bottom: none; }
+  .en { color: #666; font-size: 0.85rem; }
+  .category { display: inline-block; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.3rem; }
+  .cat-pmi { background: #e3f2fd; color: #1565c0; }
+  .cat-agile { background: #e8f5e9; color: #2e7d32; }
+  .cat-quality { background: #fff3e0; color: #e65100; }
+  .cat-hr { background: #fce4ec; color: #c62828; }
+  .cat-soe { background: #f3e5f5; color: #6a1b9a; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.8rem; text-align: center; }
+  @media print { body { background: #fff; } .container { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>术语表与速查卡</h1>
+  <p class="subtitle">国企中层管理技巧课程配套参考 · 可打印</p>
+
+  <h2>项目管理核心术语</h2>
+  <table>
+    <tr><th>术语</th><th>英文</th><th>含义</th><th>分类</th></tr>
+    <tr><td>WBS</td><td class="en">Work Breakdown Structure</td><td>工作分解结构，把项目分解为可管理的工作包</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>关键路径</td><td class="en">Critical Path</td><td>决定项目最短工期的活动序列，浮动时间为0</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>浮动时间</td><td class="en">Float/Slack</td><td>活动可以延迟而不影响项目工期的时间</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>里程碑</td><td class="en">Milestone</td><td>项目中的关键时间点，通常标记重要交付物完成</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>挣值管理</td><td class="en">EVM (Earned Value Management)</td><td>综合进度和成本的绩效测量方法</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>SPI</td><td class="en">Schedule Performance Index</td><td>进度绩效指数 = EV/PV，<1表示进度落后</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>CPI</td><td class="en">Cost Performance Index</td><td>成本绩效指数 = EV/AC，<1表示成本超支</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>风险登记册</td><td class="en">Risk Register</td><td>记录所有已识别风险及其属性和应对措施</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>干系人</td><td class="en">Stakeholder</td><td>受项目影响或能影响项目的个人/组织</td><td><span class="category cat-pmi">PMI</span></td></tr>
+    <tr><td>变更控制</td><td class="en">Change Control</td><td>正式评估和批准/拒绝变更的流程</td><td><span class="category cat-pmi">PMI</span></td></tr>
+  </table>
+
+  <h2>敏捷/看板术语</h2>
+  <table>
+    <tr><th>术语</th><th>英文</th><th>含义</th><th>分类</th></tr>
+    <tr><td>Sprint</td><td class="en">Sprint/Iteration</td><td>敏捷开发中的固定时间周期（通常2-4周）</td><td><span class="category cat-agile">敏捷</span></td></tr>
+    <tr><td>每日站会</td><td class="en">Daily Standup</td><td>每天15分钟的同步会议：昨天做了什么/今天做什么/有什么阻塞</td><td><span class="category cat-agile">敏捷</span></td></tr>
+    <tr><td>回顾会</td><td class="en">Retrospective</td><td>Sprint结束时的改进会议：什么做得好/什么可以改进</td><td><span class="category cat-agile">敏捷</span></td></tr>
+    <tr><td>产品待办列表</td><td class="en">Product Backlog</td><td>所有待实现功能的优先级列表</td><td><span class="category cat-agile">敏捷</span></td></tr>
+    <tr><td>看板</td><td class="en">Kanban</td><td>可视化工作流的管理方法，限制在制品数量</td><td><span class="category cat-agile">敏捷</span></td></tr>
+    <tr><td>WIP限制</td><td class="en">WIP Limit</td><td>在制品（Work In Progress）数量上限，防止多任务并行</td><td><span class="category cat-agile">敏捷</span></td></tr>
+    <tr><td>累积流图</td><td class="en">CFD (Cumulative Flow Diagram)</td><td>可视化工作项在各状态的累积数量，识别瓶颈</td><td><span class="category cat-agile">敏捷</span></td></tr>
+    <tr><td>燃尽图</td><td class="en">Burndown Chart</td><td>可视化剩余工作量随时间的变化趋势</td><td><span class="category cat-agile">敏捷</span></td></tr>
+    <tr><td>OKR</td><td class="en">Objectives & Key Results</td><td>目标与关键结果，目标管理框架</td><td><span class="category cat-agile">敏捷</span></td></tr>
+  </table>
+
+  <h2>质量管理术语</h2>
+  <table>
+    <tr><th>术语</th><th>英文</th><th>含义</th><th>分类</th></tr>
+    <tr><td>质量门禁</td><td class="en">Quality Gate</td><td>关键节点的质量检查点，不达标不能进入下一阶段</td><td><span class="category cat-quality">质量</span></td></tr>
+    <tr><td>PDCA</td><td class="en">Plan-Do-Check-Act</td><td>戴明环，持续改进的四步循环</td><td><span class="category cat-quality">质量</span></td></tr>
+    <tr><td>代码Review</td><td class="en">Code Review</td><td>同行审查代码的实践，发现bug和知识传递</td><td><span class="category cat-quality">质量</span></td></tr>
+    <tr><td>CI/CD</td><td class="en">Continuous Integration/Delivery</td><td>持续集成/持续交付，自动化构建和部署</td><td><span class="category cat-quality">质量</span></td></tr>
+    <tr><td>静态扫描</td><td class="en">Static Analysis</td><td>不运行代码的情况下分析代码质量（如SonarQube）</td><td><span class="category cat-quality">质量</span></td></tr>
+    <tr><td>单元测试</td><td class="en">Unit Test</td><td>对最小代码单元（函数/方法）的测试</td><td><span class="category cat-quality">质量</span></td></tr>
+    <tr><td>冒烟测试</td><td class="en">Smoke Test</td><td>基本功能的快速验证，确认系统可以进行更深入测试</td><td><span class="category cat-quality">质量</span></td></tr>
+    <tr><td>回归测试</td><td class="en">Regression Test</td><td>修改代码后重新运行已有测试，确认没有引入新bug</td><td><span class="category cat-quality">质量</span></td></tr>
+  </table>
+
+  <h2>领导力与团队管理</h2>
+  <table>
+    <tr><th>术语</th><th>英文</th><th>含义</th><th>分类</th></tr>
+    <tr><td>情境领导</td><td class="en">Situational Leadership</td><td>根据下属能力/意愿调整领导风格（指令/教练/支持/授权）</td><td><span class="category cat-hr">领导力</span></td></tr>
+    <tr><td>SBI反馈</td><td class="en">Situation-Behavior-Impact</td><td>情境-行为-影响的结构化反馈模型</td><td><span class="category cat-hr">领导力</span></td></tr>
+    <tr><td>双因素理论</td><td class="en">Two-Factor Theory</td><td>赫茨伯格：保健因素消除不满，激励因素产生满意</td><td><span class="category cat-hr">领导力</span></td></tr>
+    <tr><td>1:1沟通</td><td class="en">One-on-One</td><td>管理者与直接下属的定期一对一面谈</td><td><span class="category cat-hr">领导力</span></td></tr>
+    <tr><td>向上管理</td><td class="en">Managing Up</td><td>主动建立有效的上下级工作关系</td><td><span class="category cat-hr">领导力</span></td></tr>
+    <tr><td>关键链法</td><td class="en">CCPM</td><td>关键链项目管理，集中管理buffer而非分散</td><td><span class="category cat-pmi">PMI</span></td></tr>
+  </table>
+
+  <h2>FOCUS项目专用术语</h2>
+  <table>
+    <tr><th>术语</th><th>含义</th><th>分类</th></tr>
+    <tr><td>竖井</td><td>独立的子系统（期权、B转H、港股通等）</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>并行跟账</td><td>新老系统同时运行，对比账务数据的阶段</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>并轨运行</td><td>新系统接管业务，老系统作为备份的阶段</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>单轨切换</td><td>完全切换到新系统，停用老系统</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>挡板</td><td>新老系统之间的适配层/中间件</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>UDF</td><td>用户自定义函数，系统间数据同步机制</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>CMDB</td><td>配置管理数据库，记录IT资产和配置项</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>CCE</td><td>测试环境平台</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>ICP/ICC</td><td>系统间通信配置</td><td><span class="category cat-soe">项目</span></td></tr>
+    <tr><td>2606/2609/2612</td><td>版本号，表示2026年6月/9月/12月发布</td><td><span class="category cat-soe">项目</span></td></tr>
+  </table>
+
+  <footer>
+    基于PMBOK第七版、敏捷实践指南、质量管理标准<br>
+    可打印此页作为速查卡
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2课：敏捷/看板/混合方法——选择适合你的方法论</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+  h2 { font-size: 1.4rem; color: #16213e; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #3f51b5; }
+  h3 { font-size: 1.15rem; color: #283593; margin: 1.5rem 0 0.8rem; }
+  p { margin-bottom: 1rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  .key-point { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .key-point strong { color: #1565c0; }
+  .warning { background: #fff3e0; border-left: 4px solid #e65100; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .warning strong { color: #e65100; }
+  .success { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .success strong { color: #2e7d32; }
+  .danger { background: #ffebee; border-left: 4px solid #c62828; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .danger strong { color: #c62828; }
+  .code-block { background: #263238; color: #eeffff; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 4px; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9rem; overflow-x: auto; white-space: pre; }
+  .flow-diagram { background: #fff; border: 1px solid #ddd; padding: 1.5rem; margin: 1rem 0; border-radius: 4px; text-align: center; }
+  .flow-diagram .arrow { color: #3f51b5; font-weight: bold; margin: 0 0.5rem; }
+  .flow-diagram .box { display: inline-block; background: #e8eaf6; padding: 0.5rem 1rem; border-radius: 4px; margin: 0.3rem; font-weight: 600; color: #283593; }
+  .flow-diagram .box-active { background: #3f51b5; color: #fff; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { padding: 0.7rem 1rem; text-align: left; border: 1px solid #ddd; }
+  th { background: #3f51b5; color: #fff; font-weight: 600; }
+  tr:nth-child(even) { background: #f5f5f5; }
+  tr:hover { background: #e8eaf6; }
+  .quiz { background: #f3e5f5; border: 1px solid #ce93d8; padding: 1.5rem; margin: 1.5rem 0; border-radius: 6px; }
+  .quiz h3 { color: #6a1b9a; margin-top: 0; }
+  .quiz .question { font-weight: 600; margin: 1rem 0 0.5rem; }
+  .quiz .options { list-style: upper-alpha; margin-left: 1.5rem; }
+  .quiz .answer { background: #fff; padding: 1rem; margin-top: 1rem; border-radius: 4px; border: 1px dashed #ce93d8; }
+  .quiz .answer strong { color: #6a1b9a; }
+  nav { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #ddd; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  nav a { display: inline-block; padding: 0.6rem 1.2rem; background: #3f51b5; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.95rem; }
+  nav a:hover { background: #283593; }
+  nav a.nav-index { background: #78909c; }
+  nav a.nav-index:hover { background: #546e7a; }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.8rem; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+  .col-card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 1rem; }
+  .col-card h4 { color: #3f51b5; margin-bottom: 0.5rem; font-size: 1rem; }
+  .col-card ul { margin-left: 1.2rem; font-size: 0.9rem; }
+  .layer-diagram { background: #fff; border: 1px solid #ddd; padding: 1.5rem; margin: 1rem 0; border-radius: 6px; }
+  .layer { padding: 1rem; margin: 0.5rem 0; border-radius: 4px; }
+  .layer-waterfall { background: #e3f2fd; border-left: 4px solid #1565c0; }
+  .layer-agile { background: #e8f5e9; border-left: 4px solid #2e7d32; }
+  .layer-kanban { background: #fff3e0; border-left: 4px solid #e65100; }
+  .layer-label { font-weight: 700; color: #1a1a2e; margin-bottom: 0.3rem; }
+  .layer-content { font-size: 0.9rem; color: #555; }
+  @media (max-width: 700px) {
+    .three-col { grid-template-columns: 1fr; }
+    nav { flex-direction: column; }
+    nav a { text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第2课：敏捷/看板/混合方法——选择适合你的方法论</h1>
+<p class="subtitle">理解三种方法论的本质差异，掌握混合方法在FOCUS项目中的落地实践</p>
+
+<!-- ==================== 1. 三种方法论对比 ==================== -->
+<h2>1. 三种方法论对比</h2>
+
+<p>没有"最好的"方法论，只有"最适合的"方法论。选择取决于项目特征、组织文化和团队成熟度。</p>
+
+<div class="three-col">
+  <div class="col-card">
+    <h4>瀑布（Waterfall）</h4>
+    <ul>
+      <li>阶段分明，线性推进</li>
+      <li>文档驱动，计划先行</li>
+      <li>变更成本随阶段递增</li>
+      <li>强调前期规划和控制</li>
+    </ul>
+  </div>
+  <div class="col-card">
+    <h4>敏捷（Agile/Scrum）</h4>
+    <ul>
+      <li>迭代交付，拥抱变更</li>
+      <li>自组织团队，持续反馈</li>
+      <li>Sprint驱动，小步快跑</li>
+      <li>强调人与交互胜于流程</li>
+    </ul>
+  </div>
+  <div class="col-card">
+    <h4>看板（Kanban）</h4>
+    <ul>
+      <li>可视化工作流</li>
+      <li>限制在制品（WIP）</li>
+      <li>持续流动，拉动式生产</li>
+      <li>强调效率和瓶颈识别</li>
+    </ul>
+  </div>
+</div>
+
+<h3>瀑布（Waterfall）详解</h3>
+<div class="key-point">
+  <strong>核心特征：</strong>需求→设计→开发→测试→上线，每阶段必须完成才能进入下一阶段。<br>
+  <strong>适用场景：</strong>需求明确、合规要求高、变更成本大的项目（如政府采购、金融核心系统上线）。<br>
+  <strong>FOCUS映射：</strong>整体项目架构——开发→并行→仿真→全网→切换，阶段门禁清晰。
+</div>
+
+<h3>敏捷（Agile/Scrum）详解</h3>
+<div class="key-point">
+  <strong>核心特征：</strong>以Sprint为单位迭代交付，每个Sprint产出可工作的增量。<br>
+  <strong>核心角色：</strong>Product Owner（产品负责人）、Scrum Master（敏捷教练）、Development Team（开发团队）。<br>
+  <strong>核心仪式：</strong>Sprint Planning、Daily Standup、Sprint Review、Retrospective。<br>
+  <strong>适用场景：</strong>需求不确定、需要快速反馈、技术风险高的项目。<br>
+  <strong>FOCUS映射：</strong>各子系统内部的开发迭代——每个版本（2606/2609/2612）内的Sprint级开发。
+</div>
+
+<h3>看板（Kanban）详解</h3>
+<div class="key-point">
+  <strong>核心特征：</strong>可视化工作流，限制在制品（WIP），管理流动效率。<br>
+  <strong>核心指标：</strong>Lead Time（交付周期）、Throughput（吞吐量）、WIP（在制品数量）。<br>
+  <strong>适用场景：</strong>运维类工作、持续交付、问题跟踪、需求池管理。<br>
+  <strong>FOCUS映射：</strong>并行跟账阶段的日常问题处理——缺陷流转、变更请求跟踪。
+</div>
+
+<div class="warning">
+  <strong>常见误区：</strong>很多团队把"每日站会"+"两周一个Sprint"当作敏捷，但如果没有真正的迭代交付和持续改进，只是形式上的"伪敏捷"。方法论的灵魂是思维方式，不是仪式。
+</div>
+
+<!-- ==================== 2. 混合方法 ==================== -->
+<h2>2. 混合方法（Hybrid）——最适合FOCUS项目</h2>
+
+<h3>为什么需要混合？</h3>
+<p>FOCUS二批次项目面临双重约束：</p>
+<ul>
+  <li><strong>合规约束：</strong>国企项目必须满足审计、审批、文档归档等刚性要求——这是瀑布的强项</li>
+  <li><strong>技术约束：</strong>多子系统并行开发，需求细节在开发中逐步明确——这是敏捷的强项</li>
+  <li><strong>运维约束：</strong>并行跟账阶段大量问题需要快速流转处理——这是看板的强项</li>
+</ul>
+
+<div class="success">
+  <strong>推荐模型：</strong>宏观瀑布 + 微观敏捷 + 运维看板。三层方法论各司其职，不互相冲突。
+</div>
+
+<h3>三层混合结构</h3>
+<div class="layer-diagram">
+  <div class="layer layer-waterfall">
+    <div class="layer-label">第一层：项目层（瀑布）</div>
+    <div class="layer-content">
+      整体项目按阶段线性推进：2606 → 2609 → 2612 → 仿真 → 全网 → 切换<br>
+      每个阶段有明确的门禁标准和交付物要求，变更走正式流程
+    </div>
+  </div>
+  <div class="layer layer-agile">
+    <div class="layer-label">第二层：版本层（敏捷）</div>
+    <div class="layer-content">
+      每个版本内部按Sprint迭代开发（2-4周一个Sprint）<br>
+      Sprint Planning → Daily Standup → Sprint Review → Retrospective<br>
+      每个Sprint产出可测试的功能增量
+    </div>
+  </div>
+  <div class="layer layer-kanban">
+    <div class="layer-label">第三层：执行层（看板）</div>
+    <div class="layer-content">
+      日常任务、缺陷修复、需求变更通过看板可视化流转<br>
+      To Do → In Progress → Testing → Done<br>
+      WIP限制确保团队聚焦，避免多任务切换损耗
+    </div>
+  </div>
+</div>
+
+<div class="flow-diagram">
+  <strong>FOCUS项目时间线与方法论对应</strong><br><br>
+  <span class="box">2606版本</span>
+  <span class="arrow">→</span>
+  <span class="box">2609版本</span>
+  <span class="arrow">→</span>
+  <span class="box">2612版本</span>
+  <span class="arrow">→</span>
+  <span class="box">仿真测试</span>
+  <span class="arrow">→</span>
+  <span class="box">全网测试</span>
+  <span class="arrow">→</span>
+  <span class="box box-active">单轨切换</span>
+  <br><br>
+  <span style="color:#2e7d32;">■</span> 敏捷迭代（每个版本内）
+  &nbsp;&nbsp;
+  <span style="color:#1565c0;">■</span> 瀑布门禁（阶段间）
+  &nbsp;&nbsp;
+  <span style="color:#e65100;">■</span> 看板流转（日常执行）
+</div>
+
+<!-- ==================== 3. Scrum核心实践 ==================== -->
+<h2>3. Scrum核心实践详解</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>仪式</th>
+      <th>目的</th>
+      <th>时间</th>
+      <th>参与者</th>
+      <th>FOCUS变通做法</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Sprint Planning</strong><br>版本计划会</td>
+      <td>确定本Sprint要交付的Story和任务拆解</td>
+      <td>2-4小时</td>
+      <td>PO + 团队</td>
+      <td>结合版本计划会，用WBS任务包替代User Story</td>
+    </tr>
+    <tr>
+      <td><strong>Daily Standup</strong><br>每日站会</td>
+      <td>同步进度、暴露阻塞、协调依赖</td>
+      <td>15分钟</td>
+      <td>开发团队</td>
+      <td>可改为每日晨会，增加"需要协调的跨组问题"</td>
+    </tr>
+    <tr>
+      <td><strong>Sprint Review</strong><br>版本评审会</td>
+      <td>演示Sprint成果，收集反馈</td>
+      <td>1-2小时</td>
+      <td>PO + 干系人</td>
+      <td>包装为"版本验收会"，输出正式验收报告</td>
+    </tr>
+    <tr>
+      <td><strong>Retrospective</strong><br>回顾会</td>
+      <td>识别改进点，制定行动项</td>
+      <td>1-1.5小时</td>
+      <td>团队内部</td>
+      <td>可合并到月度总结会，用"问题清单+改进措施"格式</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="code-block">Sprint节奏示例（以2周Sprint为例）：
+
+Day 1    ：Sprint Planning（上午4h）
+Day 2-9  ：开发 + 每日站会（15min）
+Day 10   ：代码冻结 + 提测
+Day 11-12：测试 + Bug修复
+Day 13   ：Sprint Review（演示验收）
+Day 14   ：Retrospective + 下一Sprint准备</div>
+
+<div class="warning">
+  <strong>国企变通原则：</strong>保留敏捷精神（迭代、反馈、改进），形式上适应国企文化（文档、汇报、审批）。不要试图改变组织文化，而是用组织接受的语言包装敏捷实践。
+</div>
+
+<!-- ==================== 4. 看板实践详解 ==================== -->
+<h2>4. 看板实践详解</h2>
+
+<h3>看板板设计</h3>
+<div class="flow-diagram">
+  <strong>FOCUS并行跟账阶段看板示例</strong><br><br>
+  <span class="box" style="background:#ffcdd2;">待处理<br><small>To Do</small></span>
+  <span class="arrow">→</span>
+  <span class="box" style="background:#fff9c4;">处理中<br><small>In Progress</small></span>
+  <span class="arrow">→</span>
+  <span class="box" style="background:#c8e6c9;">测试验证<br><small>Testing</small></span>
+  <span class="arrow">→</span>
+  <span class="box" style="background:#e8eaf6;">已完成<br><small>Done</small></span>
+  <br><br>
+  <small>WIP限制：处理中 ≤ 3 &nbsp;|&nbsp; 测试验证 ≤ 2</small>
+</div>
+
+<h3>WIP限制——为什么限制在制品能提高效率？</h3>
+<div class="key-point">
+  <strong>核心原理：</strong>多任务切换有隐性成本。每切换一次任务，大脑需要15-23分钟重新进入状态。<br>
+  <strong>WIP限制的作用：</strong>
+  <ul>
+    <li>强制聚焦：完成一个再开始下一个</li>
+    <li>暴露瓶颈：某个列堆积时，说明下游有阻塞</li>
+    <li>缩短Lead Time：任务更快从头到尾流转完成</li>
+  </ul>
+</div>
+
+<div class="danger">
+  <strong>反模式：</strong>同时开5个任务，每个都做到80%，没有一个能交付。WIP限制就是用来防止这种情况的。
+</div>
+
+<h3>累积流图（CFD）——识别瓶颈</h3>
+<p>累积流图是看板的核心分析工具，通过观察各阶段"色带"的宽度变化来识别瓶颈：</p>
+<ul>
+  <li><strong>色带变宽</strong>：该阶段堆积，说明下游有瓶颈</li>
+  <li><strong>色带变窄</strong>：该阶段空闲，说明上游供应不足</li>
+  <li><strong>整体变宽</strong>：系统WIP过高，需要收紧限制</li>
+</ul>
+
+<h3>FOCUS项目中的看板应用场景</h3>
+<table>
+  <thead>
+    <tr>
+      <th>场景</th>
+      <th>看板列设计</th>
+      <th>WIP建议</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>并行跟账缺陷处理</td>
+      <td>新增 → 分析中 → 修复中 → 验证中 → 关闭</td>
+      <td>修复中 ≤ 5</td>
+    </tr>
+    <tr>
+      <td>需求变更管理</td>
+      <td>待评审 → 评审中 → 待开发 → 开发中 → 已上线</td>
+      <td>开发中 ≤ 3</td>
+    </tr>
+    <tr>
+      <td>跨组协调事项</td>
+      <td>待沟通 → 沟通中 → 等待反馈 → 已确认</td>
+      <td>沟通中 ≤ 4</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== 5. FOCUS项目方法论映射 ==================== -->
+<h2>5. FOCUS项目方法论映射</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>阶段</th>
+      <th>推荐方法</th>
+      <th>具体实践</th>
+      <th>关键交付物</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>开发测试<br>（2606/2609/2612）</td>
+      <td><strong>敏捷</strong></td>
+      <td>Sprint迭代（2-4周）、每日站会、版本评审、回顾会</td>
+      <td>版本发布说明、测试报告、Sprint燃尽图</td>
+    </tr>
+    <tr>
+      <td>并行跟账</td>
+      <td><strong>看板</strong></td>
+      <td>可视化问题流转、WIP限制、每日站会聚焦阻塞</td>
+      <td>问题跟踪看板、周报、风险升级清单</td>
+    </tr>
+    <tr>
+      <td>仿真测试</td>
+      <td><strong>混合</strong></td>
+      <td>阶段门禁（瀑布）+ 迭代修复（敏捷）+ 问题流转（看板）</td>
+      <td>仿真报告、缺陷统计、门禁检查表</td>
+    </tr>
+    <tr>
+      <td>全网测试</td>
+      <td><strong>瀑布</strong></td>
+      <td>严格按计划执行，变更走正式审批流程</td>
+      <td>全网测试方案、执行日志、问题汇总</td>
+    </tr>
+    <tr>
+      <td>单轨切换</td>
+      <td><strong>瀑布</strong></td>
+      <td>一次性切换，无迭代空间，按Checklist逐项确认</td>
+      <td>切换方案、回滚预案、切换确认书</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="success">
+  <strong>选择方法论的核心原则：</strong>需求不确定性越高，越偏向敏捷；合规要求越高，越偏向瀑布；任务流转越频繁，越需要看板。FOCUS项目的不同阶段恰好对应不同的不确定性特征，所以混合方法是最优解。
+</div>
+
+<!-- ==================== 6. 国企环境下的敏捷变通 ==================== -->
+<h2>6. 国企环境下的敏捷变通</h2>
+
+<h3>国企推行敏捷的四大挑战</h3>
+<table>
+  <thead>
+    <tr>
+      <th>挑战</th>
+      <th>具体表现</th>
+      <th>影响</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>审批流程长</td>
+      <td>需求变更需多级审批，无法快速响应</td>
+      <td>Sprint计划频繁被打断</td>
+    </tr>
+    <tr>
+      <td>层级文化</td>
+      <td>决策集中在领导层，团队自组织空间有限</td>
+      <td>Scrum Master难以发挥作用</td>
+    </tr>
+    <tr>
+      <td>文档要求高</td>
+      <td>审计、合规要求完整的文档记录</td>
+      <td>敏捷"可工作的软件胜于详尽的文档"难以落地</td>
+    </tr>
+    <tr>
+      <td>考核机制</td>
+      <td>个人绩效导向，与团队协作文化冲突</td>
+      <td>团队成员倾向"各扫门前雪"</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>解决方案：保留精神，适应形式</h3>
+
+<div class="key-point">
+  <strong>原则：</strong>用国企接受的语言和形式包装敏捷实践。不搞"敏捷革命"，搞"渐进式改良"。
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>敏捷实践</th>
+      <th>国企变通做法</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sprint Review</td>
+      <td>包装为"版本验收会"，输出正式验收报告给领导审阅</td>
+    </tr>
+    <tr>
+      <td>Product Backlog</td>
+      <td>用Excel需求跟踪表替代，保留优先级排序功能</td>
+    </tr>
+    <tr>
+      <td>User Story</td>
+      <td>用传统需求规格说明书的格式，但保留"作为...我需要...以便..."的结构</td>
+    </tr>
+    <tr>
+      <td>Retrospective</td>
+      <td>合并到月度总结会，用"问题清单+改进措施+责任人+完成时间"格式</td>
+    </tr>
+    <tr>
+      <td>Daily Standup</td>
+      <td>改为每日晨会15分钟，增加"需要领导协调的事项"环节</td>
+    </tr>
+    <tr>
+      <td>敏捷看板</td>
+      <td>用Jira/禅道等工具的看板视图，同时生成日报/周报</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="warning">
+  <strong>渐进式引入策略：</strong>
+  <ol>
+    <li><strong>第一阶段：</strong>先在团队内部试行每日站会和Sprint迭代，不对外宣传"敏捷"</li>
+    <li><strong>第二阶段：</strong>用版本评审会替代部分汇报机制，让领导看到迭代交付的价值</li>
+    <li><strong>第三阶段：</strong>引入看板工具，用数据（Lead Time、吞吐量）证明效率提升</li>
+    <li><strong>第四阶段：</strong>形成团队自己的节奏，逐步扩展到跨团队协作</li>
+  </ol>
+</div>
+
+<div class="danger">
+  <strong>切忌：</strong>不要在全员大会上宣布"我们要转型敏捷"——这会触发国企的"变革免疫"反应。让效果说话，而不是让方法论说话。
+</div>
+
+<!-- ==================== 7. 课后自检题 ==================== -->
+<h2>7. 课后自检题</h2>
+
+<div class="quiz">
+  <h3>题目一</h3>
+  <p class="question">FOCUS项目进入并行跟账阶段，每天有大量缺陷需要处理，团队经常同时处理多个缺陷但完成率低。以下哪个方法最适合改善？</p>
+  <ul class="options">
+    <li>引入Scrum，按Sprint规划缺陷修复</li>
+    <li>引入看板，可视化缺陷流转并设置WIP限制</li>
+    <li>加强瀑布式计划，制定详细的缺陷修复甘特图</li>
+    <li>增加人手，分组并行处理</li>
+  </ul>
+  <div class="answer">
+    <strong>答案：B</strong><br>
+    并行跟账阶段的缺陷处理是典型的"持续流动"型工作，适合用看板管理。WIP限制可以解决"同时做多个但完成率低"的问题。Scrum更适合有计划的迭代开发，瀑布式计划对高频缺陷处理过于笨重，增加人手不解决多任务切换的根本问题。
+  </div>
+</div>
+
+<div class="quiz">
+  <h3>题目二</h3>
+  <p class="question">领导要求每周提交详细的项目进展报告，但你的团队在用敏捷方式迭代开发。以下哪种做法最合理？</p>
+  <ul class="options">
+    <li>放弃敏捷，回归瀑布式管理以满足汇报要求</li>
+    <li>坚持敏捷，拒绝额外的汇报要求</li>
+    <li>保留敏捷迭代，将Sprint Review成果包装为周报格式提交</li>
+    <li>让团队成员各自写日报，汇总后提交</li>
+  </ul>
+  <div class="answer">
+    <strong>答案：C</strong><br>
+    这是典型的"保留敏捷精神，适应国企形式"的场景。Sprint Review的成果（完成的功能、遗留问题、下一步计划）完全可以包装为周报格式。既满足领导的汇报需求，又不破坏团队的迭代节奏。
+  </div>
+</div>
+
+<div class="quiz">
+  <h3>题目三</h3>
+  <p class="question">FOCUS项目整体进度紧张，领导要求"所有子系统必须在2612版本前完成全部开发"。你认为应该用什么方法来管理整体进度？</p>
+  <ul class="options">
+    <li>全部改用敏捷，让各子系统团队自组织</li>
+    <li>用瀑布方法管理整体里程碑，各子系统内部用敏捷迭代</li>
+    <li>用看板管理所有工作，不区分层级</li>
+    <li>取消所有迭代，按传统瀑布一次性开发</li>
+  </ul>
+  <div class="answer">
+    <strong>答案：B</strong><br>
+    这正是混合方法的典型应用场景。整体里程碑（2606→2609→2612）是明确的、有截止日期的、需要向上汇报的——适合瀑布式管控。各子系统内部的开发细节是不确定的、需要迭代的——适合敏捷。两层方法论不冲突，各管各的。
+  </div>
+</div>
+
+<!-- ==================== 导航 ==================== -->
+<nav>
+  <a href="0001-pmbok-framework.html">← 上一课：PMBOK核心框架</a>
+  <a href="index.html" class="nav-index">课程索引</a>
+  <a href="0003-soe-project-special.html">下一课：国企项目管理的特殊性 →</a>
+</nav>
+
+<footer>
+  <p>知识来源：</p>
+  <ul>
+    <li>《敏捷实践指南》（PMI + Agile Alliance, 2017）</li>
+    <li>《看板方法：科技企业渐进变革成功之道》（David J. Anderson, 2010）</li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十一课：如何判断经济周期阶段</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .checklist { background: white; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+  .checklist h4 { color: #0f3460; margin-bottom: 1rem; }
+  .checklist ul { list-style: none; }
+  .checklist li { padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; }
+  .checklist li::before { content: "☐ "; color: #999; }
+  .checklist li.checked::before { content: "☑ "; color: #28a745; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第十一课：如何判断经济周期阶段</h1>
+<p class="subtitle">综合信号 · 判断框架 · 实战案例 ｜ 学习时间：约40分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+建立一套完整的经济周期判断框架，学会综合多个指标判断当前处于哪个阶段，为投资决策提供依据。
+</div>
+
+<h2>一、判断周期的核心指标</h2>
+
+<div class="flow-diagram">
+    经济周期判断的"四大金刚"
+    ┌─────────────────────────────────────┐
+    │  1. GDP增速    → 经济总量           │
+    │  2. CPI        → 通胀水平           │
+    │  3. PMI        → 经济景气度         │
+    │  4. 央行政策   → 政策方向           │
+    └─────────────────────────────────────┘
+                    +
+    ┌─────────────────────────────────────┐
+    │  辅助指标：                          │
+    │  - 社融/M2（流动性）                 │
+    │  - 利率（资金成本）                  │
+    │  - 就业数据（经济健康度）            │
+    │  - 库存周期（企业行为）              │
+    └─────────────────────────────────────┘
+</div>
+
+<h2>二、四阶段信号清单</h2>
+
+<h3>复苏期信号</h3>
+
+<div class="checklist">
+<h4>复苏期 checklist</h4>
+<ul>
+<li class="checked">GDP增速触底回升（但仍低于潜在增长率）</li>
+<li class="checked">PMI从50以下回升至50以上</li>
+<li class="checked">CPI仍在低位（无通胀压力）</li>
+<li class="checked">央行维持宽松（降息降准）</li>
+<li class="checked">社融增加（信贷扩张）</li>
+<li class="checked">企业开始补库存</li>
+<li class="checked">消费者信心回升</li>
+</ul>
+</div>
+
+<div class="invest-link">
+<strong>复苏期确认信号：</strong>PMI连续3个月>50 + 社融持续增加 + 央行仍在宽松<br>
+<strong>投资策略：</strong>逐步加仓股票，减少现金
+</div>
+
+<h3>过热期信号</h3>
+
+<div class="checklist">
+<h4>过热期 checklist</h4>
+<ul>
+<li>GDP增速高于潜在增长率</li>
+<li>CPI持续上升（>3%）</li>
+<li>PMI持续>52</li>
+<li>央行开始收紧（加息或减少放水）</li>
+<li>工资上涨压力</li>
+<li>资产价格泡沫迹象</li>
+<li>市场情绪过度乐观</li>
+</ul>
+</div>
+
+<div class="invest-link">
+<strong>过热期确认信号：</strong>CPI连续3个月上升 + 央行表态转鹰 + PMI>52<br>
+<strong>投资策略：</strong>减少股票久期，增配大宗商品和现金
+</div>
+
+<h3>滞胀期信号</h3>
+
+<div class="checklist">
+<h4>滞胀期 checklist</h4>
+<ul>
+<li>GDP增速下降</li>
+<li>CPI仍在高位</li>
+<li>PMI开始回落</li>
+<li>央行左右为难（不敢加息也不敢降息）</li>
+<li>企业利润下降（成本上升+需求减弱）</li>
+<li>就业市场恶化</li>
+<li>消费者信心下降</li>
+</ul>
+</div>
+
+<div class="invest-link">
+<strong>滞胀期确认信号：</strong>GDP增速↓ + CPI高位 + 央行两难<br>
+<strong>投资策略：</strong>防守为主，增加现金和黄金，减少股票
+</div>
+
+<h3>衰退期信号</h3>
+
+<div class="checklist">
+<h4>衰退期 checklist</h4>
+<ul>
+<li>GDP增速大幅下滑（甚至负增长）</li>
+<li>CPI下降（通缩风险）</li>
+<li>PMI持续<50</li>
+<li>央行大幅降息</li>
+<li>社融低迷（信贷需求弱）</li>
+<li>企业裁员增加</li>
+<li>消费者信心低迷</li>
+</ul>
+</div>
+
+<div class="invest-link">
+<strong>衰退期确认信号：</strong>GDP负增长或大幅下滑 + PMI<50 + 央行连续降息<br>
+<strong>投资策略：</strong>重仓债券，减少股票，等待复苏信号
+</div>
+
+<h2>三、综合判断框架</h2>
+
+<div class="flow-diagram">
+    收集数据
+        ↓
+    ┌─────────────────────────────────────┐
+    │  GDP增速：___%  (趋势：↑/↓/→)       │
+    │  CPI：___%     (趋势：↑/↓/→)       │
+    │  PMI：___      (趋势：↑/↓/→)       │
+    │  央行政策：宽松/中性/紧缩            │
+    │  社融趋势：增加/持平/减少            │
+    └─────────────────────────────────────┘
+        ↓
+    综合判断
+        ↓
+    ┌─────────────────────────────────────┐
+    │  复苏：GDP↑ CPI↓ PMI↑ 央行宽松     │
+    │  过热：GDP↑ CPI↑ PMI↑ 央行收紧     │
+    │  滞胀：GDP↓ CPI↑ PMI↓ 央行两难     │
+    │  衰退：GDP↓ CPI↓ PMI↓ 央行宽松     │
+    └─────────────────────────────────────┘
+        ↓
+    对应资产配置
+</div>
+
+<div class="warning">
+<strong>判断的难点</strong>
+<ol>
+<li><strong>信号不一致：</strong>可能GDP在降但PMI在升，需要判断哪个更可信</li>
+<li><strong>转折点难判断：</strong>从衰退到复苏的拐点最难确认</li>
+<li><strong>政策干扰：</strong>政府刺激可能延长或缩短某个阶段</li>
+<li><strong>外部冲击：</strong>疫情、战争等可以瞬间改变周期</li>
+</ol>
+</div>
+
+<h2>四、实战案例：判断2024年中国经济</h2>
+
+<div class="case-study">
+<h4>2024年中国经济数据（假设场景）</h4>
+<div class="timeline">
+<p><strong>GDP增速：</strong>5.0%（目标5%，勉强完成）</p>
+<p><strong>CPI：</strong>0.3%（极低，通缩风险）</p>
+<p><strong>PMI：</strong>49.8（略低于50）</p>
+<p><strong>央行：</strong>多次降息降准（宽松）</p>
+<p><strong>社融：</strong>增速放缓，结构不佳</p>
+</div>
+</div>
+
+<div class="flow-diagram">
+    判断过程：
+
+    GDP 5.0% → 增速尚可，但低于过去
+    CPI 0.3% → 极低，通缩风险
+    PMI 49.8 → 略低于50，收缩边缘
+    央行 → 宽松（降息降准）
+    社融 → 增速放缓
+
+    综合判断：衰退末期 / 复苏初期
+
+    证据：
+    - GDP还在支撑 → 不是深度衰退
+    - CPI极低 → 需求不足
+    - PMI接近50 → 边际改善
+    - 央行持续宽松 → 政策在发力
+
+    结论：衰退末期，复苏曙光初现
+</div>
+
+<div class="invest-link">
+<strong>基于判断的投资策略：</strong><br><br>
+<strong>当前阶段：</strong>衰退末期→复苏初期<br>
+<strong>配置建议：</strong><br>
+- 股票：30-40%（逐步加仓，选择估值低+受益于复苏的板块）<br>
+- 债券：40-50%（仍有降息空间，债券仍有表现）<br>
+- 现金：10-20%（保留灵活性）<br>
+- 黄金：5-10%（对冲不确定性）<br><br>
+<strong>重点关注：</strong>PMI是否持续>50、社融结构是否改善、CPI是否触底回升
+</div>
+
+<h2>五、库存周期：企业行为的领先信号</h2>
+
+<div class="key-point">
+<strong>库存周期（基钦周期）</strong>
+企业库存变化是经济周期的领先指标，因为库存变化反映了企业对未来需求的预期。<br><br>
+<strong>四个阶段：</strong><br>
+1. <strong>被动去库存：</strong>需求回升，但库存还在下降 → 复苏初期<br>
+2. <strong>主动补库存：</strong>需求旺盛，企业主动增加库存 → 扩张期<br>
+3. <strong>被动补库存：</strong>需求下降，但库存还在增加 → 见顶信号<br>
+4. <strong>主动去库存：</strong>需求低迷，企业主动减少库存 → 衰退期
+</div>
+
+<div class="invest-link">
+<strong>库存周期的投资含义：</strong><br>
+- 被动去库存 → 买入股票（复苏信号）<br>
+- 主动补库存 → 持有周期股（扩张期）<br>
+- 被动补库存 → 开始减仓（见顶信号）<br>
+- 主动去库存 → 防守配置（衰退期）
+</div>
+
+<h2>六、避免常见的判断错误</h2>
+
+<div class="danger">
+<strong>常见错误</strong>
+<ol>
+<li><strong>只看单一指标：</strong>只看GDP或只看PMI，容易误判</li>
+<li><strong>忽视趋势：</strong>只看绝对值，不看变化方向</li>
+<li><strong>线性外推：</strong>认为当前趋势会一直持续</li>
+<li><strong>忽视政策：</strong>政策可以改变周期走向</li>
+<li><strong>过度自信：</strong>周期判断是概率游戏，不是确定性判断</li>
+</ol>
+</div>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li>判断周期要看"四大金刚"+辅助指标的综合信号</li>
+<li>每个阶段都有对应的信号清单</li>
+<li>信号不一致时，要分析原因而不是强行归类</li>
+<li>库存周期是重要的领先指标</li>
+<li>周期判断是概率游戏，要保持谦逊</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. 如果GDP增速5%，CPI 2%，PMI 51，央行在降息，你认为处于什么阶段？</summary>
+<div class="answer">
+<p><strong>复苏期。</strong><br>
+- GDP 5%：尚可，但可能低于潜在增长率<br>
+- CPI 2%：温和，无通胀压力<br>
+- PMI 51：扩张区间，景气改善<br>
+- 央行降息：仍在支持经济<br><br>
+这是典型的复苏期特征。策略：逐步加仓股票。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 为什么说"被动补库存"是见顶信号？</summary>
+<div class="answer">
+<p>被动补库存意味着：<br>
+- 需求已经开始下降（企业卖不动了）<br>
+- 但库存还在增加（之前的订单还在生产）<br>
+- 供需开始失衡<br><br>
+这是经济从过热转向滞胀的信号。企业很快会意识到库存积压，开始主动去库存（减少生产、裁员），经济进入衰退。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 如何判断经济是"衰退末期"还是"复苏初期"？</summary>
+<div class="answer">
+<p>关键看<strong>边际变化</strong>：<br><br>
+<strong>衰退末期：</strong><br>
+- GDP仍在低位，但降速放缓<br>
+- PMI接近50，但仍在50以下<br>
+- 央行已大幅降息，政策底出现<br><br>
+<strong>复苏初期：</strong><br>
+- GDP增速开始回升<br>
+- PMI重回50以上<br>
+- 社融结构改善（中长期贷款增加）<br><br>
+<strong>分界线：</strong>PMI连续3个月>50 + 社融结构改善 = 复苏确认</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0010-reading-economic-data.html">← 上一课</a>
+<a href="0012-predicting-policy.html">下一课：如何预判政策走向 →</a>
+</div>
+
+<div class="source">
+知识来源：美林投资时钟、库存周期理论、霍华德·马克斯《周期》
+</div>
+
+</div>
+</body>
+</html>

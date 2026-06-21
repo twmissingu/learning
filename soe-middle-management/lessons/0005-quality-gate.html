@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第5课：质量门禁机制——把问题拦在提测之前</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.7; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  h2 { font-size: 1.35rem; color: #16213e; margin: 2.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid #3f51b5; }
+  h3 { font-size: 1.1rem; color: #283593; margin: 1.8rem 0 0.8rem; }
+  h4 { font-size: 1rem; color: #3949ab; margin: 1.2rem 0 0.6rem; }
+  p { margin-bottom: 0.8rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { color: #1a1a2e; }
+
+  /* Key Point */
+  .key-point { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 1rem 1.2rem; margin: 1.2rem 0; border-radius: 0 6px 6px 0; }
+  .key-point strong { color: #1565c0; }
+
+  /* Warning */
+  .warning { background: #fff3e0; border-left: 4px solid #e65100; padding: 1rem 1.2rem; margin: 1.2rem 0; border-radius: 0 6px 6px 0; }
+  .warning strong { color: #e65100; }
+
+  /* Success */
+  .success { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 1rem 1.2rem; margin: 1.2rem 0; border-radius: 0 6px 6px 0; }
+  .success strong { color: #2e7d32; }
+
+  /* Danger */
+  .danger { background: #fce4ec; border-left: 4px solid #c62828; padding: 1rem 1.2rem; margin: 1.2rem 0; border-radius: 0 6px 6px 0; }
+  .danger strong { color: #c62828; }
+
+  /* Code Block */
+  .code-block { background: #263238; color: #eeffff; padding: 1.2rem 1.5rem; border-radius: 6px; margin: 1.2rem 0; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.9rem; line-height: 1.6; white-space: pre; }
+
+  /* Flow Diagram */
+  .flow-diagram { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; text-align: center; overflow-x: auto; }
+  .flow-diagram .flow-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
+  .flow-diagram .flow-node { display: inline-block; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+  .flow-diagram .flow-normal { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+  .flow-diagram .flow-gate { background: #fff3e0; color: #e65100; border: 2px solid #ff9800; }
+  .flow-diagram .flow-arrow { font-size: 1.2rem; color: #999; margin: 0 0.2rem; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.9rem; }
+  th { background: #3f51b5; color: #fff; padding: 0.7rem 1rem; text-align: left; font-weight: 600; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid #e0e0e0; }
+  tr:nth-child(even) { background: #f5f5f5; }
+  tr:hover { background: #e8eaf6; }
+
+  /* Quiz */
+  .quiz { background: #f3e5f5; border: 1px solid #ce93d8; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .quiz h3 { color: #6a1b9a; margin-top: 0; }
+  .quiz ol { margin-left: 1.2rem; }
+  .quiz li { margin-bottom: 0.8rem; }
+  .quiz .answer { background: #fff; border: 1px dashed #ce93d8; border-radius: 4px; padding: 0.8rem 1rem; margin-top: 0.5rem; display: none; }
+  .quiz .show-btn { display: inline-block; margin-top: 0.5rem; padding: 0.3rem 0.8rem; background: #7b1fa2; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+  .quiz .show-btn:hover { background: #6a1b9a; }
+
+  /* Navigation */
+  nav { display: flex; justify-content: space-between; margin: 3rem 0 1.5rem; padding-top: 1.5rem; border-top: 2px solid #e0e0e0; }
+  nav a { color: #3f51b5; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border: 1px solid #3f51b5; border-radius: 4px; font-size: 0.9rem; }
+  nav a:hover { background: #3f51b5; color: #fff; }
+
+  /* Footer */
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.8rem; text-align: center; line-height: 1.8; }
+
+  /* Section number */
+  .section-num { display: inline-block; background: #3f51b5; color: #fff; width: 1.8rem; height: 1.8rem; line-height: 1.8rem; text-align: center; border-radius: 50%; font-size: 0.85rem; font-weight: 700; margin-right: 0.5rem; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第5课：质量门禁机制</h1>
+<p class="subtitle">把问题拦在提测之前 —— Quality Gate实践与FOCUS项目落地</p>
+
+<!-- ==================== 1. 理论基础 ==================== -->
+<h2><span class="section-num">1</span> 质量管理理论基础</h2>
+
+<h3>1.1 质量管理三部曲</h3>
+<p>朱兰（Juran）提出质量管理由三个过程组成：</p>
+<ol>
+  <li><strong>质量规划（Quality Planning）</strong>——确定质量标准和实现路径</li>
+  <li><strong>质量保证（Quality Assurance）</strong>——过程审计，确保流程被遵守</li>
+  <li><strong>质量控制（Quality Control）</strong>——检验交付物，发现并纠正缺陷</li>
+</ol>
+
+<div class="key-point">
+  <strong>核心区分：</strong>质量保证关注<strong>过程</strong>（做得对不对），质量控制关注<strong>结果</strong>（东西好不好）。中层管理者的重心应放在质量保证上——管好过程，结果自然可控。
+</div>
+
+<h3>1.2 戴明环（PDCA）</h3>
+<p>所有质量改进都遵循PDCA循环：</p>
+<ul>
+  <li><strong>Plan</strong>——识别问题，制定改进计划</li>
+  <li><strong>Do</strong>——小范围试行改进措施</li>
+  <li><strong>Check</strong>——度量效果，对比目标</li>
+  <li><strong>Act</strong>——固化有效措施，或调整后重新循环</li>
+</ul>
+
+<div class="key-point">
+  <strong>FOCUS项目应用：</strong>每轮迭代结束后做质量回顾，用PDCA持续改进提测质量。不是一次性运动，而是螺旋上升。
+</div>
+
+<h3>1.3 质量成本：1:10:100法则</h3>
+<p>质量成本分为三类，比例关系大致为：</p>
+<table>
+  <tr><th>成本类型</th><th>说明</th><th>相对比例</th><th>FOCUS项目示例</th></tr>
+  <tr><td><strong>预防成本</strong></td><td>培训、规范制定、工具建设</td><td>1</td><td>制定代码规范、搭建SonarQube</td></tr>
+  <tr><td><strong>评估成本</strong></td><td>Review、测试、检查</td><td>10</td><td>代码Review、单元测试执行</td></tr>
+  <tr><td><strong>失败成本</strong></td><td>返工、延期、线上故障</td><td>100</td><td>提测被打回、联调阻塞、生产事故</td></tr>
+</table>
+
+<div class="danger">
+  <strong>FOCUS项目教训：</strong>自测不充分导致提测后大量bug，修复成本是在开发阶段发现的10-100倍。更严重的是，一个子系统的bug会阻塞整个联调链路，影响6+个部门的进度。
+</div>
+
+<h3>1.4 核心理念</h3>
+<div class="key-point">
+  <strong>质量是构建出来的，不是测试出来的。</strong><br>
+  测试只能发现缺陷，不能消除缺陷。真正的质量来源于：清晰的需求、合理的设计、规范的编码、充分的自测。质量门禁的本质是把质量活动前移到构建阶段。
+</div>
+
+<!-- ==================== 2. 质量门禁机制 ==================== -->
+<h2><span class="section-num">2</span> 质量门禁（Quality Gate）机制</h2>
+
+<h3>2.1 什么是质量门禁</h3>
+<p>质量门禁是在项目关键节点设置的<strong>质量检查点</strong>。每个门禁有明确的准入标准，不达标就不能进入下一阶段。类似于生产线上的质检工位——不合格的半成品不能流入下一道工序。</p>
+
+<h3>2.2 FOCUS项目的质量门禁链</h3>
+<div class="flow-diagram">
+  <div class="flow-row">
+    <span class="flow-node flow-normal">开发完成</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-gate">门禁1<br>代码规范+自测</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-normal">提测</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-gate">门禁2<br>冒烟测试</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-normal">测试</span>
+  </div>
+  <div class="flow-row">
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-gate">门禁3<br>回归通过</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-normal">仿真</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-gate">门禁4<br>场景覆盖</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-normal">全网</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-gate">门禁5<br>通关测试</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-normal">切换</span>
+  </div>
+</div>
+
+<div class="key-point">
+  <strong>门禁设计原则：</strong>
+  <ul>
+    <li>越靠前的门禁越重要——前置拦截成本最低</li>
+    <li>每个门禁必须有可量化的准入标准，不能靠"感觉差不多"</li>
+    <li>门禁标准由团队共识确定，不是管理者单方面拍脑袋</li>
+  </ul>
+</div>
+
+<!-- ==================== 3. 门禁1详解 ==================== -->
+<h2><span class="section-num">3</span> 门禁1：开发完成 &rarr; 提测（最关键）</h2>
+
+<div class="warning">
+  <strong>FOCUS项目核心痛点：</strong>自测不充分导致提测后大量bug。7个子系统各自提测质量参差不齐，测试团队频繁被打回，项目节奏反复中断。门禁1是整个质量门禁链中最关键的一环。
+</div>
+
+<h3>3.1 代码规范检查</h3>
+
+<h4>制定团队代码规范</h4>
+<ul>
+  <li><strong>命名规范</strong>：变量、方法、类的命名统一风格</li>
+  <li><strong>注释规范</strong>：公共接口必须有文档注释，复杂逻辑必须有行内注释</li>
+  <li><strong>异常处理</strong>：不允许空catch、不允许吞异常、必须有日志记录</li>
+  <li><strong>日志规范</strong>：关键业务节点必须有日志，日志级别使用正确</li>
+</ul>
+
+<h4>静态代码分析工具</h4>
+<ul>
+  <li><strong>SonarQube</strong>——持续检测代码质量，设定Quality Gate规则（如：无Critical/High级别问题）</li>
+  <li><strong>Checkstyle / ESLint</strong>——代码风格自动检查</li>
+  <li><strong>Fortify / SpotBugs</strong>——安全漏洞和潜在bug扫描</li>
+</ul>
+
+<h4>代码Review必须通过</h4>
+<p>代码提交前必须经过至少1位团队成员Review通过。Review不通过的代码不能进入提测流程。</p>
+
+<h3>3.2 自测清单</h3>
+<p>开发者在提测前必须完成以下自测：</p>
+<ul>
+  <li><strong>单元测试</strong>：覆盖率 &ge; 80%，所有用例通过</li>
+  <li><strong>接口联调测试</strong>：与上下游系统的主要接口已联调通过</li>
+  <li><strong>边界条件测试</strong>：空值、极值、特殊字符等边界场景已验证</li>
+  <li><strong>异常场景测试</strong>：网络超时、服务不可用、数据不一致等异常场景已覆盖</li>
+  <li><strong>回归测试</strong>：修改不影响已有功能</li>
+</ul>
+
+<h3>3.3 提测准入标准</h3>
+<table>
+  <tr><th>检查项</th><th>标准</th><th>验证方式</th><th>责任人</th></tr>
+  <tr><td>单元测试通过率</td><td>100%</td><td>CI流水线自动报告</td><td>开发人员</td></tr>
+  <tr><td>代码覆盖率</td><td>&ge; 80%</td><td>JaCoCo/ Istanbul覆盖率报告</td><td>开发人员</td></tr>
+  <tr><td>静态代码扫描</td><td>无Critical / High级别问题</td><td>SonarQube Quality Gate</td><td>开发人员</td></tr>
+  <tr><td>代码Review</td><td>至少1人通过</td><td>GitLab MR Review记录</td><td>Reviewer</td></tr>
+  <tr><td>自测报告</td><td>已提交，包含测试用例和结果</td><td>文档系统</td><td>开发人员</td></tr>
+  <tr><td>关联文档更新</td><td>设计文档、接口文档已同步更新</td><td>文档系统</td><td>开发人员</td></tr>
+  <tr><td>配置变更清单</td><td>已列出所有配置项变更</td><td>变更清单文档</td><td>开发人员</td></tr>
+</table>
+
+<div class="danger">
+  <strong>执行要点：</strong>以上标准必须<strong>全部满足</strong>才能提测。任何一项不达标，开发负责人有权打回。这不是形式主义——每一项不达标对应一类线上故障。
+</div>
+
+<!-- ==================== 4. 门禁执行机制 ==================== -->
+<h2><span class="section-num">4</span> 门禁执行机制</h2>
+
+<h3>4.1 自动化门禁</h3>
+<p>通过CI/CD流水线实现自动化检查，减少人工干预：</p>
+<ul>
+  <li><strong>代码提交触发</strong>：每次MR提交自动运行单元测试、覆盖率检查、静态扫描</li>
+  <li><strong>自动阻断</strong>：不达标自动标记为失败，无法合并代码</li>
+  <li><strong>自动通知</strong>：失败时自动通知开发人员和团队负责人</li>
+</ul>
+
+<div class="code-block">## CI/CD 门禁流水线示例（GitLab CI）
+stages:
+  - lint          # 代码风格检查
+  - test          # 单元测试 + 覆盖率
+  - scan          # 静态代码扫描
+  - gate          # Quality Gate判定
+
+quality-gate:
+  stage: gate
+  script:
+    - check_coverage 80        # 覆盖率 >= 80%
+    - check_sonar_critical 0   # Critical问题 = 0
+    - check_sonar_high 0       # High问题 = 0
+  rules:
+    - if: $COVERAGE &lt; 80
+      exit 1                   # 不达标，阻断合并</div>
+
+<h3>4.2 人工门禁</h3>
+<p>自动化无法覆盖的检查项，由技术负责人审核：</p>
+<ul>
+  <li><strong>代码Review</strong>：逻辑正确性、架构合理性、可维护性</li>
+  <li><strong>自测报告审核</strong>：自测场景是否充分、是否遗漏关键场景</li>
+  <li><strong>文档审核</strong>：设计文档是否与实现一致、接口文档是否完整</li>
+</ul>
+
+<h3>4.3 门禁不通过的处理</h3>
+<table>
+  <tr><th>不通过类型</th><th>处理方式</th><th>时限</th><th>升级条件</th></tr>
+  <tr><td>代码规范问题</td><td>打回修改，重新提交</td><td>当天</td><td>连续3次不通过</td></tr>
+  <tr><td>覆盖率不达标</td><td>补充单元测试后重新提交</td><td>1个工作日</td><td>影响提测计划</td></tr>
+  <tr><td>Review未通过</td><td>按Review意见修改</td><td>1个工作日</td><td>意见分歧无法达成一致</td></tr>
+  <tr><td>自测不充分</td><td>补充自测后重新提测</td><td>视情况</td><td>反复出现</td></tr>
+</table>
+
+<h3>4.4 门禁数据统计</h3>
+<p>每周输出质量报告，跟踪以下指标：</p>
+<ul>
+  <li><strong>提测通过率</strong>：首次提测通过的比例（目标 &ge; 80%）</li>
+  <li><strong>门禁拦截率</strong>：各门禁拦截的问题数量和类型分布</li>
+  <li><strong>缺陷逃逸率</strong>：门禁未拦截、在后续阶段发现的缺陷比例</li>
+  <li><strong>代码Review覆盖率</strong>：经过Review的代码占比（目标 100%）</li>
+</ul>
+
+<div class="success">
+  <strong>数据驱动改进：</strong>通过门禁数据可以精确定位质量薄弱环节。例如：如果门禁1拦截率很高但门禁2拦截率也很高，说明门禁1的标准需要加强。
+</div>
+
+<!-- ==================== 5. 代码Review实践 ==================== -->
+<h2><span class="section-num">5</span> 代码Review实践</h2>
+
+<h3>5.1 Review类型</h3>
+<table>
+  <tr><th>类型</th><th>适用场景</th><th>执行者</th><th>侧重点</th></tr>
+  <tr><td>同行Review</td><td>所有代码变更</td><td>同组开发人员</td><td>逻辑正确性、代码风格</td></tr>
+  <tr><td>技术负责人Review</td><td>核心模块、架构变更</td><td>Tech Lead</td><td>架构合理性、性能、安全</td></tr>
+  <tr><td>跨组Review</td><td>接口变更、公共组件</td><td>相关子系统负责人</td><td>接口兼容性、影响范围</td></tr>
+</table>
+
+<h3>5.2 Review清单</h3>
+<ul>
+  <li><strong>逻辑正确性</strong>：业务逻辑是否正确、边界条件是否处理</li>
+  <li><strong>异常处理</strong>：异常是否被捕获和处理、是否有兜底逻辑</li>
+  <li><strong>性能</strong>：是否有N+1查询、是否有不必要的循环、是否有内存泄漏风险</li>
+  <li><strong>安全</strong>：SQL注入、XSS、敏感信息泄露等</li>
+  <li><strong>可维护性</strong>：代码是否可读、命名是否清晰、是否有适当的注释</li>
+  <li><strong>测试覆盖</strong>：新增代码是否有对应的单元测试</li>
+</ul>
+
+<h3>5.3 Review工具</h3>
+<ul>
+  <li><strong>GitLab Merge Request</strong>：内联评论、讨论线程、Review状态跟踪</li>
+  <li><strong>Gerrit</strong>：严格的Review流程，适合需要精细控制的场景</li>
+  <li><strong>GitHub Pull Request</strong>：社区活跃，集成丰富</li>
+</ul>
+
+<h3>5.4 Review文化</h3>
+<div class="key-point">
+  <strong>Review的核心原则：</strong>
+  <ul>
+    <li><strong>对事不对人</strong>：Review的是代码，不是人。避免"你怎么又写成这样"</li>
+    <li><strong>建设性反馈</strong>：指出问题的同时给出建议或示例</li>
+    <li><strong>及时响应</strong>：Review请求应在4小时内响应，不要成为瓶颈</li>
+    <li><strong>感谢反馈</strong>：被Review者应感谢指出问题的人，而不是防御</li>
+    <li><strong>小批量提交</strong>：每次MR控制在200-400行以内，提高Review质量</li>
+  </ul>
+</div>
+
+<!-- ==================== 6. 配置/部署质量管控 ==================== -->
+<h2><span class="section-num">6</span> 配置/部署质量管控</h2>
+
+<div class="warning">
+  <strong>FOCUS项目痛点：</strong>文档/配置/部署环节出错是另一大质量问题源。证券清算系统涉及大量配置项，一个配置错误可能导致整个子系统异常。
+</div>
+
+<h3>6.1 CMDB配置变更流程</h3>
+<div class="flow-diagram">
+  <div class="flow-row">
+    <span class="flow-node flow-normal">变更申请</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-gate">技术审核</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-normal">实施变更</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-gate">验证确认</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-normal">关闭工单</span>
+  </div>
+</div>
+<ul>
+  <li>所有配置变更必须通过工单系统申请，禁止直接修改生产环境</li>
+  <li>变更必须有明确的影响范围评估</li>
+  <li>变更实施后必须有验证步骤，确认变更生效且无副作用</li>
+</ul>
+
+<h3>6.2 部署Checklist</h3>
+<p>每次部署前逐项确认：</p>
+<table>
+  <tr><th>检查项</th><th>确认内容</th></tr>
+  <tr><td>版本确认</td><td>部署包版本号正确、与测试通过的版本一致</td></tr>
+  <tr><td>配置确认</td><td>所有配置项已按环境配置正确</td></tr>
+  <tr><td>依赖确认</td><td>上下游系统版本兼容、接口已对齐</td></tr>
+  <tr><td>数据确认</td><td>数据库变更脚本已准备、数据迁移方案已确认</td></tr>
+  <tr><td>回滚方案</td><td>回滚步骤已明确、回滚包已准备</td></tr>
+  <tr><td>监控确认</td><td>部署后监控告警已配置</td></tr>
+  <tr><td>通知确认</td><td>相关方已知晓部署时间和影响</td></tr>
+</table>
+
+<h3>6.3 回滚方案</h3>
+<div class="danger">
+  <strong>铁律：每次变更必须有回滚计划。</strong>没有回滚方案的变更不允许执行。回滚方案必须经过验证——至少在仿真环境演练过一次。
+</div>
+<ul>
+  <li>代码回滚：保留上一版本的部署包，确认可以快速回退</li>
+  <li>配置回滚：记录变更前的配置值，确认可以快速恢复</li>
+  <li>数据回滚：数据库变更必须有对应的回滚脚本</li>
+</ul>
+
+<h3>6.4 变更窗口</h3>
+<p>证券清算系统的特殊性——变更必须在非交易时间进行：</p>
+<ul>
+  <li><strong>允许窗口</strong>：交易日收盘后至次日开盘前（15:30 - 09:00）、周末</li>
+  <li><strong>禁止窗口</strong>：交易时段、月度结算日、季度末</li>
+  <li><strong>紧急变更</strong>：需要特殊审批流程，由分管领导签字</li>
+</ul>
+
+<!-- ==================== 7. 改进路线图 ==================== -->
+<h2><span class="section-num">7</span> FOCUS项目质量改进路线图</h2>
+
+<table>
+  <tr><th>阶段</th><th>措施</th><th>目标</th><th>负责人</th></tr>
+  <tr>
+    <td><strong>立即执行</strong></td>
+    <td>制定并执行提测准入清单</td>
+    <td>减少低级bug流入测试阶段，提测通过率 &ge; 60%</td>
+    <td>各子系统开发负责人</td>
+  </tr>
+  <tr>
+    <td><strong>1个月内</strong></td>
+    <td>建立代码Review制度，所有MR必须Review</td>
+    <td>代码规范一致性提升，跨组联调问题减少50%</td>
+    <td>Tech Lead</td>
+  </tr>
+  <tr>
+    <td><strong>3个月内</strong></td>
+    <td>CI/CD门禁自动化（单元测试、覆盖率、静态扫描）</td>
+    <td>门禁检查自动化率 &ge; 80%，降低人工审核成本</td>
+    <td>DevOps团队</td>
+  </tr>
+  <tr>
+    <td><strong>持续改进</strong></td>
+    <td>质量度量体系、定期回顾、PDCA循环</td>
+    <td>持续优化质量指标，形成质量文化</td>
+    <td>项目经理 + Tech Lead</td>
+  </tr>
+</table>
+
+<div class="success">
+  <strong>关键成功因素：</strong>
+  <ul>
+    <li><strong>管理层支持</strong>：质量门禁会短期降低开发速度，需要管理层理解和支持</li>
+    <li><strong>渐进推行</strong>：不要一步到位，先从最关键的门禁1开始，逐步扩展</li>
+    <li><strong>数据说话</strong>：用门禁拦截数据证明价值，争取更多资源投入</li>
+    <li><strong>正向激励</strong>：表扬质量做得好的团队和个人，而不是只惩罚做得差的</li>
+  </ul>
+</div>
+
+<!-- ==================== 8. 课后自检题 ==================== -->
+<h2><span class="section-num">8</span> 课后自检题</h2>
+
+<div class="quiz">
+  <h3>自检题</h3>
+  <ol>
+    <li>
+      <strong>质量管理三部曲包括哪三个过程？中层管理者应重点关注哪一个？为什么？</strong>
+      <button class="show-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">显示参考答案</button>
+      <div class="answer">质量管理三部曲：质量规划、质量保证、质量控制。中层管理者应重点关注<strong>质量保证</strong>，因为它关注过程而非结果。管好过程，结果自然可控。质量控制是事后检查，成本高且效果有限。</div>
+    </li>
+    <li>
+      <strong>解释1:10:100法则，并举一个FOCUS项目中的例子说明为什么要在预防环节投入。</strong>
+      <button class="show-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">显示参考答案</button>
+      <div class="answer">预防成本:评估成本:失败成本 ≈ 1:10:100。在FOCUS项目中：投入1人天制定代码规范和搭建SonarQube（预防成本），可以避免后续10人天的代码Review返工（评估成本），更可以避免100人天的联调阻塞和线上故障修复（失败成本）。预防投入的ROI最高。</div>
+    </li>
+    <li>
+      <strong>FOCUS项目的质量门禁链包含哪5个门禁？哪个最关键？为什么？</strong>
+      <button class="show-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">显示参考答案</button>
+      <div class="answer">5个门禁：门禁1（代码规范+自测）、门禁2（冒烟测试）、门禁3（回归通过）、门禁4（场景覆盖）、门禁5（通关测试）。门禁1最关键，因为它是最早的拦截点，越早发现问题修复成本越低。FOCUS项目的核心痛点就是自测不充分导致提测后大量bug。</div>
+    </li>
+    <li>
+      <strong>提测准入标准中，你认为哪一项最容易被"走过场"？如何防止？</strong>
+      <button class="show-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">显示参考答案</button>
+      <div class="answer">最容易走过场的是"自测报告"和"代码Review"。防止措施：自测报告要求附带具体的测试用例和执行截图，而非简单的"已自测"；代码Review通过CI/CD强制执行，未Review的代码无法合并。将人工检查项尽可能转化为自动化检查。</div>
+    </li>
+    <li>
+      <strong>配置变更的四步流程是什么？为什么每一步都不能省略？</strong>
+      <button class="show-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">显示参考答案</button>
+      <div class="answer">四步流程：申请→审核→实施→验证。申请确保变更可追溯；审核确保变更合理且影响可控；实施按计划执行；验证确认变更生效且无副作用。省略任何一步都可能导致配置错误流入生产环境，在证券清算系统中可能造成严重的资金风险。</div>
+    </li>
+    <li>
+      <strong>作为中层管理者，如何在团队中推行代码Review文化而不引起抵触？</strong>
+      <button class="show-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">显示参考答案</button>
+      <div class="answer">关键做法：(1) 自己带头接受Review，展示开放态度；(2) 强调"对事不对人"，Review是帮助改进而非挑刺；(3) 先从小范围试点开始，用数据证明效果；(4) 给出建设性反馈的同时也肯定做得好的地方；(5) 控制Review规模（200-400行），避免成为负担；(6) 及时响应Review请求，不让自己成为瓶颈。</div>
+    </li>
+  </ol>
+</div>
+
+<!-- ==================== 导航 ==================== -->
+<nav>
+  <a href="0004-wbs-critical-path.html">&larr; 上一课：WBS与关键路径法</a>
+  <a href="0006-risk-management.html">下一课：风险管理 &rarr;</a>
+</nav>
+<div style="text-align:center; margin: 1rem 0;">
+  <a href="index.html" style="color:#3f51b5; font-size:0.9rem;">返回课程索引</a>
+</div>
+
+<footer>
+  知识来源：PMBOK第七版（质量管理）、ISO 9001质量管理体系、《持续交付》（Jez Humble）<br>
+  国企中层管理技巧 &middot; 基于FOCUS二批次项目实战
+</footer>
+
+</div>
+</body>
+</html>

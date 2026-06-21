@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第8课：代码质量管控——规范、Review与自测体系</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.7; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  h2 { font-size: 1.35rem; color: #16213e; margin: 2rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid #3f51b5; }
+  h3 { font-size: 1.1rem; color: #283593; margin: 1.5rem 0 0.8rem; }
+  p { margin-bottom: 0.8rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+
+  .key-point { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+  .key-point strong { color: #1565c0; }
+  .warning { background: #fff3e0; border-left: 4px solid #e65100; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+  .warning strong { color: #e65100; }
+  .success { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+  .success strong { color: #2e7d32; }
+  .danger { background: #ffebee; border-left: 4px solid #c62828; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+  .danger strong { color: #c62828; }
+
+  .code-block { background: #263238; color: #eeffff; padding: 1rem 1.2rem; border-radius: 6px; margin: 1rem 0; overflow-x: auto; font-family: "Fira Code", "Cascadia Code", "JetBrains Mono", monospace; font-size: 0.85rem; line-height: 1.6; white-space: pre; }
+  .code-block .comment { color: #546e7a; }
+  .code-block .keyword { color: #c792ea; }
+  .code-block .string { color: #c3e88d; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: #3f51b5; color: #fff; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+  td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #e0e0e0; }
+  tr:nth-child(even) { background: #f5f5f5; }
+  tr:hover { background: #e8eaf6; }
+
+  .flow-diagram { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; text-align: center; font-size: 0.85rem; overflow-x: auto; }
+  .flow-diagram .step { display: inline-block; background: #e8eaf6; border: 1px solid #7986cb; border-radius: 6px; padding: 0.4rem 0.8rem; margin: 0.3rem; font-weight: 600; color: #283593; }
+  .flow-diagram .arrow { display: inline-block; color: #7986cb; margin: 0 0.2rem; font-size: 1.1rem; vertical-align: middle; }
+  .flow-diagram .fail { display: inline-block; background: #ffebee; border: 1px solid #ef9a9a; border-radius: 6px; padding: 0.3rem 0.6rem; margin: 0.2rem; font-size: 0.75rem; color: #c62828; }
+
+  .quiz { background: #f3e5f5; border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1rem 0; }
+  .quiz h4 { color: #6a1b9a; margin-bottom: 0.8rem; }
+  .quiz ol { margin-left: 1.2rem; }
+  .quiz li { margin-bottom: 0.6rem; }
+  .quiz .answer { background: #fff; border-radius: 6px; padding: 0.8rem 1rem; margin-top: 0.8rem; border: 1px solid #ce93d8; display: none; }
+  .quiz .show-btn { display: inline-block; background: #7b1fa2; color: #fff; padding: 0.4rem 1rem; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem; margin-top: 0.6rem; }
+  .quiz .show-btn:hover { background: #6a1b9a; }
+
+  nav.bottom-nav { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e0e0e0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
+  nav.bottom-nav a { color: #3f51b5; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border: 1px solid #3f51b5; border-radius: 4px; transition: all 0.2s; }
+  nav.bottom-nav a:hover { background: #3f51b5; color: #fff; }
+
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.78rem; text-align: center; }
+  footer .sources { margin-top: 0.4rem; font-style: italic; }
+
+  .dimension-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .dimension-card { background: #fff; border-radius: 8px; padding: 1.2rem; border: 1px solid #e0e0e0; }
+  .dimension-card h4 { color: #3f51b5; margin-bottom: 0.5rem; }
+  .dimension-card .icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+
+  .checklist-item { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .checklist-item .check { color: #2e7d32; font-weight: bold; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>第8课：代码质量管控——规范、Review与自测体系</h1>
+  <p class="subtitle">国企中层管理技巧 · 第三部分：团队战斗力提升 · 基于FOCUS二批次项目实战</p>
+
+  <!-- ==================== 1. 代码质量的三个维度 ==================== -->
+  <h2>1. 代码质量的三个维度</h2>
+  <p>代码质量不是单一指标，而是从三个维度综合衡量。作为中层管理者，你需要理解这三个维度，才能在团队中建立正确的质量标准。</p>
+
+  <div class="dimension-cards">
+    <div class="dimension-card">
+      <div class="icon">&#10003;</div>
+      <h4>正确性（Correctness）</h4>
+      <p>代码是否按需求正确执行。功能实现与需求一致，边界条件处理完善，异常场景有兜底。</p>
+    </div>
+    <div class="dimension-card">
+      <div class="icon">&#9998;</div>
+      <h4>可维护性（Maintainability）</h4>
+      <p>代码是否易于理解和修改。命名清晰、结构合理、注释到位，新人接手能快速上手。</p>
+    </div>
+    <div class="dimension-card">
+      <div class="icon">&#9878;</div>
+      <h4>可靠性（Reliability）</h4>
+      <p>代码是否稳定、容错。在异常输入、网络波动、并发场景下不会崩溃或产生脏数据。</p>
+    </div>
+  </div>
+
+  <div class="key-point">
+    <strong>FOCUS项目教训：</strong>FOCUS二批次中，部分子系统的代码在"正确性"上勉强达标，但可维护性和可靠性严重不足。不同开发人员的命名风格各异、异常处理缺失、日志不规范，导致联调阶段频繁出错、定位问题耗时极长。
+  </div>
+
+  <!-- ==================== 2. 代码规范体系 ==================== -->
+  <h2>2. 代码规范体系</h2>
+
+  <h3>为什么需要代码规范</h3>
+  <p>代码规范的本质是<strong>降低沟通成本</strong>。当团队成员遵循统一规范时，任何人阅读任何人的代码都能快速理解，减少因风格差异导致的联调问题。</p>
+
+  <div class="warning">
+    <strong>FOCUS项目痛点：</strong>7个子系统由不同团队开发，代码风格差异极大——有人用驼峰命名，有人用下划线；有人写详细注释，有人一行注释都不写；异常处理方式五花八门。联调时，光是理解对方代码的逻辑就耗费大量时间。
+  </div>
+
+  <h3>代码规范的核心内容</h3>
+  <table>
+    <tr>
+      <th>规范类型</th>
+      <th>内容说明</th>
+      <th>示例</th>
+    </tr>
+    <tr>
+      <td><strong>命名规范</strong></td>
+      <td>变量、函数、类、常量的命名规则</td>
+      <td>变量用 camelCase，常量用 UPPER_SNAKE_CASE，类名用 PascalCase</td>
+    </tr>
+    <tr>
+      <td><strong>格式规范</strong></td>
+      <td>缩进、空格、换行的统一要求</td>
+      <td>4空格缩进，运算符两侧加空格，函数之间空一行</td>
+    </tr>
+    <tr>
+      <td><strong>注释规范</strong></td>
+      <td>文件头、函数说明、关键逻辑的注释要求</td>
+      <td>每个公共方法必须有 Javadoc/JavaDoc 注释</td>
+    </tr>
+    <tr>
+      <td><strong>异常处理规范</strong></td>
+      <td>统一的错误处理机制</td>
+      <td>禁止空 catch，必须记录日志或重新抛出</td>
+    </tr>
+    <tr>
+      <td><strong>日志规范</strong></td>
+      <td>日志级别、格式、关键信息的统一要求</td>
+      <td>ERROR 用于系统异常，WARN 用于业务异常，INFO 用于关键节点</td>
+    </tr>
+  </table>
+
+  <h3>执行方式：三层保障</h3>
+  <div class="flow-diagram">
+    <span class="step">文档化</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">自动化</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">强制化</span>
+  </div>
+
+  <ol>
+    <li><strong>文档化：</strong>编写团队代码规范文档，作为新人入职和日常开发的参考依据</li>
+    <li><strong>自动化：</strong>使用 ESLint（前端）、Checkstyle（Java）、SonarQube（多语言）等工具自动检查代码是否符合规范</li>
+    <li><strong>强制化：</strong>将规范检查集成到 CI/CD 流水线中，不通过则阻断合并和部署</li>
+  </ol>
+
+  <div class="code-block"><span class="comment">// 示例：ESLint 配置片段（.eslintrc.js）</span>
+{
+  <span class="string">"rules"</span>: {
+    <span class="string">"indent"</span>: [<span class="string">"error"</span>, 4],           <span class="comment">// 强制4空格缩进</span>
+    <span class="string">"no-unused-vars"</span>: <span class="string">"error"</span>,       <span class="comment">// 禁止未使用变量</span>
+    <span class="string">"no-empty-catch"</span>: <span class="string">"error"</span>,      <span class="comment">// 禁止空 catch 块</span>
+    <span class="string">"camelcase"</span>: <span class="string">"error"</span>,            <span class="comment">// 强制驼峰命名</span>
+    <span class="string">"max-lines-per-function"</span>: [<span class="string">"warn"</span>, 50] <span class="comment">// 函数不超过50行</span>
+  }
+}</div>
+
+  <!-- ==================== 3. 代码Review体系 ==================== -->
+  <h2>3. 代码 Review 体系</h2>
+
+  <h3>Review 的三大价值</h3>
+  <div class="success">
+    <strong>核心认知：</strong>代码 Review 不是"找茬"，而是团队质量保障的核心机制。Bug 越早发现，修复成本越低——需求阶段发现修复成本是 1x，编码阶段是 5x，测试阶段是 15x，上线后是 100x。
+  </div>
+
+  <ul>
+    <li><strong>发现 Bug：</strong>在代码合并前拦截问题，避免流入测试和生产环境</li>
+    <li><strong>知识传递：</strong>团队成员通过 Review 互相学习业务逻辑和技术方案</li>
+    <li><strong>代码一致性：</strong>确保不同开发者写出风格统一、架构一致的代码</li>
+  </ul>
+
+  <h3>Review 流程</h3>
+  <div class="flow-diagram">
+    <span class="step">开发者提交 MR</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">指定 Reviewer</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">Reviewer 检查</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">反馈修改</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">合并</span>
+  </div>
+
+  <h3>Review 检查清单</h3>
+  <table>
+    <tr>
+      <th>检查项</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td><strong>逻辑正确性</strong></td>
+      <td>业务逻辑是否正确，是否与需求一致</td>
+    </tr>
+    <tr>
+      <td><strong>异常处理</strong></td>
+      <td>是否有未处理的异常，错误信息是否清晰</td>
+    </tr>
+    <tr>
+      <td><strong>性能</strong></td>
+      <td>是否有 N+1 查询、不必要的循环、内存泄漏等性能问题</td>
+    </tr>
+    <tr>
+      <td><strong>安全</strong></td>
+      <td>是否有 SQL 注入、XSS、硬编码密码等安全漏洞</td>
+    </tr>
+    <tr>
+      <td><strong>可读性</strong></td>
+      <td>命名是否清晰、逻辑是否易于理解、是否有过度复杂的代码</td>
+    </tr>
+    <tr>
+      <td><strong>测试覆盖</strong></td>
+      <td>新增/修改的逻辑是否有对应的单元测试或接口测试</td>
+    </tr>
+  </table>
+
+  <h3>Review 文化：四个原则</h3>
+  <div class="dimension-cards">
+    <div class="dimension-card">
+      <h4>对事不对人</h4>
+      <p>Review 针对代码本身，不针对开发者。用"这段代码可以优化"代替"你写得不好"。</p>
+    </div>
+    <div class="dimension-card">
+      <h4>建设性反馈</h4>
+      <p>指出问题的同时给出建议或示例，不只说"这里有问题"，还要说"可以这样改"。</p>
+    </div>
+    <div class="dimension-card">
+      <h4>及时响应</h4>
+      <p>Reviewer 应在 24 小时内完成 Review，避免 MR 长时间挂起阻塞开发流程。</p>
+    </div>
+    <div class="dimension-card">
+      <h4>小批量 Review</h4>
+      <p>每次 Review 的代码量控制在 400 行以内。超过 400 行，Review 质量会显著下降。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 自测体系 ==================== -->
+  <h2>4. 自测体系</h2>
+
+  <h3>FOCUS 项目自测痛点</h3>
+  <div class="danger">
+    <strong>核心问题：</strong>FOCUS二批次项目中，开发自测不充分是最大的质量隐患。开发者"写完就提测"，测试阶段才发现大量本应在编码阶段就解决的 bug，导致测试周期被拉长、上线时间推迟。
+  </div>
+  <ul>
+    <li>自测流于形式——开发者声称"测过了"，但实际上只测了最简单的正常路径</li>
+    <li>异常场景、边界条件、并发情况完全没有覆盖</li>
+    <li>提测后测试团队发现的 bug 数量远超预期，返工成本高</li>
+  </ul>
+
+  <h3>自测清单模板</h3>
+  <p>管理者需要为团队建立标准化的自测清单，让开发者在提测前逐项自查：</p>
+  <table>
+    <tr>
+      <th>测试类型</th>
+      <th>要求</th>
+      <th>工具</th>
+    </tr>
+    <tr>
+      <td><strong>单元测试</strong></td>
+      <td>核心业务逻辑覆盖率 &ge; 80%</td>
+      <td>JUnit / TestNG / pytest</td>
+    </tr>
+    <tr>
+      <td><strong>接口测试</strong></td>
+      <td>正常场景 + 异常场景全覆盖</td>
+      <td>Postman / 自研接口平台</td>
+    </tr>
+    <tr>
+      <td><strong>集成测试</strong></td>
+      <td>与上下游系统联调验证</td>
+      <td>测试环境联调</td>
+    </tr>
+    <tr>
+      <td><strong>边界测试</strong></td>
+      <td>空值、最大值、最小值、特殊字符</td>
+      <td>手动 + 脚本辅助</td>
+    </tr>
+    <tr>
+      <td><strong>性能测试</strong></td>
+      <td>关键接口响应时间 &le; SLA 要求</td>
+      <td>JMeter / Gatling</td>
+    </tr>
+  </table>
+
+  <h3>自测报告模板</h3>
+  <p>要求开发者提测时必须附上自测报告，管理者可以据此判断是否达到提测标准：</p>
+  <div class="code-block">功能名称：[具体功能名称]
+开发人员：[姓名]
+自测日期：[YYYY-MM-DD]
+
+单元测试：通过 45/45，覆盖率 82%
+接口测试：正常场景 12/12，异常场景 8/8
+集成测试：与清算子系统联调通过
+边界测试：空值、极值、并发场景已验证
+发现 bug 数：3（已修复 3）
+遗留问题：无</div>
+
+  <div class="key-point">
+    <strong>管理者操作要点：</strong>自测报告不需要很长，但必须有。如果开发者交不出自测报告或报告内容明显敷衍，说明自测没有做。这是提测的"门票"——没有报告不允许提测。
+  </div>
+
+  <!-- ==================== 5. CI/CD 质量门禁 ==================== -->
+  <h2>5. CI/CD 质量门禁</h2>
+
+  <h3>自动化质量检查流水线</h3>
+  <p>将质量检查嵌入 CI/CD 流水线，让机器代替人来执行"守门"职责：</p>
+
+  <div class="flow-diagram">
+    <span class="step">代码提交</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">静态扫描</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">单元测试</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">覆盖率检查</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">构建</span>
+    <span class="arrow">&rarr;</span>
+    <span class="step">部署测试环境</span>
+  </div>
+
+  <div class="warning">
+    <strong>关键原则：</strong>任何一个环节失败，流水线立即阻断。不要给"先合并后续修复"的口子——一旦开了口子，质量门禁就形同虚设。
+  </div>
+
+  <table>
+    <tr>
+      <th>检查环节</th>
+      <th>失败时的阻断动作</th>
+    </tr>
+    <tr>
+      <td>静态扫描（SonarQube）</td>
+      <td>存在 Blocker/Critical 级别问题，阻断合并</td>
+    </tr>
+    <tr>
+      <td>单元测试</td>
+      <td>任一测试用例失败，阻断合并</td>
+    </tr>
+    <tr>
+      <td>覆盖率检查</td>
+      <td>新增代码覆盖率 &lt; 80%，阻断合并</td>
+    </tr>
+    <tr>
+      <td>构建</td>
+      <td>编译失败，阻断部署</td>
+    </tr>
+  </table>
+
+  <h3>质量指标看板</h3>
+  <p>通过数据驱动质量改进，管理者需要关注以下核心指标：</p>
+  <ul>
+    <li><strong>代码覆盖率趋势：</strong>逐周/逐月跟踪，确保覆盖率不下降</li>
+    <li><strong>Bug 密度趋势：</strong>每千行代码的 bug 数，衡量代码质量变化</li>
+    <li><strong>静态扫描问题数：</strong>跟踪 Blocker/Critical 问题的新增和修复情况</li>
+    <li><strong>代码 Review 通过率：</strong>首次 Review 的通过率，反映开发者自检能力</li>
+  </ul>
+
+  <div class="success">
+    <strong>FOCUS项目实践建议：</strong>质量看板不需要一步到位。初期可以用 Excel 或在线表格手动维护，等数据积累到一定量级后再接入 SonarQube 等工具自动生成。关键是先把数据记录起来。
+  </div>
+
+  <!-- ==================== 6. 渐进式实施路线 ==================== -->
+  <h2>6. 渐进式实施路线</h2>
+  <p>代码质量管控不能一步到位，需要循序渐进。以下是推荐的 3 个月实施路线：</p>
+
+  <table>
+    <tr>
+      <th>阶段</th>
+      <th>措施</th>
+      <th>预期效果</th>
+    </tr>
+    <tr>
+      <td><strong>第 1 周</strong></td>
+      <td>制定代码规范文档，团队对齐认知</td>
+      <td>有据可依，减少"风格之争"</td>
+    </tr>
+    <tr>
+      <td><strong>第 2 周</strong></td>
+      <td>启动代码 Review 流程，指定 Reviewer</td>
+      <td>减少低级 bug，知识开始传递</td>
+    </tr>
+    <tr>
+      <td><strong>第 1 个月</strong></td>
+      <td>推行自测清单 + 自测报告，提测前自查</td>
+      <td>提测质量明显提升，测试阶段 bug 减少</td>
+    </tr>
+    <tr>
+      <td><strong>第 2 个月</strong></td>
+      <td>CI/CD 集成静态扫描和单元测试</td>
+      <td>自动化检查替代人工抽查，质量门禁生效</td>
+    </tr>
+    <tr>
+      <td><strong>第 3 个月</strong></td>
+      <td>建立质量看板，数据驱动改进</td>
+      <td>质量趋势可视化，问题可量化追踪</td>
+    </tr>
+  </table>
+
+  <div class="key-point">
+    <strong>管理者心态：</strong>推行质量管控初期会遇到阻力——开发者会觉得"增加了工作量"。管理者需要解释清楚：前期投入的时间会在后期节省回来（减少返工、减少测试阶段 bug、减少线上故障）。用 FOCUS 项目的真实数据说话最有说服力。
+  </div>
+
+  <!-- ==================== 7. 课后自检题 ==================== -->
+  <h2>7. 课后自检题</h2>
+
+  <div class="quiz">
+    <h4>题目</h4>
+    <ol>
+      <li>代码质量的三个维度分别是什么？各自关注的核心问题是什么？</li>
+      <li>代码规范的"三层保障"机制是什么？为什么单靠文档化不够？</li>
+      <li>代码 Review 的四大文化原则是什么？为什么每次 Review 要控制在 400 行以内？</li>
+      <li>FOCUS 项目中自测不充分的根本原因是什么？如何通过自测报告机制改善？</li>
+      <li>CI/CD 质量门禁的核心原则是什么？为什么不能开"先合并后续修复"的口子？</li>
+      <li>作为中层管理者，推行代码质量管控时如何应对开发者的抵触情绪？</li>
+    </ol>
+    <button class="show-btn" onclick="var a=this.nextElementSibling;a.style.display=a.style.display==='block'?'none':'block';">显示参考答案</button>
+    <div class="answer">
+      <ol>
+        <li><strong>正确性</strong>（代码是否按需求正确执行）、<strong>可维护性</strong>（代码是否易于理解和修改）、<strong>可靠性</strong>（代码是否稳定、容错）。三者缺一不可，正确性是基础，可维护性影响长期效率，可靠性影响系统稳定性。</li>
+        <li>文档化 &rarr; 自动化 &rarr; 强制化。单靠文档化不够，因为人会忘记、会偷懒。自动化工具（ESLint/Checkstyle/SonarQube）可以无偏见地检查，强制化（CI/CD 集成）确保不通过就不能合并。</li>
+        <li>对事不对人、建设性反馈、及时响应（24小时内）、小批量 Review（&lt;400行）。超过 400 行时，Reviewer 的注意力和理解能力会显著下降，Review 质量无法保证。</li>
+        <li>根本原因是缺乏强制性的自测标准和检查机制，开发者"写完就提测"。通过自测报告机制，将自测从"口头承诺"变为"书面证据"，管理者可以据此判断是否达到提测标准。</li>
+        <li>核心原则是"任何一个环节失败，流水线立即阻断"。一旦开了口子，后续所有人都会效仿，质量门禁就形同虚设，最终变成"走形式"。</li>
+        <li>用 FOCUS 项目的真实数据说话——前期 bug 数量、返工成本、联调耗时。让团队看到"不规范的代价"远大于"规范的成本"。同时循序渐进，不要一次性推行所有措施，从最容易接受的代码规范开始。</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ==================== 导航 ==================== -->
+  <nav class="bottom-nav">
+    <a href="0007-estimation-management.html">&larr; 上一课：估时管理</a>
+    <a href="index.html">课程索引</a>
+    <a href="0009-team-motivation.html">下一课：技术人员激励与绩效 &rarr;</a>
+  </nav>
+
+  <footer>
+    国企中层管理技巧 · 代码质量管控
+    <div class="sources">
+      知识来源：《代码大全》（Steve McConnell）、Google Engineering Practices、SonarQube 文档
+    </div>
+  </footer>
+</div>
+</body>
+</html>

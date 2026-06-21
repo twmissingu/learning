@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第七课 · 基金公司业务全景</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 20px; line-height: 1.7; }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .meta { color: #6e6e73; font-size: 0.85rem; margin-bottom: 24px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 12px; color: #1d1d1f; }
+  p { margin-bottom: 14px; font-size: 0.95rem; }
+  .key-point { background: #f0f7ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .key-point::before { content: "核心要点"; display: block; font-weight: 700; color: #1a5276; margin-bottom: 4px; }
+  .warning { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .warning::before { content: "⚠️ 注意"; display: block; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+  .success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .success::before { content: "✅ 关键认知"; display: block; font-weight: 700; color: #166534; margin-bottom: 4px; }
+  .flow-diagram { background: #1d1d1f; color: #f5f5f7; padding: 20px; border-radius: 12px; margin: 16px 0; font-family: "SF Mono", "Menlo", monospace; font-size: 0.85rem; line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .quiz { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; margin: 16px 0; }
+  .quiz summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: #3b82f6; }
+  .quiz .content { padding: 0 18px 14px; font-size: 0.95rem; }
+  .analogy { background: #fdf4ff; border-left: 4px solid #a855f7; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .analogy::before { content: "💡 类比"; display: block; font-weight: 700; color: #6b21a8; margin-bottom: 4px; }
+  nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
+  nav a { color: #3b82f6; text-decoration: none; font-size: 0.9rem; }
+  .footer { margin-top: 32px; font-size: 0.75rem; color: #999; text-align: center; }
+  .oneliner { background: #1d1d1f; color: #f5f5f7; padding: 18px; border-radius: 12px; margin: 24px 0; text-align: center; font-size: 1.05rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  th { background: #f5f5f7; text-align: left; padding: 10px 14px; border-bottom: 2px solid #e5e5e5; }
+  td { padding: 10px 14px; border-bottom: 1px solid #e5e5e5; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第七课：基金公司业务全景</h1>
+<p class="meta">模块C · 基金公司业务 · 阅读约15分钟</p>
+
+<h2>基金是什么？</h2>
+
+<p>基金的本质是"集合投资"——把很多投资者的钱凑在一起，交给专业团队管理，投资于股票、债券等资产。</p>
+
+<div class="analogy">
+  基金就像"拼车"——你出一点钱，我出一点钱，大家一起请一个专业司机（基金经理）开车，到达目的地（投资收益）后按出资比例分钱。
+</div>
+
+<h2>公募 vs 私募</h2>
+
+<table>
+  <tr><th>对比项</th><th>公募基金</th><th>私募基金</th></tr>
+  <tr><td>募集方式</td><td>公开募集，任何人都能买</td><td>非公开，只面向合格投资者</td></tr>
+  <tr><td>投资门槛</td><td>低（1元起）</td><td>高（100万元起）</td></tr>
+  <tr><td>信息披露</td><td>严格，定期公开持仓</td><td>宽松，只对投资者披露</td></tr>
+  <tr><td>投资限制</td><td>多（仓位、杠杆、标的限制）</td><td>少（策略灵活）</td></tr>
+  <tr><td>监管强度</td><td>高</td><td>相对低</td></tr>
+</table>
+
+<div class="key-point">
+  公募基金是"大众理财"，追求透明和安全；私募基金是"高端理财"，追求灵活性和高收益。两者面向不同客群，监管逻辑完全不同。
+</div>
+
+<h2>基金公司的核心角色</h2>
+
+<p>基金公司（基金管理人）在基金运作中扮演的角色：</p>
+
+<div class="flow-diagram">
+投资者（基民）
+    │
+    │ 申购基金（把钱交给基金公司）
+    ▼
+基金公司（基金管理人）
+    │
+    │ 决定投资策略，下达交易指令
+    ├──→ 买入股票/债券
+    ├──→ 调整仓位
+    └──→ 卖出获利
+    │
+    ▼
+基金资产（独立于基金公司）
+    │
+    │ 由托管银行保管
+    ▼
+托管银行（基金托管人）
+    │
+    │ 监督基金公司，保管资产
+    ▼
+投资者（按持有份额分享收益）
+</div>
+
+<div class="success">
+  基金公司只负责"投资决策"，不直接接触钱。钱由托管银行保管，投资指令由托管银行执行。这就是"管理与托管分离"——防止基金公司卷款跑路。
+</div>
+
+<h2>基金公司的收入模式</h2>
+
+<table>
+  <tr><th>收入类型</th><th>来源</th><th>比例</th></tr>
+  <tr><td><strong>管理费</strong></td><td>按基金规模收取（年化1%-1.5%）</td><td>主要收入</td></tr>
+  <tr><td><strong>托管费</strong></td><td>由托管银行收取，基金公司不直接拿</td><td>—</td></tr>
+  <tr><td><strong>申赎费</strong></td><td>投资者买入/卖出基金时收取</td><td>部分归基金公司</td></tr>
+  <tr><td><strong>业绩报酬</strong></td><td>部分私募基金按超额收益收取</td><td>私募特有</td></tr>
+</table>
+
+<div class="key-point">
+  公募基金的主要收入是管理费——管理100亿的基金，按1.5%年费率，每年收入1.5亿。所以基金公司的核心目标是"做大管理规模"。
+</div>
+
+<h2>基金运作的关键系统</h2>
+
+<p>基金公司的运作依赖几个核心系统：</p>
+
+<table>
+  <tr><th>系统</th><th>做什么</th><th>为什么重要</th></tr>
+  <tr><td><strong>TA系统</strong>（Transfer Agent）</td><td>登记基金份额，处理申购赎回</td><td>记录谁持有多少基金份额</td></tr>
+  <tr><td><strong>估值系统</strong></td><td>计算基金净值（NAV）</td><td>每天公布基金净值，投资者据此买卖</td></tr>
+  <tr><td><strong>交易系统</strong></td><td>执行基金经理的投资指令</td><td>把投资决策变成实际的买卖</td></tr>
+  <tr><td><strong>风控系统</strong></td><td>监控投资合规性</td><td>防止违规投资（如超仓位、超比例）</td></tr>
+</table>
+
+<div class="analogy">
+  TA系统 = 基金的"记账本"，记录每个投资者持有多少份额。估值系统 = 基金的"称重机"，每天算出基金值多少钱。交易系统 = 基金的"执行者"，把基金经理的指令变成实际买卖。
+</div>
+
+<h2>TA系统详解</h2>
+
+<p>TA系统是基金公司最核心的后台系统，处理所有投资者的申购、赎回、分红等业务：</p>
+
+<div class="flow-diagram">
+投资者申购基金
+    │
+    ▼
+TA系统
+    ├── 确认申购金额和份额
+    ├── 登记投资者持有份额
+    ├── 计算申购费用
+    └── 发送确认信息给投资者
+
+投资者赎回基金
+    │
+    ▼
+TA系统
+    ├── 确认赎回份额和金额
+    ├── 扣减投资者持有份额
+    ├── 计算赎回费用
+    └── 发送确认信息，资金划转
+</div>
+
+<div class="warning">
+  TA系统的核心要求是"准确"——份额登记错误会导致投资者损失。所以TA系统通常有严格的对账机制，每天和托管银行核对数据。
+</div>
+
+<h2>基金估值：每天算一次"值多少钱"</h2>
+
+<p>基金净值（NAV）= 基金总资产 - 基金总负债</p>
+
+<p>单位净值 = 基金净值 / 基金总份额</p>
+
+<p>估值流程：</p>
+<ol style="margin: 12px 0 12px 20px; font-size: 0.95rem;">
+  <li>收盘后，获取所有持仓资产的市场价格</li>
+  <li>计算基金持有的每只股票、债券的价值</li>
+  <li>扣除基金的负债（管理费、托管费等）</li>
+  <li>得出基金净值，除以总份额得到单位净值</li>
+  <li>晚上公布，投资者据此决定第二天是否买卖</li>
+</ol>
+
+<div class="key-point">
+  基金净值是投资者决策的核心依据。估值错误会导致投资者利益受损，所以估值系统有严格的复核机制。
+</div>
+
+<h2>一句话总结</h2>
+
+<div class="oneliner">
+  基金公司是"投资决策者"，不直接接触钱；公募靠管理费赚钱，私募靠业绩报酬赚钱；TA系统、估值系统、交易系统是基金运作的三大支柱。
+</div>
+
+<h2>自检题</h2>
+
+<details class="quiz">
+  <summary>Q1：公募基金和私募基金的核心区别是什么？</summary>
+  <div class="content">公募面向大众，门槛低、监管严、信息披露要求高；私募面向合格投资者，门槛高、策略灵活、监管相对宽松。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q2：为什么基金公司不直接保管投资者的钱？</summary>
+  <div class="content">这是"管理与托管分离"原则——基金公司负责投资决策，托管银行负责保管资产。两者相互制衡，防止基金公司挪用投资者资金。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q3：TA系统是干什么的？</summary>
+  <div class="content">TA系统（Transfer Agent）负责登记基金份额，处理投资者的申购、赎回、分红等业务。它是基金的"记账本"，记录每个投资者持有多少份额。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q4：基金公司的主要收入来源是什么？</summary>
+  <div class="content">管理费。按基金规模的年化百分比收取（通常1%-1.5%）。所以基金公司的核心目标是"做大管理规模"。</div>
+</details>
+
+<nav>
+  <a href="0006-securities-firm-overview.html">← 上一课：证券公司业务全景</a>
+  <span></span>
+</nav>
+
+<div class="footer">第七课 · 基金公司业务全景 · 来源：中国基金业协会、证券投资基金法</div>
+
+</div>
+</body>
+</html>

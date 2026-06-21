@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第7课：估时管理——解决乐观估算的系统性方法 | 国企中层管理技巧</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.7; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+  h2 { font-size: 1.35rem; color: #16213e; margin: 2.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid #3f51b5; }
+  h3 { font-size: 1.1rem; color: #283593; margin: 1.5rem 0 0.6rem; }
+  h4 { font-size: 1rem; color: #3949ab; margin: 1rem 0 0.4rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  .part-tag { display: inline-block; font-size: 0.75rem; background: #e3f2fd; color: #1565c0; padding: 0.15rem 0.5rem; border-radius: 3px; margin-bottom: 1rem; }
+  p { margin-bottom: 0.8rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { color: #1a1a2e; }
+  em { color: #555; }
+
+  /* 关键点 */
+  .key-point { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  /* 注意事项 */
+  .warning { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  /* 最佳实践 */
+  .success { background: #e8f5e9; border-left: 4px solid #43a047; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  /* 常见陷阱 */
+  .danger { background: #ffebee; border-left: 4px solid #e53935; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  /* 代码块 */
+  .code-block { background: #1e1e2e; color: #cdd6f4; padding: 1rem; margin: 1rem 0; border-radius: 6px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.88rem; overflow-x: auto; white-space: pre; line-height: 1.5; }
+  /* 流程图 */
+  .flow-diagram { background: #fafafa; border: 1px solid #e0e0e0; padding: 1rem; margin: 1rem 0; border-radius: 6px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.85rem; overflow-x: auto; white-space: pre; line-height: 1.4; color: #333; }
+
+  /* 表格 */
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: #3f51b5; color: #fff; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+  td { padding: 0.6rem 0.8rem; border: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7ff; }
+  tr:hover td { background: #e8eaf6; }
+
+  /* 自检题 */
+  details.quiz { background: #fff; border: 1px solid #ddd; border-radius: 6px; margin: 1rem 0; }
+  details.quiz summary { padding: 0.8rem 1rem; cursor: pointer; font-weight: 600; color: #16213e; background: #f5f5f5; border-radius: 6px; user-select: none; }
+  details.quiz summary:hover { background: #e8eaf6; }
+  details.quiz[open] summary { border-bottom: 1px solid #ddd; border-radius: 6px 6px 0 0; }
+  details.quiz .quiz-body { padding: 1rem; }
+  details.quiz .quiz-body p { margin-bottom: 0.6rem; }
+  details.quiz .answer { background: #e8f5e9; border-left: 3px solid #43a047; padding: 0.6rem 0.8rem; margin-top: 0.8rem; border-radius: 0 4px 4px 0; }
+
+  /* 底部导航 */
+  nav.bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; gap: 1rem; }
+  nav.bottom-nav a { color: #3f51b5; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border-radius: 4px; transition: background 0.2s; }
+  nav.bottom-nav a:hover { background: #e8eaf6; }
+  nav.bottom-nav a.disabled { color: #bbb; pointer-events: none; }
+  nav.bottom-nav .center-link { text-align: center; }
+
+  /* 来源标注 */
+  .source-note { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.8rem; text-align: center; }
+
+  /* 响应式 */
+  @media (max-width: 600px) {
+    .container { padding: 1rem; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.2rem; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.4rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第7课：估时管理——解决乐观估算的系统性方法</h1>
+<span class="part-tag">第三部分：团队战斗力提升</span>
+<p class="subtitle">从"拍脑袋"到"有依据"，建立团队的估算能力</p>
+
+<!-- ============================================================ -->
+<h2>1. 为什么技术人员总是乐观估算</h2>
+
+<p>在FOCUS二批次项目中，核心痛点是<strong>开发人员估时乐观、实际产出慢</strong>。这不是个别现象，而是有深层原因的系统性问题。</p>
+
+<h3>心理学原因：计划谬误</h3>
+
+<p><strong>计划谬误（Planning Fallacy）</strong>是Kahneman和Tversky提出的认知偏差——人们在估算自己的任务时，倾向于关注最佳情况，忽略历史经验和潜在障碍。这不是能力问题，而是人类大脑的固有倾向。</p>
+
+<div class="key-point">
+<strong>计划谬误的典型表现：</strong><br>
+开发人员估算"写这个功能需要5天"时，脑子里想的是"一切顺利的情况下5天能写完"——没有考虑联调、bug修复、需求澄清、环境问题等不可避免的干扰因素。
+</div>
+
+<p>此外还有<strong>乐观偏见（Optimism Bias）</strong>——人们倾向于高估好事发生的概率，低估坏事发生的概率。技术人员认为"这次不会出问题"，但历史数据告诉我们，问题总是会出的。</p>
+
+<h3>组织原因：压力传导</h3>
+
+<p>在国企环境下，乐观估算还有额外的组织因素：</p>
+
+<ul>
+  <li><strong>怕被说能力不行</strong>——"别人都说10天能做完，我说20天，是不是我水平差？"</li>
+  <li><strong>领导期望压力</strong>——管理层希望尽快完成，估算时间长会被质疑"是不是在磨洋工"</li>
+  <li><strong>竞相低报</strong>——团队成员之间形成"谁报得少谁厉害"的隐性竞争</li>
+</ul>
+
+<div class="warning">
+<strong>管理层的误区：</strong>觉得"砍估算是提效"。实际上，砍估算只会让团队下次报得更低，而不会让实际开发变快。最终结果是计划与实际严重脱节，管理层失去对项目进度的真实掌控。
+</div>
+
+<h3>技术原因：忽略非编码时间</h3>
+
+<p>技术人员估算时，通常只计算"写代码的时间"，忽略了大量非编码工作：</p>
+
+<div class="flow-diagram">开发人员心中的"5天"：
+┌──────────────────────────────────┐
+│  写代码：5天                      │
+└──────────────────────────────────┘
+
+实际的"5天"工作内容：
+┌──────────────────────────────────┐
+│  理解需求/沟通澄清：0.5天          │
+│  写代码：3天                      │
+│  联调/接口对接：1天                │
+│  自测/修bug：1天                   │
+│  写文档/部署说明：0.5天            │
+│  等待/被打断/会议：0.5天           │
+├──────────────────────────────────┤
+│  实际总计：6.5天                  │
+└──────────────────────────────────┘</div>
+
+<h3>经验原因：缺乏历史数据</h3>
+
+<p>没有历史数据的估算就是猜测。如果团队从不记录"估算vs实际"的偏差，每次估算都从零开始，就永远无法提高估算精度。</p>
+
+<div class="danger">
+<strong>FOCUS项目教训：</strong>一批次多个子系统延期，部分原因是估算时没有参考一批次的历史数据。二批次必须建立估算数据库，用数据而非直觉来校准估算。
+</div>
+
+<!-- ============================================================ -->
+<h2>2. 估算方法论</h2>
+
+<p>解决乐观估算不能靠"让开发人员多报时间"，而要靠<strong>方法论</strong>——用结构化的方法来对抗认知偏差。以下是四种常用的估算方法。</p>
+
+<h3>专家判断法（Expert Judgment）</h3>
+
+<p>最常用也最容易出问题的方法——直接问有经验的人"你觉得需要多久"。</p>
+
+<table>
+<tr>
+  <th style="width:15%">维度</th>
+  <th style="width:85%">说明</th>
+</tr>
+<tr>
+  <td><strong>优点</strong></td>
+  <td>快速、简单、不需要额外工具</td>
+</tr>
+<tr>
+  <td><strong>缺点</strong></td>
+  <td>主观性强，受个人偏见影响大，不同专家可能给出差异很大的估算</td>
+</tr>
+<tr>
+  <td><strong>改进方式</strong></td>
+  <td>结合三点估算（Three-Point Estimation），用数学方法对冲主观偏差</td>
+</tr>
+</table>
+
+<h4>三点估算公式</h4>
+
+<div class="key-point">
+<strong>三点估算（PERT）公式：</strong><br><br>
+期望值 E = (O + 4M + P) / 6<br><br>
+其中：<br>
+O = 最乐观估算（Optimistic）—— 一切顺利的最短时间<br>
+M = 最可能估算（Most Likely）—— 正常情况下的时间<br>
+P = 最悲观估算（Pessimistic）—— 考虑各种风险的最长时间
+</div>
+
+<p>三点估算的核心价值：<strong>强制思考极端情况</strong>。当你要求估算者给出"最悲观"估算时，他不得不考虑那些平时会忽略的风险因素。</p>
+
+<h3>类比估算法（Analogous Estimation）</h3>
+
+<p>用历史项目的实际数据来估算当前任务——前提是历史数据可获取且可比。</p>
+
+<ul>
+  <li><strong>核心条件</strong>：需要建立估算数据库，记录每次估算和实际的偏差</li>
+  <li><strong>FOCUS项目应用</strong>：参考一批次同类子系统的改造工时，校准二批次估算</li>
+  <li><strong>适用场景</strong>：有类似历史项目、需求相似度高的任务</li>
+</ul>
+
+<div class="warning">
+<strong>前提条件：</strong>类比估算必须有历史数据支撑。如果从不记录历史数据，这个方法就无法使用。这也是为什么"估算校准机制"（本课第5节）如此重要。
+</div>
+
+<h3>参数估算法（Parametric Estimation）</h3>
+
+<p>通过量化参数来估算工作量，适合可以量化的任务。</p>
+
+<table>
+<tr>
+  <th style="width:20%">参数类型</th>
+  <th style="width:40%">说明</th>
+  <th style="width:40%">FOCUS项目应用</th>
+</tr>
+<tr>
+  <td><strong>功能点分析</strong><br><em>Function Point</em></td>
+  <td>按功能点数量估算工作量，适合有明确功能规格的系统</td>
+  <td>证券清算系统可按交易类型、报表数量等功能点估算</td>
+</tr>
+<tr>
+  <td><strong>代码行估算</strong><br><em>SLOC</em></td>
+  <td>按预估代码行数和历史生产力数据估算</td>
+  <td>需历史数据支撑，适用于改造类任务（已有代码基础）</td>
+</tr>
+<tr>
+  <td><strong>故事点</strong><br><em>Story Points</em></td>
+  <td>敏捷方法中的相对估算单位，不对应具体时间</td>
+  <td>适用于迭代开发，通过Velocity（速率）转换为时间</td>
+</tr>
+</table>
+
+<h3>德尔菲法（Delphi Method）</h3>
+
+<p>多人独立估算，匿名汇总，迭代收敛——消除"权威效应"和"从众心理"。</p>
+
+<div class="flow-diagram">德尔菲法流程：
+
+第1轮：独立估算
+┌─────────┐  ┌─────────┐  ┌─────────┐
+│ 专家A    │  │ 专家B    │  │ 专家C    │
+│ 估算:20天│  │ 估算:25天│  │ 估算:18天│
+└────┬────┘  └────┬────┘  └────┬────┘
+     │            │            │
+     └────────────┼────────────┘
+                  ▼
+          ┌──────────────┐
+          │  匿名汇总     │
+          │  平均:21天    │
+          │  差异:7天     │
+          └──────┬───────┘
+                 ▼
+第2轮：参考汇总重新估算
+┌─────────┐  ┌─────────┐  ┌─────────┐
+│ 专家A    │  │ 专家B    │  │ 专家C    │
+│ 估算:22天│  │ 估算:23天│  │ 估算:20天│
+└────┬────┘  └────┬────┘  └────┬────┘
+     │            │            │
+     └────────────┼────────────┘
+                  ▼
+          ┌──────────────┐
+          │  收敛结果     │
+          │  最终:22天    │
+          │  差异:3天 ✓   │
+          └──────────────┘</div>
+
+<div class="success">
+<strong>适用场景：</strong>德尔菲法适合重要且复杂的任务估算，例如FOCUS二批次中涉及多个子系统交互的关键改造任务。不适用于日常小任务（成本太高）。
+</div>
+
+<!-- ============================================================ -->
+<h2>3. 三点估算实战</h2>
+
+<p>用FOCUS二批次项目的实际任务来演示三点估算。以下数据为教学示例，展示估算方法的应用过程。</p>
+
+<h3>FOCUS项目三点估算示例</h3>
+
+<table>
+<tr>
+  <th>任务</th>
+  <th>最乐观(O)</th>
+  <th>最可能(M)</th>
+  <th>最悲观(P)</th>
+  <th>期望值 E=(O+4M+P)/6</th>
+  <th>说明</th>
+</tr>
+<tr>
+  <td><strong>期权系统改造</strong></td>
+  <td>15天</td>
+  <td>20天</td>
+  <td>35天</td>
+  <td><strong>22天</strong></td>
+  <td>含联调，接口复杂</td>
+</tr>
+<tr>
+  <td><strong>公共服务改造</strong></td>
+  <td>10天</td>
+  <td>15天</td>
+  <td>25天</td>
+  <td><strong>16天</strong></td>
+  <td>依赖少，相对独立</td>
+</tr>
+<tr>
+  <td><strong>现货系统改造</strong></td>
+  <td>20天</td>
+  <td>30天</td>
+  <td>50天</td>
+  <td><strong>32天</strong></td>
+  <td>复杂度高，不确定性大</td>
+</tr>
+</table>
+
+<h3>计算过程详解</h3>
+
+<div class="code-block">期权系统改造：
+  E = (15 + 4×20 + 35) / 6
+    = (15 + 80 + 35) / 6
+    = 130 / 6
+    = 21.67 ≈ 22天
+
+公共服务改造：
+  E = (10 + 4×15 + 25) / 6
+    = (10 + 60 + 25) / 6
+    = 95 / 6
+    = 15.83 ≈ 16天
+
+现货系统改造：
+  E = (20 + 4×30 + 50) / 6
+    = (20 + 120 + 50) / 6
+    = 190 / 6
+    = 31.67 ≈ 32天</div>
+
+<div class="key-point">
+<strong>关键观察：</strong><br>
+1. 期望值总是比"最可能"估算偏大——这正是三点估算的价值，它把乐观偏差纠正了回来。<br>
+2. 现货系统的期望值（32天）与最可能值（30天）差距较小，因为O和P分布相对对称。<br>
+3. 期权系统的期望值（22天）与最可能值（20天）差距也较小，但P值（35天）比O值（15天）大得多，说明悲观场景的偏差更大——这反映了联调的不确定性。
+</div>
+
+<h3>三点估算的管理价值</h3>
+
+<p>三点估算不仅是计算工具，更是<strong>管理对话的起点</strong>：</p>
+
+<ul>
+  <li>当你看到O=15天、P=35天，你会问："悲观场景下为什么会多20天？是什么风险？"</li>
+  <li>这个问题会暴露开发人员平时不会主动说的风险——联调可能卡住、第三方接口可能不稳定、需求可能变更</li>
+  <li>估算过程本身就是<strong>风险识别过程</strong></li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>4. Buffer管理</h2>
+
+<p>有了相对准确的估算，下一个问题是：<strong>要不要加Buffer（缓冲时间）？怎么加？</strong></p>
+
+<div class="danger">
+<strong>错误做法：给每个任务都加Buffer</strong><br>
+如果每个任务都加20%的Buffer，总工期会膨胀20%，但项目仍然可能延期——因为Buffer会被浪费掉（学生综合症：有Buffer就不着急，快到deadline才开始赶工）。
+</div>
+
+<h3>关键链法（CCPM）</h3>
+
+<p><strong>关键链法（Critical Chain Project Management）</strong>是Eliyahu Goldratt提出的项目管理方法，核心思想是<strong>集中管理Buffer</strong>而非分散到每个任务。</p>
+
+<div class="flow-diagram">关键链法的Buffer策略：
+
+传统做法（错误）：
+任务A(+2天) → 任务B(+3天) → 任务C(+2天)
+总Buffer：7天，分散在各处 → 容易被浪费
+
+关键链法（正确）：
+任务A → 任务B → 任务C → [项目Buffer: 5天]
+                          ↑
+                    集中放在关键路径末端
+
+非关键路径：
+任务X → 任务Y → [接驳Buffer: 2天] → 任务B
+                    ↑
+              放在汇入关键路径的节点</div>
+
+<h3>两种Buffer的区别</h3>
+
+<table>
+<tr>
+  <th style="width:20%">Buffer类型</th>
+  <th style="width:35%">放置位置</th>
+  <th style="width:45%">作用</th>
+</tr>
+<tr>
+  <td><strong>项目Buffer</strong><br><em>Project Buffer</em></td>
+  <td>关键路径末端</td>
+  <td>保护项目最终交付日期，吸收关键链上各任务的延误</td>
+</tr>
+<tr>
+  <td><strong>接驳Buffer</strong><br><em>Feeding Buffer</em></td>
+  <td>非关键路径汇入关键路径的节点</td>
+  <td>防止非关键路径的延误影响关键路径，保护关键链不受干扰</td>
+</tr>
+</table>
+
+<h3>FOCUS项目的Buffer策略</h3>
+
+<div class="success">
+<strong>推荐做法：在每个版本发布前设置集中Buffer</strong><br><br>
+FOCUS二批次有2606、2609、2612三个版本。在每个版本的计划中，不给单个任务加Buffer，而是在版本发布节点前预留集中的Buffer时间。<br><br>
+例如：2609版本计划9月上线，各任务的期望估算汇总为8月20日完成开发，留出8月20日-9月上线作为版本Buffer（约2-3周），用于吸收各任务的延误和集成测试。
+</div>
+
+<div class="warning">
+<strong>Buffer管理的关键纪律：</strong><br>
+1. Buffer是项目级资源，不是团队的"假期"——不能因为有Buffer就放松执行<br>
+2. 监控Buffer消耗率——如果Buffer已消耗50%但任务只完成30%，需要预警<br>
+3. Buffer不能被其他需求侵占——一旦版本Buffer被确定，不得随意将新需求塞进Buffer期
+</div>
+
+<!-- ============================================================ -->
+<h2>5. 估算校准机制</h2>
+
+<p>方法论是工具，<strong>校准机制</strong>才是让估算越来越准的长期手段。</p>
+
+<h3>历史数据积累</h3>
+
+<p>每次项目结束后，记录估算vs实际的偏差，建立团队的估算数据库。</p>
+
+<div class="code-block">估算跟踪记录模板：
+
+任务名称    | 估算人 | 估算时间 | 实际时间 | 偏差率  | 偏差原因
+-----------+--------+----------+----------+---------+------------------
+期权清算模块 | 张三   | 15天    | 20天    | +33%   | 联调比预期复杂
+行情推送模块 | 李四   | 10天    | 12天    | +20%   | 第三方接口不稳定
+风控计算模块 | 王五   | 20天    | 18天    | -10%   | 复用了一批次代码</div>
+
+<h3>估算修正系数</h3>
+
+<p>如果团队的历史偏差呈现规律性（例如总是低估30%），可以自动应用修正系数。</p>
+
+<div class="key-point">
+<strong>修正系数公式：</strong><br><br>
+修正后估算 = 原始估算 × 修正系数<br><br>
+修正系数 = 1 + 历史平均偏差率<br><br>
+示例：如果团队历史平均偏差为+30%，修正系数 = 1.3<br>
+开发人员估算10天 → 修正后 = 10 × 1.3 = 13天
+</div>
+
+<div class="warning">
+<strong>注意事项：</strong>修正系数是团队层面的，不是个人层面的——避免让个人觉得"你总是估不准"。修正系数应基于团队整体的历史数据，每季度更新一次。
+</div>
+
+<h3>估算评审会</h3>
+
+<p>关键任务的估算必须经过多人评审，不能由个人单独决定。</p>
+
+<ul>
+  <li><strong>参与者</strong>：任务负责人 + 1-2名有经验的同事 + 项目经理</li>
+  <li><strong>流程</strong>：估算人先独立估算 → 评审会上展示估算依据 → 其他人提问质疑 → 达成共识</li>
+  <li><strong>关键问题</strong>：这个估算包含哪些工作？最大的不确定性是什么？有哪些外部依赖？</li>
+</ul>
+
+<h3>分阶段估算</h3>
+
+<p>估算精度随项目推进逐步提高——不同阶段用不同精度的估算方法。</p>
+
+<table>
+<tr>
+  <th style="width:18%">估算阶段</th>
+  <th style="width:20%">精度范围</th>
+  <th style="width:30%">适用时机</th>
+  <th style="width:32%">方法</th>
+</tr>
+<tr>
+  <td><strong>粗估</strong><br><em>Rough Order of Magnitude</em></td>
+  <td>-25% ~ +75%</td>
+  <td>项目立项、规划初期</td>
+  <td>类比估算、专家判断</td>
+</tr>
+<tr>
+  <td><strong>细估</strong><br><em>Budget Estimate</em></td>
+  <td>-10% ~ +25%</td>
+  <td>需求明确后、开发前</td>
+  <td>三点估算、参数估算</td>
+</tr>
+<tr>
+  <td><strong>精估</strong><br><em>Definitive Estimate</em></td>
+  <td>-5% ~ +10%</td>
+  <td>详细设计完成后</td>
+  <td>工时分解、专家评审</td>
+</tr>
+</table>
+
+<div class="success">
+<strong>FOCUS项目实践建议：</strong><br>
+- 2612版本（12月）：当前用<strong>粗估</strong>，精度范围大，主要用于资源预留和整体规划<br>
+- 2609版本（9月）：用<strong>细估</strong>，需求已基本明确，用三点估算确定各任务工期<br>
+- 2606版本（6月）：用<strong>精估</strong>，即将进入开发阶段，工时分解到人天级别
+</div>
+
+<!-- ============================================================ -->
+<h2>6. 管理层如何审核估算</h2>
+
+<p>作为中层管理者，你的角色不是"砍估算"，而是<strong>验证估算的合理性</strong>。</p>
+
+<div class="danger">
+<strong>绝对不要直接砍估算！</strong><br>
+"你估20天？砍到15天！"——这种做法只会让团队下次直接报15天，实际还是20天。结果是管理层拿到的全是虚假的乐观数据，项目计划从一开始就建立在错误的基础上。
+</div>
+
+<h3>审核估算的三个问题</h3>
+
+<p>面对一个估算，不要问"能不能快点"，而要问以下三个问题：</p>
+
+<table>
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:30%">问题</th>
+  <th style="width:35%">目的</th>
+  <th style="width:30%">预期回答示例</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><strong>这个估算包含哪些工作？</strong></td>
+  <td>确认范围——避免估算遗漏关键工作项</td>
+  <td>"包含开发3天、联调2天、自测1天、文档0.5天"</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><strong>最大的风险/不确定性是什么？</strong></td>
+  <td>识别风险——看估算者是否考虑了极端情况</td>
+  <td>"第三方接口文档不完整，联调可能多花2-3天"</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><strong>需要哪些外部依赖？</strong></td>
+  <td>确认资源——看是否有外部卡点</td>
+  <td>"需要测试环境在X日前就绪，需要DBA配合建表"</td>
+</tr>
+</table>
+
+<div class="key-point">
+<strong>如果估算者无法清楚回答这三个问题，说明估算本身就是不靠谱的</strong>——不是时间长短的问题，而是估算者对任务理解不充分。这时应该做的不是砍时间，而是要求补充估算依据。
+</div>
+
+<h3>用数据说话</h3>
+
+<p>当需要质疑一个估算时，不要用主观判断，用数据：</p>
+
+<ul>
+  <li><strong>历史偏差率</strong>："你们组过去5次估算的平均偏差是+35%，这次估算是否已考虑这个偏差？"</li>
+  <li><strong>类似任务对比</strong>："一批次做类似的期权系统改造用了25天，这次为什么估15天？差异在哪里？"</li>
+  <li><strong>团队平均生产力</strong>："按团队人均日产出量，这个功能点数至少需要X天"</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>7. 估时管理工具模板</h2>
+
+<p>以下是一个可直接使用的标准化估算模板，用于FOCUS项目的任务估算。每次估算都应填写此模板，作为项目文档的一部分归档。</p>
+
+<div class="code-block">╔══════════════════════════════════════════════════════╗
+║                 任务估算单                            ║
+╠══════════════════════════════════════════════════════╣
+║ 任务名称：___________________________________________  ║
+║ 所属子系统：_________________________________________  ║
+║ 所属版本：  □ 2606    □ 2609    □ 2612              ║
+║                                                      ║
+║ 估算人：______________  估算日期：________________    ║
+║ 评审人：______________  评审日期：________________    ║
+╠══════════════════════════════════════════════════════╣
+║ 包含工作项（勾选所有适用项）：                         ║
+║ □ 需求理解/沟通  □ 方案设计  □ 编码开发              ║
+║ □ 联调/接口对接  □ 自测     □ Bug修复               ║
+║ □ 文档编写       □ 部署     □ 其他：______          ║
+╠══════════════════════════════════════════════════════╣
+║ 三点估算：                                            ║
+║   最乐观(O)：______ 天                               ║
+║   最可能(M)：______ 天                               ║
+║   最悲观(P)：______ 天                               ║
+║   期望值 E = (O + 4M + P) / 6 = ______ 天           ║
+╠══════════════════════════════════════════════════════╣
+║ 主要风险：                                            ║
+║   1. ____________________________________________    ║
+║   2. ____________________________________________    ║
+║   3. ____________________________________________    ║
+╠══════════════════════════════════════════════════════╣
+║ 外部依赖：                                            ║
+║   1. ____________________________________________    ║
+║   2. ____________________________________________    ║
+╠══════════════════════════════════════════════════════╣
+║ 历史参考：                                            ║
+║   类似任务：______________________________________    ║
+║   历史工时：______ 天  偏差率：______%                ║
+╚══════════════════════════════════════════════════════╝</div>
+
+<div class="success">
+<strong>使用建议：</strong><br>
+1. 所有超过3天的任务都应填写此模板<br>
+2. 估算完成后必须经过评审（至少1名同事 + 项目经理签字）<br>
+3. 任务完成后回填实际工时，计算偏差率，更新估算数据库<br>
+4. 每月汇总分析团队的估算偏差趋势，持续校准修正系数
+</div>
+
+<!-- ============================================================ -->
+<h2>8. 课后自检题</h2>
+
+<details class="quiz">
+<summary>题目1：开发人员小张估算一个功能"5天能做完"，但过去3次他的估算偏差分别为+40%、+35%、+50%。作为管理者，你应该怎么做？</summary>
+<div class="quiz-body">
+<p>A. 直接告诉小张"你估的不准，按8天报"</p>
+<p>B. 要求小张用三点估算重新评估，并参考历史偏差</p>
+<p>C. 不管小张的估算，自己拍一个8天的计划</p>
+<p>D. 让小张加班保证5天完成</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+正确做法是用方法论来改进估算过程，而不是管理者替开发人员估算或直接砍/加时间。通过三点估算，小张需要思考乐观、可能、悲观三种情况，这个过程本身会纠正乐观偏差。同时参考历史偏差数据（平均+41%），可以让小张意识到自己的估算倾向，主动调整。A和C都是管理者替代估算，治标不治本；D是用加班掩盖估算问题。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目2：关键链法（CCPM）中，Buffer应该放在哪里？</summary>
+<div class="quiz-body">
+<p>A. 给每个任务都加10%的Buffer</p>
+<p>B. 集中放在关键路径末端（项目Buffer）和非关键路径汇入点（接驳Buffer）</p>
+<p>C. 只在最后一个任务后面加Buffer</p>
+<p>D. 不需要Buffer，把估算做准就行</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+关键链法的核心是"集中管理Buffer"。项目Buffer放在关键路径末端，保护最终交付日期；接驳Buffer放在非关键路径汇入关键路径的节点，防止非关键路径延误影响关键链。A是分散Buffer，容易被浪费（学生综合症）；C缺少接驳Buffer；D过于理想化——即使估算再准，不确定性仍然存在，需要Buffer来吸收。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目3：审核团队估算时，以下哪种做法最有效？</summary>
+<div class="quiz-body">
+<p>A. "这个时间太长了，砍掉30%"</p>
+<p>B. "你这个估算包含联调和自测吗？最大风险是什么？"</p>
+<p>C. "隔壁组做类似的事情只要X天，你怎么要Y天？"</p>
+<p>D. "我相信你的判断，就这样吧"</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+审核估算的正确方式是问三个问题：包含哪些工作（范围确认）、最大风险是什么（风险识别）、需要哪些外部依赖（资源确认）。这既尊重了估算者的专业判断，又验证了估算的完整性。A是直接砍估算，会导致团队低报；C是用不完整的信息施压，不同任务的"类似"往往是表面的；D是放弃管理职责。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目4：三点估算中，O=10天、M=15天、P=30天，期望值是多少？</summary>
+<div class="quiz-body">
+<p>A. 15天</p>
+<p>B. 18天</p>
+<p>C. 17天</p>
+<p>D. 20天</p>
+<div class="answer">
+<strong>答案：C</strong><br>
+E = (O + 4M + P) / 6 = (10 + 4×15 + 30) / 6 = (10 + 60 + 30) / 6 = 100 / 6 ≈ 16.67 ≈ 17天。注意期望值（17天）比最可能值（15天）偏大，这正是三点估算的价值——通过数学方法纠正乐观偏差。
+</div>
+</div>
+</details>
+
+<!-- 底部导航 -->
+<nav class="bottom-nav">
+  <a href="0006-risk-management.html">&larr; 上一课</a>
+  <a href="index.html">课程索引</a>
+  <a href="0008-code-quality-control.html">下一课 &rarr;</a>
+</nav>
+
+<div class="source-note">
+  知识来源：《软件估算》（Steve McConnell）、PMBOK第七版（估算方法）、关键链法（Eliyahu Goldratt）<br>
+  FOCUS项目场景为教学示例，基于国企IT项目管理实践提炼
+</div>
+
+</div>
+</body>
+</html>

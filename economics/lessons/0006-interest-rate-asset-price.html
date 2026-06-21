@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第六课：利率与资产价格——为什么利率是定价之锚</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第六课：利率与资产价格</h1>
+<p class="subtitle">为什么利率是所有资产的定价之锚 ｜ 学习时间：约40分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+理解利率变化如何影响股票、债券、房产、黄金等各类资产的价格，建立"利率思维"——看到利率变化，就能预判资产走向。
+</div>
+
+<h2>一、利率为什么是"锚"</h2>
+
+<p>所有资产的本质都是"未来的现金流折现到现在"。利率就是那个"折现率"。</p>
+
+<div class="story">
+想象你有一个"永续债券"，每年给你100元。<br><br>
+如果利率是5%，这个债券值多少钱？<br>
+100 ÷ 5% = <strong>2000元</strong><br><br>
+如果利率降到2%呢？<br>
+100 ÷ 2% = <strong>5000元</strong><br><br>
+<strong>利率从5%降到2%，债券价值从2000涨到5000——涨了150%！</strong>
+</div>
+
+<div class="flow-diagram">
+    利率下降
+        ↓
+    未来现金流的折现值上升
+        ↓
+    资产价格上涨
+        ↓
+    ┌───────┼───────┬───────┐
+    ↓       ↓       ↓       ↓
+  股票    债券    房产    黄金
+  估值↑   价格↑   估值↑   机会成本↓
+</div>
+
+<div class="key-point">
+<strong>核心逻辑</strong>
+利率是持有"现金"的回报率。当利率下降，现金回报变低 → 资金被迫寻找更高回报 → 流向各类资产 → 资产价格上涨。<br><br>
+反之，利率上升，现金回报变高 → 资金回流银行 → 资产价格承压。
+</div>
+
+<h2>二、利率对各类资产的影响</h2>
+
+<h3>1. 债券：最直接的关系</h3>
+
+<div class="card-grid">
+<div class="card">
+<h4>利率下降</h4>
+<p>已发行的债券利率固定，新发行的债券利率更低 → 老债券更值钱 → <strong>债券价格上涨</strong></p>
+</div>
+<div class="card">
+<h4>利率上升</h4>
+<p>新发行的债券利率更高 → 老债券吸引力下降 → <strong>债券价格下跌</strong></p>
+</div>
+</div>
+
+<div class="key-point">
+<strong>债券价格和利率是反向关系</strong>
+这是金融学最基本的规律之一。记住：利率↑ = 债券价格↓，利率↓ = 债券价格↑。
+</div>
+
+<div class="invest-link">
+<strong>实战：</strong>如果你预判央行要降息，提前买入长期债券，降息后债券价格上涨，你就能获利。这就是"债券牛市"的逻辑。
+</div>
+
+<h3>2. 股票：通过估值传导</h3>
+
+<div class="flow-diagram">
+    利率下降
+        ↓
+    企业借钱成本降低 → 利润↑
+        ↓
+    同时：折现率下降 → 估值↑
+        ↓
+    双重利好 → 股价上涨
+</div>
+
+<p>利率对股票的影响有两个渠道：</p>
+
+<table>
+<tr><th>渠道</th><th>机制</th><th>影响</th></tr>
+<tr><td>盈利端</td><td>利率下降 → 企业借贷成本降低 → 利润增加</td><td>利好</td></tr>
+<tr><td>估值端</td><td>利率下降 → 折现率下降 → 未来现金流更值钱</td><td>利好</td></tr>
+</table>
+
+<div class="warning">
+<strong>但有例外</strong>
+如果降息是因为经济已经很差（"救市式降息"），企业盈利可能仍在下滑，这时股价可能先跌后涨。<br><br>
+<strong>关键看降息的原因：</strong>预防式降息（利好）vs 救市式降息（短期利空）。
+</div>
+
+<div class="case-study">
+<h4>案例：2019年美联储"预防式降息"</h4>
+<div class="timeline">
+<p><strong>背景：</strong>中美贸易摩擦，经济不确定性上升，但美国并未衰退</p>
+<p><strong>行动：</strong>美联储三次降息（2.5%→1.75%）</p>
+<p><strong>结果：</strong>标普500全年涨29%，纳斯达克涨35%</p>
+<p><strong>逻辑：</strong>预防式降息 + 经济未衰退 = 最佳组合</p>
+</div>
+</div>
+
+<h3>3. 房产：利率是房价的"遥控器"</h3>
+
+<div class="flow-diagram">
+    房贷利率下降
+        ↓
+    月供减少 → 更多人买得起 → 需求↑
+        ↓
+    同时：持有现金收益↓ → 资金流入房产
+        ↓
+    房价上涨
+</div>
+
+<div class="invest-link">
+<strong>房贷利率是房价的核心变量</strong><br><br>
+假设贷款100万，30年：<br>
+- 利率5%：月供5368元<br>
+- 利率4%：月供4774元<br>
+- 利率3%：月供4216元<br><br>
+利率从5%降到3%，月供少了1152元，相当于房价降了20%的购买力。
+</div>
+
+<div class="case-study">
+<h4>案例：2022年房贷利率下调</h4>
+<div class="timeline">
+<p><strong>2022年初：</strong>5年期LPR为4.6%，房贷利率普遍5%以上</p>
+<p><strong>2022年底：</strong>5年期LPR降至4.3%，部分城市首套利率降至3.7%</p>
+<p><strong>效果：</strong>2023年初部分城市出现"小阳春"，但随后因收入预期不佳再次回落</p>
+<p><strong>教训：</strong>利率是必要条件，不是充分条件。还需要收入预期配合。</p>
+</div>
+</div>
+
+<h3>4. 黄金：机会成本的博弈</h3>
+
+<div class="flow-diagram">
+    利率下降
+        ↓
+    持有现金/债券的收益↓
+        ↓
+    黄金的"机会成本"降低
+        ↓
+    黄金吸引力↑ → 金价上涨
+</div>
+
+<div class="key-point">
+<strong>黄金不产生利息</strong>
+持有黄金的"代价"是放弃了存款/债券的利息。当利率高，这个代价大 → 黄金不划算。当利率低，这个代价小 → 黄金更有吸引力。
+</div>
+
+<div class="invest-link">
+<strong>黄金的双重属性：</strong><br>
+- <strong>抗通胀：</strong>物价涨 → 黄金保值<br>
+- <strong>避险：</strong>经济不确定 → 黄金避险<br><br>
+<strong>黄金最佳环境：</strong>利率下降 + 通胀上升 + 地缘风险 = 黄金大牛市
+</div>
+
+<h2>三、利率预期比利率本身更重要</h2>
+
+<div class="warning">
+<strong>市场交易的是"预期"</strong>
+市场不会等到真正降息才反应。当市场预期央行"可能要降息"时，资产价格就已经开始涨了。<br><br>
+等到真正降息落地，可能已经是"利好出尽"——价格已经反映了预期，反而可能下跌。
+</div>
+
+<div class="case-study">
+<h4>案例："买预期，卖事实"</h4>
+<div class="timeline">
+<p><strong>2022年11月：</strong>市场预期中国防疫优化+经济复苏</p>
+<p><strong>A股反应：</strong>从2022年11月开始上涨，到2023年1月涨约15%</p>
+<p><strong>2023年1-2月：</strong>经济数据开始公布，复苏力度不及预期</p>
+<p><strong>A股反应：</strong>1月见顶后回落，涨幅全部回吐</p>
+<p><strong>教训：</strong>"买预期，卖事实"——要在预期形成时买入，在事实兑现时卖出</p>
+</div>
+</div>
+
+<h2>四、利率曲线：长短利率的故事</h2>
+
+<div class="key-point">
+<strong>收益率曲线</strong>
+把不同期限的国债收益率连起来，就得到收益率曲线。<br><br>
+<strong>正常形态：</strong>长期利率 > 短期利率（因为长期风险更大）<br>
+<strong>倒挂形态：</strong>短期利率 > 长期利率（异常！经济衰退信号）
+</div>
+
+<div class="invest-link">
+<strong>美债收益率曲线倒挂是著名的衰退预警指标</strong><br><br>
+历史规律：每次美债2年期和10年期收益率倒挂后12-18个月，美国经济都会陷入衰退。<br><br>
+<strong>2022年7月：</strong>美债2-10年期收益率倒挂<br>
+<strong>2023-2024年：</strong>市场一直在讨论"衰退何时来"
+</div>
+
+<div class="flow-diagram">
+    正常曲线              倒挂曲线
+    收益率                收益率
+      │     ╱              │╲
+      │   ╱                │  ╲
+      │ ╱                  │    ╲
+      │╱                   │      ╲
+      └──────→ 期限        └──────→ 期限
+    长期>短期              短期>长期
+    经济正常               衰退预警
+</div>
+
+<h2>五、实战框架：利率变化的投资决策</h2>
+
+<table>
+<tr><th>利率变化</th><th>股票</th><th>债券</th><th>房产</th><th>黄金</th></tr>
+<tr><td>降息周期开始</td><td>利好（尤其成长股）</td><td>利好</td><td>利好</td><td>利好</td></tr>
+<tr><td>降息周期结束</td><td>中性</td><td>中性偏空</td><td>中性</td><td>中性</td></tr>
+<tr><td>加息周期开始</td><td>利空（尤其成长股）</td><td>利空</td><td>利空</td><td>利空</td></tr>
+<tr><td>加息周期结束</td><td>利好预期</td><td>利好预期</td><td>利好预期</td><td>利好</td></tr>
+</table>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li>利率是所有资产定价的"锚"——利率下降，资产价格上涨</li>
+<li>债券与利率反向关系最直接</li>
+<li>股票通过盈利和估值两个渠道受影响</li>
+<li>房产对利率敏感，但还需要收入预期配合</li>
+<li>黄金在"低利率+高通胀+高风险"环境下表现最好</li>
+<li>市场交易的是预期——"买预期，卖事实"</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. 为什么利率下降时债券价格上涨？</summary>
+<div class="answer">
+<p>假设你持有一张年利率5%的债券。如果市场利率降到3%，你的5%债券就变得很抢手——别人新买的债券只有3%收益。大家争相买你的债券，价格自然上涨，直到收益率和市场利率持平。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 为什么说"救市式降息"可能短期利空股市？</summary>
+<div class="answer">
+<p>救市式降息意味着经济已经很差了。虽然利率下降利好估值，但企业盈利可能在大幅下滑。如果盈利下滑的速度超过估值扩张的速度，股价仍然会跌。市场需要先看到经济企稳的信号，才会真正反转。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 美债收益率曲线倒挂为什么是衰退信号？</summary>
+<div class="answer">
+<p>正常情况下，长期利率高于短期利率（因为持有长期债券风险更大）。当短期利率高于长期利率（倒挂），说明：<br>
+- 市场认为央行短期加息太猛<br>
+- 市场预期未来经济会变差，长期利率会下降<br>
+- 投资者宁愿锁定长期低收益，也不愿承担短期风险<br>
+这反映了市场对经济前景的悲观预期。</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0005-fiscal-policy.html">← 上一课</a>
+<a href="0007-cycle-asset-allocation.html">下一课：经济周期与资产配置 →</a>
+</div>
+
+<div class="source">
+知识来源：《投资最重要的事》霍华德·马克斯、美联储官网、债券定价原理
+</div>
+
+</div>
+</body>
+</html>

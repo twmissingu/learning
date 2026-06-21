@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第四课 · 港股通结算机制</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 20px; line-height: 1.7; }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .meta { color: #6e6e73; font-size: 0.85rem; margin-bottom: 24px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 12px; color: #1d1d1f; }
+  p { margin-bottom: 14px; font-size: 0.95rem; }
+  .key-point { background: #f0f7ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .key-point::before { content: "核心要点"; display: block; font-weight: 700; color: #1a5276; margin-bottom: 4px; }
+  .warning { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .warning::before { content: "⚠️ 注意"; display: block; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+  .success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .success::before { content: "✅ 关键认知"; display: block; font-weight: 700; color: #166534; margin-bottom: 4px; }
+  .flow-diagram { background: #1d1d1f; color: #f5f5f7; padding: 20px; border-radius: 12px; margin: 16px 0; font-family: "SF Mono", "Menlo", monospace; font-size: 0.85rem; line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .quiz { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; margin: 16px 0; }
+  .quiz summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: #3b82f6; }
+  .quiz .content { padding: 0 18px 14px; font-size: 0.95rem; }
+  .analogy { background: #fdf4ff; border-left: 4px solid #a855f7; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .analogy::before { content: "💡 类比"; display: block; font-weight: 700; color: #6b21a8; margin-bottom: 4px; }
+  nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
+  nav a { color: #3b82f6; text-decoration: none; font-size: 0.9rem; }
+  .footer { margin-top: 32px; font-size: 0.75rem; color: #999; text-align: center; }
+  .oneliner { background: #1d1d1f; color: #f5f5f7; padding: 18px; border-radius: 12px; margin: 24px 0; text-align: center; font-size: 1.05rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  th { background: #f5f5f7; text-align: left; padding: 10px 14px; border-bottom: 2px solid #e5e5e5; }
+  td { padding: 10px 14px; border-bottom: 1px solid #e5e5e5; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第四课：港股通结算机制</h1>
+<p class="meta">模块A · 证券市场基础架构 · 阅读约15分钟</p>
+
+<h2>一个投资者，两个市场</h2>
+
+<p>港股通让内地投资者可以买卖港股。但你有没有想过：你的钱是人民币，港股是港币交易，中间发生了什么？</p>
+
+<p>这节课拆解港股通的结算全貌。</p>
+
+<h2>港股通的基本架构</h2>
+
+<div class="flow-diagram">
+内地投资者
+    │
+    │ 下单买入港股（人民币报价）
+    ▼
+内地券商（结算参与人）
+    │
+    │ 订单送到上交所/深交所
+    ▼
+上交所/深交所（前端检查）
+    │
+    │ 订单转发到港交所
+    ▼
+港交所（撮合成交）
+    │
+    │ 成交数据分别发给：
+    ├──→ 香港中央结算（HKSCC）
+    └──→ 中国结算（CSDC）
+    │
+    ▼
+T+2 完成交收
+</div>
+
+<div class="key-point">
+  港股通的交易在港交所撮合，但结算分别在香港和内地完成。中国结算和HKSCC各自负责自己那一侧的交收。
+</div>
+
+<h2>中国结算在港股通中的角色</h2>
+
+<p>中国结算在港股通中扮演两个关键角色：</p>
+
+<table>
+  <tr><th>角色</th><th>做什么</th><th>为什么需要</th></tr>
+  <tr><td><strong>名义持有人</strong></td><td>在HKSCC持有港股，代表所有港股通投资者</td><td>港股的股东名册上只登记中国结算的名字，不登记每个内地投资者</td></tr>
+  <tr><td><strong>结算参与人</strong></td><td>作为HKSCC的结算参与人，完成跨境交收</td><td>内地投资者不能直接在HKSCC开户，需要中国结算代为参与</td></tr>
+</table>
+
+<div class="analogy">
+  名义持有人就像"代持人"——你买了港股，但名字不在港交所的股东名册上。中国结算替你"挂名"，但股票的实际权益（分红、投票）归你。
+</div>
+
+<h2>为什么用名义持有人？</h2>
+
+<p>如果没有名义持有人机制：</p>
+
+<ol style="margin: 12px 0 12px 20px; font-size: 0.95rem;">
+  <li>每个内地投资者都要去香港开户 —— 成本高、合规复杂</li>
+  <li>港交所要处理海量个人投资者信息 —— 系统压力大</li>
+  <li>跨境资金流动难以监管 —— 外汇管理失控</li>
+</ol>
+
+<div class="success">
+  名义持有人机制让中国结算成为唯一的"窗口"，简化了跨境结算，也便于监管。代价是：你在港股的股东权利（如投票）需要通过中国结算代为行使。
+</div>
+
+<h2>T+2交收：为什么比A股多一天？</h2>
+
+<p>A股是T+1，港股通是T+2。多出的一天在哪？</p>
+
+<div class="flow-diagram">
+T日（周一）：
+  ├── 港交所撮合成交
+  ├── HKSCC 和 CSDC 各自收到成交数据
+  └── 双方开始各自清算
+
+T+1日（周二）：
+  ├── HKSCC 完成港股侧清算
+  ├── CSDC 完成内地侧清算
+  ├── 资金换汇（人民币 ↔ 港币）
+  └── 双方核对交收指令
+
+T+2日（周三）：
+  ├── HKSCC 完成港股交收（券过户）
+  ├── CSDC 完成内地交收（资金划转）
+  └── 投资者账户更新
+</div>
+
+<div class="key-point">
+  T+2不是因为技术慢，而是因为跨境协调需要时间：两个市场的清算数据要核对，资金要换汇，时区和工作日要对齐。
+</div>
+
+<h2>资金是怎么换汇的？</h2>
+
+<p>你用人民币买港股，卖家收到港币。中间的换汇由中国结算统一处理：</p>
+
+<ol style="margin: 12px 0 12px 20px; font-size: 0.95rem;">
+  <li>中国结算在境内银行间市场购汇（人民币→港币）</li>
+  <li>港币资金划入HKSCC的结算账户</li>
+  <li>HKSCC完成港股交收</li>
+</ol>
+
+<div class="warning">
+  换汇环节受外汇管理局监管。如果当日换汇额度用完，交易可能会被限制——这就是为什么港股通有"每日额度"。
+</div>
+
+<h2>港股通 vs 直接买港股</h2>
+
+<table>
+  <tr><th>对比项</th><th>港股通</th><th>直接开港股账户</th></tr>
+  <tr><td>开户</td><td>用现有A股账户</td><td>需要单独开港股账户</td></tr>
+  <tr><td>资金</td><td>人民币，自动换汇</td><td>需要自己换港币</td></tr>
+  <tr><td>结算</td><td>中国结算代理</td><td>自己在香港结算</td></tr>
+  <tr><td>股东权利</td><td>通过中国结算代行使</td><td>直接行使</td></tr>
+  <tr><td>交收周期</td><td>T+2</td><td>T+2（港股标准）</td></tr>
+</table>
+
+<h2>一句话总结</h2>
+
+<div class="oneliner">
+  港股通的核心是中国结算作为名义持有人和结算参与人，代理内地投资者参与港股结算；T+2是因为跨境协调和换汇需要额外时间。
+</div>
+
+<h2>自检题</h2>
+
+<details class="quiz">
+  <summary>Q1：中国结算在港股通中的"名义持有人"是什么意思？</summary>
+  <div class="content">中国结算在HKSCC持有港股，股东名册上登记的是中国结算的名字，而非每个内地投资者。但实际权益（分红、投票权）归投资者所有。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q2：港股通为什么是T+2而不是T+1？</summary>
+  <div class="content">因为涉及跨境协调：两个市场的清算数据需要核对，资金需要换汇，时区和工作日需要对齐。这些额外步骤需要一天时间。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q3：港股通的换汇是怎么处理的？</summary>
+  <div class="content">中国结算统一在境内银行间市场购汇（人民币→港币），然后将港币资金划入HKSCC完成港股交收。受外汇管理局监管，有每日额度限制。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q4：为什么港股通投资者的股东权利（如投票）需要通过中国结算代为行使？</summary>
+  <div class="content">因为股东名册上登记的是中国结算（名义持有人），不是投资者本人。投资者要行使权利，需要通过中国结算向HKSCC转达。</div>
+</details>
+
+<nav>
+  <a href="0003-clearing-participants-and-system.html">← 上一课：结算参与人体系</a>
+  <a href="0005-options-settlement.html">下一课：期权结算机制 →</a>
+</nav>
+
+<div class="footer">第四课 · 港股通结算机制 · 来源：中国结算港股通业务规则、沪港通/深港通实施细则</div>
+
+</div>
+</body>
+</html>

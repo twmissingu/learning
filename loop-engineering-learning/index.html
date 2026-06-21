@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Loop Engineering 学习课程</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; }
+h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; }
+h2 { color: #1e40af; margin-top: 30px; }
+h3 { color: #374151; }
+.key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+th { background: #f8fafc; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<h1>🔁 Loop Engineering 学习课程</h1>
+<p>从概念理解到实战落地，6 节课掌握 2026 年 AI agent 设计的核心范式。</p>
+
+<div class="key-point">
+<strong>学习目标</strong>：设计并落地三条 loop——内容分发（P1）、内容生产（P2）、代码维护（P3）<br>
+<strong>预计时间</strong>：每节课 15-20 分钟，总计约 2 小时<br>
+<strong>前置要求</strong>：已有 Hermes Agent + Claude Code + AiToEarn MCP 基础设施
+</div>
+
+<h2>课程大纲</h2>
+
+<table>
+<tr><th>#</th><th>课程</th><th>核心内容</th><th>学完能做什么</th></tr>
+<tr>
+<td>1</td>
+<td><a href="lessons/0001-what-is-loop-engineering.html">什么是 Loop Engineering</a></td>
+<td>定义、范式演进、与现有用法的区别</td>
+<td>能一句话解释 Loop Engineering</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="lessons/0002-loop-architecture.html">Loop 架构六要素</a></td>
+<td>Automations / Skills / Memory / Plugins / Sub-agents / Worktrees</td>
+<td>能对照自己的工具链检查缺什么</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="lessons/0003-designing-content-loop.html">设计你的内容分发 Loop</a></td>
+<td>P1 loop 完整设计：触发→适配→发布→验证</td>
+<td>能画出自己的分发 loop 流程图</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="lessons/0004-loop-guardrails.html">护栏设计与成本控制</a></td>
+<td>五种安全机制、三种债务</td>
+<td>能为 loop 设计完整护栏配置</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="lessons/0005-loop-patterns.html">五种实用 Loop 模式</a></td>
+<td>ReAct / Plan-and-Execute / OODA / Dual Loop / Ralph</td>
+<td>能根据任务类型选择合适的 loop 模式</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="lessons/0006-code-maintenance-loop.html">代码维护 Loop 实战</a></td>
+<td>Claude Code /goal + Hermes cronjob 驱动的 CI 修复 loop</td>
+<td>能设计 Inner/Outer 双层代码维护 loop</td>
+</tr>
+</table>
+
+<h2>参考文档</h2>
+<ul>
+<li><a href="reference/glossary.html">术语表</a> — 所有课件共用的核心术语定义</li>
+</ul>
+
+<h2>你的三条 Loop 路线图</h2>
+
+<table>
+<tr><th>优先级</th><th>Loop</th><th>模式</th><th>触发</th><th>状态</th></tr>
+<tr><td>P1</td><td>内容分发</td><td>Plan-and-Execute</td><td>草稿就绪</td><td>⬜ 待实施</td></tr>
+<tr><td>P2</td><td>内容生产</td><td>OODA</td><td>RSSHub 热点 / 定时</td><td>⬜ 待设计</td></tr>
+<tr><td>P3</td><td>代码维护</td><td>Inner/Outer</td><td>CI 失败 / issue</td><td>⬜ 待设计</td></tr>
+</table>
+
+<div class="success">
+<strong>下一步</strong>：学完第一课后，直接进入第三课开始设计你的 P1 内容分发 loop。理论和实践交替进行，学一个概念就用一个。
+</div>
+
+</body>
+</html>

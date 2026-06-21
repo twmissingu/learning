@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十课：如何读经济数据</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .data-source { background: white; border: 2px solid #28a745; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
+  .data-source h4 { color: #28a745; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第十课：如何读经济数据</h1>
+<p class="subtitle">数据来源 · 阅读方法 · 实战技巧 ｜ 学习时间：约35分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+学会从哪里获取经济数据，如何正确解读数据，以及如何从数据中提取投资信号。
+</div>
+
+<h2>一、核心数据来源</h2>
+
+<div class="data-source">
+<h4>🇨🇳 中国数据</h4>
+<table>
+<tr><th>数据</th><th>来源</th><th>发布时间</th></tr>
+<tr><td>GDP</td><td>国家统计局</td><td>每季度（1/4/7/10月）</td></tr>
+<tr><td>PMI</td><td>统计局（官方）/ 标普（财新）</td><td>月末/月初</td></tr>
+<tr><td>CPI/PPI</td><td>国家统计局</td><td>每月9-12日</td></tr>
+<tr><td>社融/M2</td><td>中国人民银行</td><td>每月10-15日</td></tr>
+<tr><td>进出口</td><td>海关总署</td><td>每月上旬</td></tr>
+<tr><td>工业增加值</td><td>国家统计局</td><td>每月15日左右</td></tr>
+</table>
+</div>
+
+<div class="data-source">
+<h4>🇺🇸 美国数据</h4>
+<table>
+<tr><th>数据</th><th>来源</th><th>发布时间</th></tr>
+<tr><td>非农就业</td><td>劳工统计局</td><td>每月第一个周五</td></tr>
+<tr><td>CPI</td><td>劳工统计局</td><td>每月中旬</td></tr>
+<tr><td>GDP</td><td>经济分析局</td><td>每季度</td></tr>
+<tr><td>美联储议息</td><td>美联储</td><td>每年8次</td></tr>
+<tr><td>初请失业金</td><td>劳工部</td><td>每周四</td></tr>
+</table>
+</div>
+
+<h2>二、数据阅读的三个层次</h2>
+
+<div class="flow-diagram">
+    第一层：看绝对值
+    "GDP增速5%"
+        ↓
+    第二层：看趋势
+    "比上季度的4.9%上升了"
+        ↓
+    第三层：看预期
+    "市场预期5.2%，实际5%，低于预期"
+        ↓
+    结论：虽然数字还行，但低于预期 → 可能利空
+</div>
+
+<div class="key-point">
+<strong>核心原则：市场交易的是"预期差"</strong>
+数据本身不重要，重要的是<strong>实际值 vs 预期值</strong>。<br><br>
+- 实际 > 预期 → 利好（超预期）<br>
+- 实际 < 预期 → 利空（不及预期）<br>
+- 实际 = 预期 → 中性（已反映在价格中）
+</div>
+
+<div class="case-study">
+<h4>案例：2023年8月美国非农数据</h4>
+<div class="timeline">
+<p><strong>预期：</strong>新增就业17万人</p>
+<p><strong>实际：</strong>新增就业18.7万人</p>
+<p><strong>市场反应：</strong>美股小幅上涨</p>
+<p><strong>解读：</strong>数据超预期，但不算太强，暗示经济稳健但不过热 → 美联储可能暂停加息 → 利好</p>
+</div>
+</div>
+
+<h2>三、关键数据的解读方法</h2>
+
+<h3>1. GDP数据</h3>
+
+<table>
+<tr><th>怎么看</th><th>含义</th><th>投资信号</th></tr>
+<tr><td>同比增速</td><td>和去年同期比</td><td>反映长期趋势</td></tr>
+<tr><td>环比增速</td><td>和上季度比</td><td>反映短期变化</td></tr>
+<tr><td>分项数据</td><td>消费/投资/出口各自贡献</td><td>看增长动力在哪里</td></tr>
+</table>
+
+<div class="invest-link">
+<strong>GDP分项解读：</strong><br>
+- 消费贡献大 → 内需强劲 → 利好消费股<br>
+- 投资贡献大 → 基建/地产发力 → 利好周期股<br>
+- 出口贡献大 → 外需强劲 → 利好出口企业（但受汇率影响）
+</div>
+
+<h3>2. CPI数据</h3>
+
+<div class="flow-diagram">
+    CPI公布
+        ↓
+    ┌───┴───┐
+    ↓       ↓
+ 高于预期  低于预期
+    ↓       ↓
+通胀压力大  通胀缓解
+    ↓       ↓
+央行可能加息  央行可能降息
+    ↓       ↓
+利空股债    利好股债
+</div>
+
+<div class="warning">
+<strong>注意CPI的"结构"</strong>
+CPI是"一篮子"数据，要看哪个分项在涨：<br>
+- 食品涨（猪肉周期）→ 可能是临时的，央行不一定反应<br>
+- 核心CPI涨（剔除食品能源）→ 趋势性通胀，央行更关注<br>
+- 服务价格涨（房租、医疗）→ 粘性强，更令人担忧
+</div>
+
+<h3>3. PMI数据</h3>
+
+<div class="card-grid">
+<div class="card">
+<h4>看方向</h4>
+<p>PMI从48升到51（改善）比从52降到50（恶化）更重要。方向比绝对值重要。</p>
+</div>
+<div class="card">
+<h4>看分项</h4>
+<p>新订单（前瞻指标）比生产（同步指标）更重要。新订单↑ → 未来生产↑</p>
+</div>
+</div>
+
+<h3>4. 社融数据</h3>
+
+<div class="invest-link">
+<strong>社融数据要看三个维度：</strong><br><br>
+1. <strong>总量：</strong>新增社融是否超预期<br>
+2. <strong>结构：</strong>中长期贷款占比（企业愿意借钱投资才是真复苏）<br>
+3. <strong>趋势：</strong>连续几个月的变化方向<br><br>
+<strong>警惕"票据冲量"：</strong>如果社融增加主要靠票据融资，说明实体需求弱，银行在"凑数字"。
+</div>
+
+<h2>四、数据日历：每月关注什么</h2>
+
+<table>
+<tr><th>时间</th><th>中国数据</th><th>美国数据</th></tr>
+<tr><td>月初</td><td>财新PMI</td><td>非农就业</td></tr>
+<tr><td>月9-12日</td><td>CPI、PPI、社融、M2</td><td></td></tr>
+<tr><td>月15日左右</td><td>GDP（季度）、工业增加值</td><td>CPI</td></tr>
+<tr><td>月末</td><td>官方PMI</td><td>美联储议息（每6周）</td></tr>
+<tr><td>每周四</td><td></td><td>初请失业金</td></tr>
+</table>
+
+<h2>五、实战技巧</h2>
+
+<h3>技巧一：建立数据"仪表盘"</h3>
+
+<div class="flow-diagram">
+    你的经济数据仪表盘
+    ┌─────────────────────────────────────┐
+    │  GDP增速：5.0% (↓)    PMI：49.5 (↓)  │
+    │  CPI：0.7% (↓)        社融：↑超预期   │
+    │  M2：10% (↑)          利率：3.45% (↓) │
+    └─────────────────────────────────────┘
+    综合判断：经济偏弱，政策宽松，利好债券
+</div>
+
+<h3>技巧二：关注"预期差"</h3>
+
+<div class="invest-link">
+<strong>数据公布前，先看市场预期：</strong><br>
+- 华尔街见闻、东方财富等都有"经济日历"，会显示预期值<br>
+- 数据公布后，对比实际值和预期值<br>
+- 超预期 → 短期利好；不及预期 → 短期利空<br><br>
+<strong>但注意：</strong>市场可能已经提前反映了预期。如果数据超预期但市场没反应，说明预期已经被price in。
+</div>
+
+<h3>技巧三：不要过度反应单月数据</h3>
+
+<div class="warning">
+<strong>单月数据可能是噪音</strong>
+- 春节效应：1-2月数据受春节时间影响，波动大<br>
+- 基数效应：去年基数低/高会导致同比数据失真<br>
+- 季节性：某些行业有明显季节性（如空调、服装）<br><br>
+<strong>建议：</strong>看3个月移动平均或累计数据，过滤噪音。
+</div>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li>数据来源：统计局、央行、海关总署、美联储等</li>
+<li>三个层次：绝对值→趋势→预期差</li>
+<li>市场交易的是预期差，不是绝对值</li>
+<li>建立自己的数据仪表盘，综合判断</li>
+<li>不要过度反应单月数据，要看趋势</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. CPI同比上涨2%，市场预期1.8%，你认为股市会怎么反应？</summary>
+<div class="answer">
+<p><strong>短期可能利空。</strong>CPI超预期（2% > 1.8%）→ 通胀压力比预想的大 → 市场可能担心央行收紧政策 → 股市承压。<br><br>
+但如果2%仍处于温和通胀范围，影响可能有限。需要结合其他数据综合判断。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 社融大幅增加，但主要是票据融资，你怎么看？</summary>
+<div class="answer">
+<p><strong>谨慎乐观。</strong>社融总量增加是好事，但如果主要靠票据融资，说明：<br>
+- 实体贷款需求不强（企业不愿借钱投资）<br>
+- 银行在"凑数字"完成指标<br>
+- 经济复苏的基础不牢固<br><br>
+要看中长期贷款占比是否上升，这才是真正的"宽信用"信号。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 为什么说"方向比绝对值重要"？</summary>
+<div class="answer">
+<p>PMI从48升到51（改善）比从52降到50（恶化）更重要，因为：<br>
+- 方向代表趋势，趋势一旦形成会持续<br>
+- 绝对值可能受季节性、基数等因素干扰<br>
+- 市场更关注"变好还是变差"，而不是"好多少"<br><br>
+一个从低位回升的指标，往往比一个高位回落的指标更有投资价值。</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0009-china-us-interaction.html">← 上一课</a>
+<a href="0011-judging-cycle-stage.html">下一课：如何判断经济周期阶段 →</a>
+</div>
+
+<div class="source">
+知识来源：国家统计局、中国人民银行、东方财富经济日历、Wind数据
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第三课：经济周期——扩张、顶峰、衰退、复苏</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .phase-indicator { display: flex; justify-content: space-around; margin: 2rem 0; flex-wrap: wrap; gap: 0.5rem; }
+  .phase-box { flex: 1; min-width: 140px; text-align: center; padding: 1rem; border-radius: 8px; color: white; }
+  .phase-box.expansion { background: #28a745; }
+  .phase-box.peak { background: #ffc107; color: #333; }
+  .phase-box.recession { background: #dc3545; }
+  .phase-box.recovery { background: #17a2b8; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第三课：经济周期</h1>
+<p class="subtitle">扩张 · 顶峰 · 衰退 · 复苏 ｜ 学习时间：约40分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+理解经济为什么会"好一阵、坏一阵"，掌握判断当前处于周期哪个阶段的方法，以及不同阶段的投资策略。
+</div>
+
+<h2>一、什么是经济周期</h2>
+
+<p>经济不会一直增长，也不会一直衰退。它像四季更替一样，有<strong>扩张→顶峰→衰退→复苏</strong>的循环。</p>
+
+<div class="story">
+想象你在开车上坡。踩油门加速（扩张），到了坡顶速度最快（顶峰），然后开始下坡减速（衰退），到了坡底重新踩油门（复苏）。经济就是这样一圈一圈地转。
+</div>
+
+<div class="phase-indicator">
+<div class="phase-box expansion">扩张<br><small>经济增长加速</small></div>
+<div class="phase-box peak">顶峰<br><small>增长到顶点</small></div>
+<div class="phase-box recession">衰退<br><small>经济增长放缓</small></div>
+<div class="phase-box recovery">复苏<br><small>触底反弹</small></div>
+</div>
+
+<div class="warning">
+<strong>重要概念：潜在增长率</strong>
+每个国家都有一个"潜在增长率"——长期来看，经济能以这个速度增长而不引发通胀。中国目前约5%，美国约2%。周期波动就是围绕这个趋势线上下摆动。
+</div>
+
+<h2>二、四个阶段详解</h2>
+
+<h3>阶段一：扩张期</h3>
+
+<div class="card-grid">
+<div class="card">
+<h4>经济特征</h4>
+<ul>
+<li>GDP增速上升</li>
+<li>企业利润增加</li>
+<li>失业率下降</li>
+<li>消费和投资活跃</li>
+</ul>
+</div>
+<div class="card">
+<h4>投资表现</h4>
+<ul>
+<li><strong>股票：</strong>表现最好，尤其是周期股</li>
+<li><strong>债券：</strong>收益率上升，价格下跌</li>
+<li><strong>大宗商品：</strong>价格上涨</li>
+<li><strong>现金：</strong>最差</li>
+</ul>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>扩张期策略：</strong>重仓股票，尤其是周期性行业（有色、化工、机械）。减少债券和现金配置。
+</div>
+
+<h3>阶段二：顶峰期</h3>
+
+<div class="card-grid">
+<div class="card">
+<h4>经济特征</h4>
+<ul>
+<li>GDP增速见顶</li>
+<li>通胀开始上升</li>
+<li>央行开始收紧政策</li>
+<li>市场情绪过度乐观</li>
+</ul>
+</div>
+<div class="card">
+<h4>投资表现</h4>
+<ul>
+<li><strong>股票：</strong>估值过高，风险累积</li>
+<li><strong>债券：</strong>收益率高位</li>
+<li><strong>大宗商品：</strong>可能还在涨</li>
+<li><strong>现金：</strong>开始变重要</li>
+</ul>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>顶峰期策略：</strong>开始减仓股票，增加现金和短债。不要贪恋最后的上涨——泡沫破裂时跌得最狠。
+</div>
+
+<div class="danger">
+<strong>顶峰期的危险信号</strong>
+- 市场充斥"这次不一样"的声音
+- 出租车司机都在聊股票
+- 新开户数暴增
+- 估值远超历史均值（如PE>50）
+</div>
+
+<h3>阶段三：衰退期</h3>
+
+<div class="card-grid">
+<div class="card">
+<h4>经济特征</h4>
+<ul>
+<li>GDP增速下降（甚至负增长）</li>
+<li>企业裁员、利润下降</li>
+<li>消费萎缩</li>
+<li>央行开始降息刺激</li>
+</ul>
+</div>
+<div class="card">
+<h4>投资表现</h4>
+<ul>
+<li><strong>股票：</strong>大幅下跌</li>
+<li><strong>债券：</strong>表现最好（利率下降）</li>
+<li><strong>大宗商品：</strong>价格下跌</li>
+<li><strong>现金：</strong>避风港</li>
+</ul>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>衰退期策略：</strong>减少股票（尤其是周期股），增加债券和现金。防御性行业（医药、公用事业、必选消费）相对抗跌。
+</div>
+
+<h3>阶段四：复苏期</h3>
+
+<div class="card-grid">
+<div class="card">
+<h4>经济特征</h4>
+<ul>
+<li>GDP增速触底回升</li>
+<li>PMI重回50以上</li>
+<li>企业开始补库存</li>
+<li>央行仍在宽松</li>
+</ul>
+</div>
+<div class="card">
+<h4>投资表现</h4>
+<ul>
+<li><strong>股票：</strong>从底部反弹，成长股领涨</li>
+<li><strong>债券：</strong>仍有表现</li>
+<li><strong>大宗商品：</strong>开始企稳</li>
+<li><strong>现金：</strong>减少配置</li>
+</ul>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>复苏期策略：</strong>逐步加仓股票，尤其是被低估的成长股。债券仍可持有，但逐步减配。
+</div>
+
+<h2>三、如何判断当前处于哪个阶段</h2>
+
+<table>
+<tr><th>指标</th><th>扩张</th><th>顶峰</th><th>衰退</th><th>复苏</th></tr>
+<tr><td>GDP增速</td><td>上升</td><td>见顶</td><td>下降</td><td>触底</td></tr>
+<tr><td>PMI</td><td>>52</td><td>高位回落</td><td><50</td><td>从<50回升</td></tr>
+<tr><td>CPI</td><td>温和上升</td><td>较高</td><td>下降</td><td>低位</td></tr>
+<tr><td>利率</td><td>上升中</td><td>高位</td><td>下降中</td><td>低位</td></tr>
+<tr><td>失业率</td><td>下降</td><td>低位</td><td>上升</td><td>高位回落</td></tr>
+<tr><td>央行态度</td><td>中性偏紧</td><td>收紧</td><td>放松</td><td>宽松</td></tr>
+</table>
+
+<div class="case-study">
+<h4>案例：2020-2023年中国经济周期</h4>
+<div class="timeline">
+<p><strong>2020年Q1：</strong>衰退（疫情冲击，GDP负增长）</p>
+<p><strong>2020年Q2-Q3：</strong>复苏（政策刺激，GDP快速反弹）</p>
+<p><strong>2021年上半年：</strong>扩张（出口强劲，PMI持续>51）</p>
+<p><strong>2021年下半年：</strong>见顶（地产调控，能耗双控）</p>
+<p><strong>2022年：</strong>衰退（疫情反复，地产暴雷，消费低迷）</p>
+<p><strong>2023年初：</strong>复苏预期（防疫优化），但力度不及预期</p>
+</div>
+</div>
+
+<h2>四、周期不会完全重复，但会押韵</h2>
+
+<div class="warning">
+<strong>周期的局限性</strong>
+<ol>
+<li>每次周期的触发因素不同（疫情、金融危机、政策失误）</li>
+<li>周期长度不固定（可能2年，也可能7年）</li>
+<li>政策干预可以延长或缩短某个阶段</li>
+<li>全球化让各国周期相互影响</li>
+</ol>
+<p>所以不要机械地"数周期"，而要<strong>看信号、看数据、看政策</strong>。</p>
+</div>
+
+<h2>五、康波周期：更长的视角</h2>
+
+<div class="key-point">
+<strong>康德拉季耶夫长波</strong>
+除了3-7年的短周期，还有一个50-60年的长周期（康波），由技术革命驱动。<br><br>
+<strong>四次康波：</strong><br>
+- 第一次（1780s-1840s）：蒸汽机<br>
+- 第二次（1840s-1900s）：铁路和钢铁<br>
+- 第三次（1900s-1950s）：电力和汽车<br>
+- 第四次（1950s-2000s）：石油和电子<br>
+- 第五次（2000s-？）：信息技术和AI
+</div>
+
+<div class="invest-link">
+康波周期的实用价值：判断"大势"。如果你正处于康波的上升期（如2000-2008），投资容错率高；如果处于下降期（如2008-2020），投资难度更大。<br><br>
+<strong>周金涛名言：</strong>"人生发财靠康波"——抓住一次康波机会，财富就能上一个台阶。
+</div>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li>经济周期四阶段：扩张→顶峰→衰退→复苏</li>
+<li>每个阶段有不同的最优资产配置</li>
+<li>判断阶段要看GDP、PMI、CPI、利率、央行态度等综合信号</li>
+<li>周期不会完全重复，要看信号而不是数时间</li>
+<li>更长的康波周期决定"大势"</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. 当PMI从48回升到52，CPI仍在低位，央行还在降息，你认为经济处于什么阶段？</summary>
+<div class="answer">
+<p><strong>复苏期。</strong>PMI回升说明经济活动改善，CPI低位说明还没有通胀压力，央行仍在降息说明政策还在支持经济。这是典型的复苏特征。策略：逐步加仓股票。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 为什么说"出租车司机都在聊股票"是危险信号？</summary>
+<div class="answer">
+<p>这说明<strong>全民参与</strong>，市场已经过度乐观。当最后一批"门外汉"都入场了，意味着增量资金枯竭，市场离顶部不远。2015年A股5000点时就有这个特征。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 衰退期为什么债券表现好？</summary>
+<div class="answer">
+<p>衰退期央行会降息刺激经济。利率下降 → 债券价格上涨（利率和债券价格反向关系）。同时，股市下跌，资金涌入债市避险，进一步推高债券价格。</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0002-economic-indicators.html">← 上一课</a>
+<a href="0004-monetary-policy.html">下一课：货币政策 →</a>
+</div>
+
+<div class="source">
+知识来源：霍华德·马克斯《周期》、美林投资时钟、周金涛康波理论
+</div>
+
+</div>
+</body>
+</html>

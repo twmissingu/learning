@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第9课：技术人员激励与绩效——从"要我做"到"我要做" | 国企中层管理技巧</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.7; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+  h2 { font-size: 1.35rem; color: #16213e; margin: 2.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid #3f51b5; }
+  h3 { font-size: 1.1rem; color: #283593; margin: 1.5rem 0 0.6rem; }
+  h4 { font-size: 1rem; color: #3949ab; margin: 1rem 0 0.4rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  .part-tag { display: inline-block; font-size: 0.75rem; background: #e3f2fd; color: #1565c0; padding: 0.15rem 0.5rem; border-radius: 3px; margin-bottom: 1rem; }
+  p { margin-bottom: 0.8rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { color: #1a1a2e; }
+  em { color: #555; }
+
+  .key-point { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .warning { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .success { background: #e8f5e9; border-left: 4px solid #43a047; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .danger { background: #ffebee; border-left: 4px solid #e53935; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .code-block { background: #1e1e2e; color: #cdd6f4; padding: 1rem; margin: 1rem 0; border-radius: 6px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.88rem; overflow-x: auto; white-space: pre; line-height: 1.5; }
+  .flow-diagram { background: #fafafa; border: 1px solid #e0e0e0; padding: 1rem; margin: 1rem 0; border-radius: 6px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.85rem; overflow-x: auto; white-space: pre; line-height: 1.4; color: #333; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: #3f51b5; color: #fff; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+  td { padding: 0.6rem 0.8rem; border: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7ff; }
+  tr:hover td { background: #e8eaf6; }
+
+  details.quiz { background: #fff; border: 1px solid #ddd; border-radius: 6px; margin: 1rem 0; }
+  details.quiz summary { padding: 0.8rem 1rem; cursor: pointer; font-weight: 600; color: #16213e; background: #f5f5f5; border-radius: 6px; user-select: none; }
+  details.quiz summary:hover { background: #e8eaf6; }
+  details.quiz[open] summary { border-bottom: 1px solid #ddd; border-radius: 6px 6px 0 0; }
+  details.quiz .quiz-body { padding: 1rem; }
+  details.quiz .quiz-body p { margin-bottom: 0.6rem; }
+  details.quiz .answer { background: #e8f5e9; border-left: 3px solid #43a047; padding: 0.6rem 0.8rem; margin-top: 0.8rem; border-radius: 0 4px 4px 0; }
+
+  nav.bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; gap: 1rem; }
+  nav.bottom-nav a { color: #3f51b5; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border-radius: 4px; transition: background 0.2s; }
+  nav.bottom-nav a:hover { background: #e8eaf6; }
+  nav.bottom-nav a.disabled { color: #bbb; pointer-events: none; }
+  nav.bottom-nav .center-link { text-align: center; }
+
+  .source-note { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.8rem; text-align: center; }
+
+  @media (max-width: 600px) {
+    .container { padding: 1rem; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.2rem; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.4rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第9课：技术人员激励与绩效——从"要我做"到"我要做"</h1>
+<span class="part-tag">第三部分：团队管理与领导力</span>
+<p class="subtitle">掌握激励理论与绩效管理工具，激发技术团队的内驱力</p>
+
+<!-- ============================================================ -->
+<h2>1. 激励理论基础</h2>
+
+<p>管理技术团队的核心挑战不是"让人干活"，而是"让人想干活"。三种经典激励理论为理解技术人员的动力来源提供了理论框架。</p>
+
+<h3>1.1 马斯洛需求层次（Maslow's Hierarchy of Needs）</h3>
+
+<div class="flow-diagram">        ┌───────────────┐
+        │  自我实现      │  ← 技术创新、架构设计、技术影响力
+        │ Self-actualization│
+       ┌┴───────────────┴┐
+       │    尊重          │  ← 技术成果被认可、专业地位
+       │   Esteem         │
+      ┌┴─────────────────┴┐
+      │     社交           │  ← 团队归属、协作关系
+      │   Belonging        │
+     ┌┴───────────────────┴┐
+     │      安全            │  ← 职位稳定、收入保障
+     │    Safety            │
+    ┌┴─────────────────────┴┐
+    │       生理             │  ← 基本薪资、工作环境
+    │   Physiological       │
+    └───────────────────────┘</div>
+
+<div class="key-point">
+<strong>技术人员通常处于"尊重"和"自我实现"层次</strong><br>
+国企特点：安全感强（职位稳定、收入有保障），但尊重和自我实现往往不足——技术成果不被管理层重视，晋升通道有限，创新空间受限。这意味着激励的杠杆在上层，不在底层。
+</div>
+
+<h3>1.2 赫茨伯格双因素理论（Herzberg's Two-Factor Theory）</h3>
+
+<table>
+<tr>
+  <th style="width:20%">因素类型</th>
+  <th style="width:25%">作用机制</th>
+  <th style="width:25%">具体内容</th>
+  <th style="width:30%">FOCUS项目示例</th>
+</tr>
+<tr>
+  <td><strong>保健因素</strong><br><em>Hygiene Factors</em></td>
+  <td>不满意 → 没有不满意<br><em>（消除不满）</em></td>
+  <td>薪资、工作环境、公司政策、人际关系、工作安全</td>
+  <td>加班补贴是否合规发放、开发环境是否流畅、审批流程是否合理</td>
+</tr>
+<tr>
+  <td><strong>激励因素</strong><br><em>Motivators</em></td>
+  <td>没有满意 → 满意<br><em>（激发动力）</em></td>
+  <td>成就感、认可、工作本身、成长、责任、晋升</td>
+  <td>解决技术难题的成就感、代码被认可、参与架构设计、带团队</td>
+</tr>
+</table>
+
+<div class="warning">
+<strong>核心启示：</strong>保健因素只能消除不满，不能激发动力。涨工资只能让人"不走"，不能让人"拼命"。很多管理者花大量精力在保健因素上（争取加薪、改善环境），却忽略了激励因素（认可、成长、挑战），结果团队"不走也不干"。
+</div>
+
+<h3>1.3 自我决定理论（Self-Determination Theory, SDT）</h3>
+
+<p>SDT 由 Deci 和 Ryan 提出，认为人类有三种基本心理需求，满足这三种需求是激发内在动机的关键。</p>
+
+<table>
+<tr>
+  <th style="width:18%">心理需求</th>
+  <th style="width:35%">含义</th>
+  <th style="width:47%">技术人员场景</th>
+</tr>
+<tr>
+  <td><strong>自主性</strong><br><em>Autonomy</em></td>
+  <td>对自己的工作有控制感，能自主决定如何完成任务</td>
+  <td>给予技术方案选择权，而非逐行指令；允许自主安排工作节奏；不进行微观管理（micro-management）</td>
+</tr>
+<tr>
+  <td><strong>胜任感</strong><br><em>Competence</em></td>
+  <td>能力得到认可和提升，能感受到自己在进步</td>
+  <td>分配有挑战性的技术任务；提供学习新技术的机会；对技术成果给予具体反馈</td>
+</tr>
+<tr>
+  <td><strong>归属感</strong><br><em>Relatedness</em></td>
+  <td>与团队有连接，感受到被接纳和重视</td>
+  <td>建立技术分享文化；参与重要技术决策；被纳入核心讨论圈</td>
+</tr>
+</table>
+
+<div class="key-point">
+<strong>SDT的管理启示：</strong>技术团队管理者的核心任务是创造一个满足自主性、胜任感和归属感的环境，而不是设计复杂的考核制度。当这三种需求被满足时，"要我做"自然变成"我要做"。
+</div>
+
+<!-- ============================================================ -->
+<h2>2. 技术人员的激励特点</h2>
+
+<p>技术人员（developers, engineers）与一般员工在激励需求上有显著差异。理解这些差异是有效管理的前提。</p>
+
+<table>
+<tr>
+  <th style="width:22%">激励维度</th>
+  <th style="width:40%">技术人员特点</th>
+  <th style="width:38%">管理启示</th>
+</tr>
+<tr>
+  <td><strong>技术成长</strong></td>
+  <td>渴望学习新技术、解决有难度的技术问题、保持技术竞争力</td>
+  <td>分配有技术深度的任务，提供培训和学习机会，避免长期重复性工作</td>
+</tr>
+<tr>
+  <td><strong>自主性</strong></td>
+  <td>不喜欢被微观管理，希望有技术方案的选择权</td>
+  <td>明确"做什么"和"为什么"，但让技术人员决定"怎么做"</td>
+</tr>
+<tr>
+  <td><strong>技术认可</strong></td>
+  <td>希望技术成果被认可，而非只看"完成了多少需求"</td>
+  <td>在技术评审中给予肯定，公开表扬技术贡献，尊重技术判断</td>
+</tr>
+<tr>
+  <td><strong>公平感</strong></td>
+  <td>对"干多干少一个样"极度敏感，期望贡献与回报对等</td>
+  <td>绩效考核要有区分度，避免"轮流坐庄"，让高贡献者获得可见回报</td>
+</tr>
+<tr>
+  <td><strong>技术影响力</strong></td>
+  <td>希望自己的技术判断被采纳，对技术方向有影响力</td>
+  <td>让核心成员参与架构决策，赋予技术方案评审权</td>
+</tr>
+</table>
+
+<div class="danger">
+<strong>国企特殊挑战：晋升通道有限</strong><br>
+国企的管理岗位有限，技术专家通道往往不够清晰。当技术人员看不到成长路径时，动力会迅速下降。应对策略：在现有框架内创造"横向成长"机会——技术负责人的角色、跨项目的技术支持、带新人的责任、技术分享的舞台。
+</div>
+
+<!-- ============================================================ -->
+<h2>3. 绩效管理（国企环境）</h2>
+
+<h3>3.1 国企绩效考核的现实</h3>
+
+<p>国企的绩效管理面临独特的环境约束，直接套用互联网公司的绩效体系往往行不通。</p>
+
+<ul>
+  <li><strong>考核指标难以量化：</strong>技术工作不像销售有明确的数字指标，代码质量、架构设计等难以精确衡量</li>
+  <li><strong>"不出事"文化：</strong>国企倾向风险规避，"没有功劳也有苦劳"的思维影响考核区分度</li>
+  <li><strong>轮流坐庄现象：</strong>为了避免矛盾，绩效优秀在团队成员间轮流转，失去激励意义</li>
+  <li><strong>绩效结果应用有限：</strong>国企的薪酬体系弹性小，绩效结果对实际收入的影响有限</li>
+</ul>
+
+<div class="warning">
+<strong>现实约束不等于放弃：</strong>即使绩效结果的应用空间有限，绩效管理本身仍有价值——它提供了与团队成员沟通期望、给出反馈、引导行为的正式机制。关键是选择适合国企环境的工具。
+</div>
+
+<h3>3.2 OKR：适合技术团队的目标管理工具</h3>
+
+<p><strong>OKR</strong>（Objectives and Key Results，目标与关键结果）由 Intel 的 Andy Grove 发明，被 Google 广泛采用。OKR 不是考核工具，而是目标对齐和聚焦工具——这一点在国企环境中尤为重要，因为它不直接与薪酬挂钩，减少了博弈。</p>
+
+<h4>OKR 结构</h4>
+<ul>
+  <li><strong>O（Objective）：</strong>有挑战性的、鼓舞人心的目标——回答"我们想要达成什么"</li>
+  <li><strong>KR（Key Result）：</strong>可衡量的关键结果——回答"如何知道我们达成了目标"</li>
+</ul>
+
+<h4>FOCUS项目 OKR 示例</h4>
+
+<div class="code-block">O：2606版本按时高质量发布
+
+  KR1：提测bug数 ≤ 5个/人
+  KR2：代码覆盖率 ≥ 80%
+  KR3：所有门禁一次通过率 ≥ 90%
+  KR4：版本延期天数 ≤ 0（按时发布）
+
+O：团队技术能力持续提升
+
+  KR1：每人每季度至少完成1次技术分享
+  KR2：Code Review覆盖率 = 100%
+  KR3：团队平均代码评审通过率 ≥ 85%</div>
+
+<div class="key-point">
+<strong>OKR vs KPI 的选择：</strong><br>
+<strong>OKR</strong> 适合创新性、探索性工作（开发、架构设计）——强调目标导向，鼓励挑战<br>
+<strong>KPI</strong> 适合标准化、运维类工作（运维、测试执行）——强调指标达成，保障底线
+</div>
+
+<h3>3.3 KPI：适合运维类工作的指标管理</h3>
+
+<p>对于运维类工作，KPI 更直接有效。以下是在FOCUS项目中适用的运维 KPI 示例：</p>
+
+<div class="code-block">运维团队 KPI 示例：
+
+  故障响应时间 ≤ 30分钟
+  系统可用性 ≥ 99.9%
+  变更成功率 ≥ 99%
+  平均故障恢复时间（MTTR）≤ 2小时
+  安全漏洞修复率 = 100%（高危24h内）</div>
+
+<div class="success">
+<strong>混合使用策略：</strong>在同一个团队中，可以对不同角色使用不同工具——开发人员用 OKR（鼓励创新和挑战），运维人员用 KPI（保障稳定性和响应速度）。关键是让团队理解两者的区别和目的。
+</div>
+
+<!-- ============================================================ -->
+<h2>4. 激励工具箱</h2>
+
+<h3>4.1 非物质激励</h3>
+
+<p>在国企框架内，非物质激励往往是更灵活、更有效的手段。以下六种方式按使用频率和适用场景整理：</p>
+
+<table>
+<tr>
+  <th style="width:15%">激励方式</th>
+  <th style="width:40%">具体做法</th>
+  <th style="width:25%">适用场景</th>
+  <th style="width:20%">FOCUS项目示例</th>
+</tr>
+<tr>
+  <td><strong>认可表扬</strong></td>
+  <td>公开表扬具体贡献；邮件抄送领导；在周报/月报中点名表扬</td>
+  <td>日常工作，任何成员</td>
+  <td>2606版本提测零bug，邮件抄送总监表扬</td>
+</tr>
+<tr>
+  <td><strong>技术挑战</strong></td>
+  <td>分配有难度的技术任务；让其参与技术攻关；给予探索新技术的空间</td>
+  <td>技术骨干，有上进心的成员</td>
+  <td>让核心开发负责清算引擎优化的技术方案</td>
+</tr>
+<tr>
+  <td><strong>成长机会</strong></td>
+  <td>安排外部培训；鼓励技术分享；支持参加技术会议；给予学习时间</td>
+  <td>有上进心的成员</td>
+  <td>推荐参加QCon/ArchSummit，回来做团队分享</td>
+</tr>
+<tr>
+  <td><strong>自主权</strong></td>
+  <td>给予技术方案选择权；允许自主安排工作节奏；减少审批层级</td>
+  <td>资深成员，可信赖的骨干</td>
+  <td>让资深开发自行设计模块架构，只需评审确认</td>
+</tr>
+<tr>
+  <td><strong>影响力</strong></td>
+  <td>让其带新人；参与技术决策；担任模块负责人；代表团队参加跨部门会议</td>
+  <td>核心成员</td>
+  <td>让技术骨干代表团队参加与深交所的技术对接会</td>
+</tr>
+<tr>
+  <td><strong>轮岗</strong></td>
+  <td>不同系统/模块轮岗；参与不同阶段的工作；跨项目支持</td>
+  <td>避免倦怠，培养全面能力</td>
+  <td>从清算模块轮到对账模块，拓宽技术视野</td>
+</tr>
+</table>
+
+<h3>4.2 物质激励（国企框架内）</h3>
+
+<p>国企的物质激励空间有限，但在合规框架内仍有可操作的手段：</p>
+
+<ul>
+  <li><strong>项目奖金：</strong>与绩效挂钩，拉开差距——让高贡献者感受到"干多干少不一样"</li>
+  <li><strong>加班补贴：</strong>合规发放，保障基本权益——这是保健因素，必须到位</li>
+  <li><strong>技术津贴：</strong>认证奖励（如PMP、AWS认证）、专利奖励、技术论文奖励</li>
+  <li><strong>晋升推荐：</strong>在有限的晋升名额中，优先推荐表现好的成员——这是最有力的激励</li>
+</ul>
+
+<div class="warning">
+<strong>物质激励的局限：</strong>根据赫茨伯格的理论，物质激励属于保健因素——它能消除不满，但不能持续激发动力。真正的激励来自成就感、认可和成长。管理者应该把更多精力放在非物质激励上。
+</div>
+
+<!-- ============================================================ -->
+<h2>5. 团队分层管理</h2>
+
+<p>一个5-10人的技术团队中，成员的能力和意愿差异很大。一刀切的管理方式会导致：骨干觉得没挑战，新人觉得跟不上，中间层觉得"干好干坏一个样"。分层管理是解决这个问题的关键。</p>
+
+<h3>5.1 核心骨干（2-3人）</h3>
+
+<div class="key-point">
+<strong>定位：</strong>技术决策者、问题终结者、团队标杆<br>
+<strong>管理方式：</strong>充分授权，给空间，减少干预<br>
+<strong>激励重点：</strong>自主权 + 成长 + 认可
+</div>
+
+<ul>
+  <li>给予技术决策权——架构方案由其主导，管理层做评审而非替代</li>
+  <li>分配关键模块——系统中最复杂、最有技术含量的部分</li>
+  <li>培养为技术 leader——带团队、做技术分享、参与跨部门协调</li>
+  <li>给予可见性——在管理层面前展示其贡献，为其晋升积累资本</li>
+</ul>
+
+<h3>5.2 中坚力量（3-5人）</h3>
+
+<div class="key-point">
+<strong>定位：</strong>执行主力，可靠的交付者<br>
+<strong>管理方式：</strong>明确任务和标准，定期 Review 和反馈<br>
+<strong>激励重点：</strong>认可 + 成长机会
+</div>
+
+<ul>
+  <li>明确任务目标和验收标准——减少模糊性，让其知道"做到什么算好"</li>
+  <li>定期 Review——每两周一次一对一，给出具体反馈</li>
+  <li>创造成长机会——技术分享、参与方案评审、逐步承担更大模块</li>
+  <li>及时认可——公开表扬好的表现，避免"干好是应该的"心态</li>
+</ul>
+
+<h3>5.3 待提升成员（1-2人）</h3>
+
+<div class="key-point">
+<strong>定位：</strong>需要关注和支持的成员<br>
+<strong>管理方式：</strong>降低任务难度，增加指导和检查频率<br>
+<strong>激励重点：</strong>具体反馈 + 小目标达成
+</div>
+
+<ul>
+  <li>降低任务难度——拆解为更小的、可完成的子任务</li>
+  <li>增加检查频率——每日或隔日检查进度，及时发现问题</li>
+  <li>给出具体反馈——不说"你需要提高"，而说"这个函数的异常处理缺少了空指针检查"</li>
+  <li>小目标达成——设定短期可达成的目标，逐步建立信心和能力</li>
+</ul>
+
+<div class="danger">
+<strong>注意：</strong>分层不是标签化，不要让成员知道自己被"分层"了。分层是管理者的内部工具，用于差异化分配资源和精力。标签化会破坏团队氛围，适得其反。
+</div>
+
+<!-- ============================================================ -->
+<h2>6. 反馈与辅导</h2>
+
+<h3>6.1 一对一沟通（1:1）</h3>
+
+<p>1:1 是管理者最重要的管理工具——它不是汇报会，而是了解成员状态、给出反馈、建立信任的渠道。</p>
+
+<table>
+<tr>
+  <th style="width:20%">维度</th>
+  <th style="width:80%">建议</th>
+</tr>
+<tr>
+  <td><strong>频率</strong></td>
+  <td>每2周一次，每次30分钟。核心骨干可以2-3周一次，待提升成员建议每周一次</td>
+</tr>
+<tr>
+  <td><strong>内容</strong></td>
+  <td>工作进展（20%）、遇到的困难（30%）、成长和反馈（30%）、其他想聊的（20%）</td>
+</tr>
+<tr>
+  <td><strong>技巧</strong></td>
+  <td>以倾听为主（70/30原则：对方说70%，你说30%）；多用开放式问题；给出具体反馈而非泛泛评价</td>
+</tr>
+<tr>
+  <td><strong>禁忌</strong></td>
+  <td>不要变成工作汇报会；不要只谈任务不谈人；不要在1:1中批评，批评应该在发现问题时即时进行</td>
+</tr>
+</table>
+
+<div class="success">
+<strong>1:1 开场问题参考：</strong><br>
+"最近有什么事情让你觉得有成就感？"<br>
+"目前工作中最大的障碍是什么？我能帮你什么？"<br>
+"对接下来的工作有什么想法或建议？"<br>
+"最近在学什么新技术？有什么想尝试的？"
+</div>
+
+<h3>6.2 反馈模型：SBI</h3>
+
+<p><strong>SBI</strong>（Situation-Behavior-Impact）是最简洁有效的反馈框架，适用于表扬和改进两种场景。</p>
+
+<table>
+<tr>
+  <th style="width:15%">要素</th>
+  <th style="width:25%">含义</th>
+  <th style="width:60%">要点</th>
+</tr>
+<tr>
+  <td><strong>S</strong> — 情境<br><em>Situation</em></td>
+  <td>在什么情况下</td>
+  <td>具体的时间、场景，让对方知道你在说哪件事</td>
+</tr>
+<tr>
+  <td><strong>B</strong> — 行为<br><em>Behavior</em></td>
+  <td>你做了什么</td>
+  <td>描述具体行为，不加评判。说"你提前完成了自测报告"，不说"你很积极"</td>
+</tr>
+<tr>
+  <td><strong>I</strong> — 影响<br><em>Impact</em></td>
+  <td>产生了什么效果</td>
+  <td>说明行为带来的具体影响，让对方理解行为的价值</td>
+</tr>
+</table>
+
+<h4>SBI 正面反馈示例</h4>
+
+<div class="code-block">S：上周2606版本提测时
+B：你提前完成了自测报告并主动修复了3个边界bug
+I：测试阶段零bug，节省了2天返工时间，非常棒</div>
+
+<h4>SBI 改进反馈示例</h4>
+
+<div class="code-block">S：昨天的对账模块代码评审中
+B：你跳过了异常处理的逻辑检查，直接approve了
+I：测试阶段发现了2个未处理的空指针异常，导致提测被打回，延误了半天
+
+→ 具体建议：后续Code Review时，请先检查异常处理和边界条件，
+  再检查业务逻辑</div>
+
+<div class="key-point">
+<strong>SBI的核心价值：</strong>用事实代替评价。"你不够认真"是评价，对方会防御；"Code Review跳过了异常检查"是事实，对方会反思。好的反馈让人心服口服，差的反馈让人心里不服。
+</div>
+
+<!-- ============================================================ -->
+<h2>7. 课后自检题</h2>
+
+<details class="quiz">
+<summary>题目1：根据赫茨伯格双因素理论，以下哪项属于"激励因素"而非"保健因素"？</summary>
+<div class="quiz-body">
+<p>A. 给团队成员加薪10%</p>
+<p>B. 改善开发环境，升级服务器配置</p>
+<p>C. 让核心开发负责清算引擎的架构设计</p>
+<p>D. 合规发放加班补贴</p>
+<div class="answer">
+<strong>答案：C</strong><br>
+加薪、改善环境、加班补贴都属于保健因素——它们能消除不满，但不能持续激发动力。让核心开发负责架构设计属于激励因素中的"责任"和"工作本身"——它给予挑战、信任和成长空间，能激发内在动力。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目2：你的团队中有一位资深开发，技术能力强但最近工作积极性下降。根据自我决定理论（SDT），以下哪种做法最可能重新激发其动力？</summary>
+<div class="quiz-body">
+<p>A. 给他加薪，提高待遇</p>
+<p>B. 让他参与2609版本的技术方案评审，赋予技术决策权</p>
+<p>C. 增加他的工作量，让他"忙起来"</p>
+<p>D. 在周会上公开批评他的消极态度</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+SDT 的三种基本需求是自主性、胜任感和归属感。资深开发积极性下降，往往是因为自主性不足（被微观管理）或胜任感不足（没有挑战）。让其参与技术方案评审、赋予技术决策权，同时满足了自主性和胜任感。加薪是保健因素（A），增加工作量可能适得其反（C），公开批评会破坏归属感（D）。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目3：你发现团队中存在"轮流坐庄"现象——绩效优秀每月在成员间轮流转。作为管理者，你应该如何处理？</summary>
+<div class="quiz-body">
+<p>A. 维持现状，避免团队矛盾</p>
+<p>B. 引入OKR，用可衡量的Key Result区分绩效，打破轮流坐庄</p>
+<p>C. 直接指定固定的核心骨干，不再轮换</p>
+<p>D. 取消绩效考核，避免争议</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+轮流坐庄的本质是缺乏可衡量的区分标准。OKR 的 Key Result 提供了客观的衡量依据——KR达成率可以量化比较。维持现状（A）会持续打击高贡献者的积极性；直接指定（C）缺乏透明度，容易引发不满；取消考核（D）放弃了管理工具，问题不会消失。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目4：在FOCUS项目中，你需要给一位在Code Review中表现突出的技术骨干反馈。使用SBI模型，以下哪个反馈最规范？</summary>
+<div class="quiz-body">
+<p>A. "你Code Review做得很好，继续保持"</p>
+<p>B. "上周清算模块的Code Review中，你发现了3个潜在的并发问题并给出了修复建议，这帮助团队在测试阶段避免了可能的生产事故，节省了至少1天的排查时间"</p>
+<p>C. "你很认真负责，是团队的榜样"</p>
+<p>D. "你最近表现不错，我跟领导说了"</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+B 选项完整包含 SBI 三个要素：S（上周清算模块的Code Review）、B（发现了3个并发问题并给出修复建议）、I（避免了生产事故，节省了排查时间）。A 和 C 过于笼统，缺乏具体行为和影响描述；D 虽然提到了认可，但没有描述具体行为。
+</div>
+</div>
+</details>
+
+<!-- 底部导航 -->
+<nav class="bottom-nav">
+  <a href="0008-code-quality-control.html">&larr; 上一课</a>
+  <a href="index.html">课程索引</a>
+  <a href="0010-upward-management.html">下一课 &rarr;</a>
+</nav>
+
+<div class="source-note">
+  知识来源：《驱动力》（Daniel Pink）、赫茨伯格双因素理论、OKR工作法（Christina Wodtke）<br>
+  FOCUS项目场景为教学示例，基于国企IT项目管理实践提炼
+</div>
+
+</div>
+</body>
+</html>

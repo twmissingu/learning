@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二课：经济指标速查——PMI、社融、M2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .highlight { background: #fff3cd; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  .indicator-card { display: flex; align-items: flex-start; gap: 1rem; background: white; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+  .indicator-card .icon { font-size: 2rem; min-width: 3rem; text-align: center; }
+  .indicator-card .content { flex: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第二课：经济指标速查</h1>
+<p class="subtitle">PMI · 社融 · M2 ｜ 学习时间：约30分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+学完这节课，你将能看懂财经新闻中"PMI回升"、"社融超预期"、"M2增速"这类报道，并理解它们对投资的含义。
+</div>
+
+<h2>一、PMI：经济的"体温计"</h2>
+
+<div class="indicator-card">
+<div class="icon">🌡️</div>
+<div class="content">
+<h3>PMI（采购经理指数）</h3>
+<p><strong>是什么：</strong>通过对采购经理的问卷调查编制的指数，反映制造业或服务业的景气程度。</p>
+<p><strong>怎么看：</strong>以50为荣枯线——高于50表示扩张，低于50表示收缩。</p>
+</div>
+</div>
+
+<div class="story">
+想象你是一家工厂的采购经理。每个月有人问你：新订单多了还是少了？生产加快了还是放慢了？原材料库存多了还是少了？把你和几百个同行的答案汇总，就得到了PMI。
+</div>
+
+<h3>PMI的几个关键子指标</h3>
+
+<table>
+<tr><th>子指标</th><th>含义</th><th>投资信号</th></tr>
+<tr><td>新订单</td><td>未来需求的前瞻指标</td><td>新订单↑ → 未来生产↑ → 经济向好</td></tr>
+<tr><td>生产</td><td>当前生产活跃度</td><td>生产↑ → 当前经济活跃</td></tr>
+<tr><td>原材料库存</td><td>企业补库/去库意愿</td><td>库存↑ → 企业看好未来需求</td></tr>
+<tr><td>就业</td><td>用工意愿</td><td>就业↑ → 企业扩张，经济向好</td></tr>
+</table>
+
+<div class="card-grid">
+<div class="card">
+<h4>官方PMI</h4>
+<p>国家统计局编制，样本以大中型企业为主。每月最后一天发布。</p>
+<p><strong>特点：</strong>样本少（约3000家），波动较大</p>
+</div>
+<div class="card">
+<h4>财新PMI</h4>
+<p>标普全球编制，样本以中小企业为主。每月第一个工作日发布。</p>
+<p><strong>特点：</strong>样本多（约650家），更反映民营经济</p>
+</div>
+</div>
+
+<div class="invest-link">
+PMI是最先发布的月度经济数据，领先其他指标1-2周。PMI连续3个月上升 → 经济复苏信号 → 利好股市（尤其是周期股）。PMI跌破50 → 经济收缩信号 → 央行可能出手刺激。
+</div>
+
+<div class="case-study">
+<h4>案例：2020年疫情后的PMI</h4>
+<div class="timeline">
+<p><strong>2020年2月：</strong>官方PMI暴跌至35.7（历史最低），经济"冰冻"</p>
+<p><strong>2020年3月：</strong>PMI反弹至52.0，V型反转</p>
+<p><strong>市场反应：</strong>A股从3月开始持续上涨，确认经济复苏</p>
+</div>
+</div>
+
+<h2>二、社融：实体经济的"血液"</h2>
+
+<div class="indicator-card">
+<div class="icon">💉</div>
+<div class="content">
+<h3>社融（社会融资规模）</h3>
+<p><strong>是什么：</strong>实体经济从金融体系获得的资金总额。包括银行贷款、债券、股票融资、信托等。</p>
+<p><strong>怎么看：</strong>看增量（新增社融）和存量增速。增量大 → 资金充裕 → 经济可能加速。</p>
+</div>
+</div>
+
+<div class="key-point">
+<strong>社融 vs 贷款</strong>
+贷款只是银行放的钱。社融还包括：企业发债、股票融资、信托贷款、政府债券等。<br>
+<strong>社融是更全面的"资金总量"指标。</strong>
+</div>
+
+<h3>社融的构成</h3>
+
+<table>
+<tr><th>组成部分</th><th>占比（约）</th><th>含义</th></tr>
+<tr><td>人民币贷款</td><td>60%</td><td>银行放贷，最主要的部分</td></tr>
+<tr><td>政府债券</td><td>15%</td><td>国债、地方债，反映财政力度</td></tr>
+<tr><td>企业债券</td><td>10%</td><td>企业直接融资</td></tr>
+<tr><td>信托贷款</td><td>5%</td><td>影子银行通道，监管重点关注</td></tr>
+<tr><td>其他</td><td>10%</td><td>股票融资、委托贷款等</td></tr>
+</table>
+
+<div class="story">
+把经济体想象成一个人，社融就是"血液循环"。钱从金融体系（心脏）流向实体经济（全身）。社融增加 → 血液循环加速 → 经济活跃。社融萎缩 → 血液循环减慢 → 经济乏力。
+</div>
+
+<div class="invest-link">
+社融是判断"宽信用"还是"紧信用"的核心指标。<br><br>
+<strong>社融超预期增长</strong> → 实体融资需求旺盛 → 经济可能加速 → 利好周期股、银行股<br>
+<strong>社融低于预期</strong> → 企业和个人不愿借钱 → 经济可能放缓 → 央行可能降息降准<br>
+<strong>社融增速见顶回落</strong> → 经济动能减弱的领先信号（通常领先经济3-6个月）
+</div>
+
+<div class="warning">
+<strong>注意：社融数据容易被"粉饰"</strong>
+年末政府债券集中发行、银行冲量放贷等都可能推高单月数据。要看趋势，不要看单月。
+</div>
+
+<h2>三、M2：钱有多少</h2>
+
+<div class="indicator-card">
+<div class="icon">💵</div>
+<div class="content">
+<h3>M2（广义货币供应量）</h3>
+<p><strong>是什么：</strong>社会上流通的现金+活期存款+定期存款+其他存款。简单说，就是"大家手里的钱加银行里的钱"。</p>
+<p><strong>怎么看：</strong>M2增速快 → 钱变多了；M2增速慢 → 钱变少了。</p>
+</div>
+</div>
+
+<h3>货币供应量的层次</h3>
+
+<table>
+<tr><th>层次</th><th>包含</th><th>含义</th></tr>
+<tr><td>M0</td><td>流通中的现金</td><td>最"活"的钱，随时能花</td></tr>
+<tr><td>M1</td><td>M0 + 活期存款</td><td>随时可用的钱，反映当前购买力</td></tr>
+<tr><td>M2</td><td>M1 + 定期存款 + 其他</td><td>广义的钱，反映潜在购买力</td></tr>
+</table>
+
+<div class="key-point">
+<strong>M1和M2的剪刀差</strong>
+M1增速 - M2增速 = 剪刀差<br><br>
+<strong>剪刀差为正（M1快于M2）</strong> → 钱活化了，大家把定期取出来用 → 经济活跃<br>
+<strong>剪刀差为负（M1慢于M2）</strong> → 钱沉淀了，大家不愿花钱 → 经济疲软
+</div>
+
+<div class="invest-link">
+M2增速与股市有较强的相关性（但不是因果关系）。<br><br>
+<strong>M2增速 > 名义GDP增速</strong> → 多出来的钱可能流向资产（股市、房市）<br>
+<strong>M2增速 < 名义GDP增速</strong> → 钱不够用，资产价格承压<br><br>
+2020年M2增速高达10%，远超GDP增速，部分资金流入股市，推动了7月的上涨。
+</div>
+
+<h2>四、三个指标的联动关系</h2>
+
+<div class="flow-diagram">
+        央行降息降准
+              ↓
+         M2增速上升（钱变多）
+              ↓
+         社融增加（钱流向实体）
+              ↓
+       PMI回升（企业景气改善）
+              ↓
+         经济复苏确认
+              ↓
+         股市上涨
+</div>
+
+<div class="case-study">
+<h4>案例：2022年底的经济复苏预期</h4>
+<div class="timeline">
+<p><strong>2022年11月：</strong>防疫政策优化</p>
+<p><strong>2022年12月：</strong>社融超预期，M2增速12%</p>
+<p><strong>2023年1月：</strong>PMI回升至50.1，重回扩张区间</p>
+<p><strong>市场反应：</strong>A股从2022年11月开始上涨，1月达到阶段高点</p>
+<p><strong>后来：</strong>复苏力度不及预期，PMI重新回落，股市再次承压</p>
+</div>
+</div>
+
+<div class="warning">
+<strong>重要提醒</strong>
+经济指标不能只看一个，要看"指标群"的共振。PMI回升+社融增加+M2上升 → 三者共振，复苏信号更强。单一指标可能失真。
+</div>
+
+<h2>五、数据日历：什么时候看什么</h2>
+
+<table>
+<tr><th>时间</th><th>数据</th><th>来源</th></tr>
+<tr><td>每月最后一天</td><td>官方PMI</td><td>国家统计局</td></tr>
+<tr><td>每月第一个工作日</td><td>财新PMI</td><td>标普全球</td></tr>
+<tr><td>每月10-15日</td><td>社融、M2、CPI</td><td>央行、统计局</td></tr>
+<tr><td>每季度</td><td>GDP</td><td>统计局</td></tr>
+</table>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li><strong>PMI</strong>是经济体温计，50是荣枯线，最先发布</li>
+<li><strong>社融</strong>是实体经济的血液，判断宽信用/紧信用的核心</li>
+<li><strong>M2</strong>是钱有多少，M1-M2剪刀差看资金活化程度</li>
+<li>三个指标要联动看，共振信号更可靠</li>
+<li>关注数据发布时间，提前预判市场反应</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. PMI从48上升到51，意味着什么？</summary>
+<div class="answer">
+<p><strong>经济从收缩转为扩张。</strong>PMI从50以下（收缩）升到50以上（扩张），说明制造业景气度改善，企业订单增加、生产加快。这是经济复苏的早期信号。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 社融大幅增加，但M2增速没跟上，可能说明什么？</summary>
+<div class="answer">
+<p><strong>资金可能没有真正流向实体经济。</strong>社融增加但M2没跟上，可能是因为：政府发债吸收了流动性、资金在金融体系内空转、或者统计口径差异。需要进一步观察PMI和实际经济数据来验证。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 如果你看到"M1-M2剪刀差持续为负"，你会怎么调整投资策略？</summary>
+<div class="answer">
+<p><strong>资金活化程度低，经济偏冷。</strong>这种情况下：<br>
+- 减少周期股配置（经济不活跃，周期股表现差）<br>
+- 增加防御性配置（债券、高股息股票）<br>
+- 关注央行是否会降息降准刺激经济</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0001-core-concepts.html">← 上一课</a>
+<a href="0003-economic-cycle.html">下一课：经济周期 →</a>
+</div>
+
+<div class="source">
+知识来源：中国人民银行官网、国家统计局、标普全球PMI编制方法
+</div>
+
+</div>
+</body>
+</html>

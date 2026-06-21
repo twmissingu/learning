@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第12课：管控与放权的边界——建立清晰的管理节奏 | 国企中层管理技巧</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.7; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+  h2 { font-size: 1.35rem; color: #16213e; margin: 2.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid #3f51b5; }
+  h3 { font-size: 1.1rem; color: #283593; margin: 1.5rem 0 0.6rem; }
+  h4 { font-size: 1rem; color: #3949ab; margin: 1rem 0 0.4rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  .part-tag { display: inline-block; font-size: 0.75rem; background: #e3f2fd; color: #1565c0; padding: 0.15rem 0.5rem; border-radius: 3px; margin-bottom: 1rem; }
+  p { margin-bottom: 0.8rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { color: #1a1a2e; }
+  em { color: #555; }
+
+  .key-point { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .warning { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .success { background: #e8f5e9; border-left: 4px solid #43a047; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .danger { background: #ffebee; border-left: 4px solid #e53935; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .code-block { background: #1e1e2e; color: #cdd6f4; padding: 1rem; margin: 1rem 0; border-radius: 6px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.88rem; overflow-x: auto; white-space: pre; line-height: 1.5; }
+  .flow-diagram { background: #fafafa; border: 1px solid #e0e0e0; padding: 1rem; margin: 1rem 0; border-radius: 6px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.85rem; overflow-x: auto; white-space: pre; line-height: 1.4; color: #333; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: #3f51b5; color: #fff; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+  td { padding: 0.6rem 0.8rem; border: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7ff; }
+  tr:hover td { background: #e8eaf6; }
+
+  details.quiz { background: #fff; border: 1px solid #ddd; border-radius: 6px; margin: 1rem 0; }
+  details.quiz summary { padding: 0.8rem 1rem; cursor: pointer; font-weight: 600; color: #16213e; background: #f5f5f5; border-radius: 6px; user-select: none; }
+  details.quiz summary:hover { background: #e8eaf6; }
+  details.quiz[open] summary { border-bottom: 1px solid #ddd; border-radius: 6px 6px 0 0; }
+  details.quiz .quiz-body { padding: 1rem; }
+  details.quiz .quiz-body p { margin-bottom: 0.6rem; }
+  details.quiz .answer { background: #e8f5e9; border-left: 3px solid #43a047; padding: 0.6rem 0.8rem; margin-top: 0.8rem; border-radius: 0 4px 4px 0; }
+
+  nav.bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; gap: 1rem; }
+  nav.bottom-nav a { color: #3f51b5; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border-radius: 4px; transition: background 0.2s; }
+  nav.bottom-nav a:hover { background: #e8eaf6; }
+  nav.bottom-nav a.disabled { color: #bbb; pointer-events: none; }
+  nav.bottom-nav .center-link { text-align: center; }
+
+  .source-note { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.8rem; text-align: center; }
+
+  .congrats { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border: 2px solid #43a047; border-radius: 10px; padding: 1.5rem 2rem; margin: 2.5rem 0; text-align: center; }
+  .congrats h3 { color: #2e7d32; margin: 0 0 0.5rem; font-size: 1.2rem; }
+  .congrats p { color: #333; margin-bottom: 0.4rem; }
+
+  @media (max-width: 600px) {
+    .container { padding: 1rem; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.2rem; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.4rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第12课：管控与放权的边界——建立清晰的管理节奏</h1>
+<span class="part-tag">第四部分：通用管理技能</span>
+<p class="subtitle">掌握情境领导理论，根据团队分层设计管控节奏，找到管控与放权的最佳平衡点</p>
+
+<!-- ============================================================ -->
+<h2>1. 管控与放权的理论框架</h2>
+
+<p>中层管理者面临的核心矛盾：管多了，团队没有主动性，自己成为瓶颈；管少了，问题发现太晚，进度和质量失控。这个矛盾没有一劳永逸的解法，但有成熟的理论框架帮助你做出判断。</p>
+
+<h3>1.1 情境领导理论（Hersey & Blanchard）</h3>
+
+<p>情境领导理论的核心观点：没有一种"最好的"领导风格，有效的领导风格取决于下属的<strong>能力</strong>（Competence）和<strong>意愿</strong>（Commitment）。管理者应根据下属的成熟度（Maturity Level）动态调整自己的行为。</p>
+
+<div class="flow-diagram">                        下属意愿（高）
+                            │
+            ┌───────────────┼───────────────┐
+            │               │               │
+            │   S2 教练型    │   S4 授权型    │
+            │  高任务+高关系  │  低任务+低关系  │
+            │  （初级，有热情  │  （高级，能力强  │
+            │   但能力不足）   │   且有意愿）    │
+            │               │               │
+  下属能力  ┼───────────────┼───────────────┤  下属能力
+   （低）    │               │               │   （高）
+            │   S1 指令型    │   S3 支持型    │
+            │  高任务+低关系  │  低任务+高关系  │
+            │  （新手，需要    │  （中级，有能力  │
+            │   手把手教）    │   但信心不足）   │
+            │               │               │
+            └───────────────┼───────────────┘
+                            │
+                        下属意愿（低）</div>
+
+<h4>四种领导风格详解</h4>
+
+<table>
+<tr>
+  <th style="width:12%">风格</th>
+  <th style="width:15%">英文</th>
+  <th style="width:18%">行为特征</th>
+  <th style="width:25%">适用对象</th>
+  <th style="width:30%">FOCUS项目场景</th>
+</tr>
+<tr>
+  <td><strong>S1 指令型</strong></td>
+  <td><em>Telling</em></td>
+  <td>高任务、低关系</td>
+  <td>新手：能力低、意愿低或不确定。需要明确指令和密切监督</td>
+  <td>新入职员工，首次接触证券清算业务，需要手把手指导每一步</td>
+</tr>
+<tr>
+  <td><strong>S2 教练型</strong></td>
+  <td><em>Selling</em></td>
+  <td>高任务、高关系</td>
+  <td>初级：有一定热情但能力不足。需要指导的同时给予鼓励</td>
+  <td>工作1-2年的成员，愿意学习但独立完成复杂模块有困难</td>
+</tr>
+<tr>
+  <td><strong>S3 支持型</strong></td>
+  <td><em>Participating</em></td>
+  <td>低任务、高关系</td>
+  <td>中级：有能力但信心不足或意愿波动。减少指令，增加支持和鼓励</td>
+  <td>有经验的开发，能力足够但遇到跨部门协调等新场景时信心不足</td>
+</tr>
+<tr>
+  <td><strong>S4 授权型</strong></td>
+  <td><em>Delegating</em></td>
+  <td>低任务、低关系</td>
+  <td>高级：能力强且有意愿。给目标，让其自主执行</td>
+  <td>资深骨干，技术能力过硬，对业务理解深入，可独立决策</td>
+</tr>
+</table>
+
+<h3>1.2 授权矩阵</h3>
+
+<p>将情境领导理论转化为可操作的决策工具——当下属的能力和意愿组合不同时，选择对应的管控方式：</p>
+
+<table>
+<tr>
+  <th style="width:15%">下属能力</th>
+  <th style="width:15%">下属意愿</th>
+  <th style="width:20%">推荐风格</th>
+  <th style="width:20%">管控程度</th>
+  <th style="width:30%">管理行为</th>
+</tr>
+<tr>
+  <td>低</td>
+  <td>低</td>
+  <td><strong>指令型 S1</strong></td>
+  <td>高管控</td>
+  <td>明确任务、详细指导、每日检查、及时纠偏</td>
+</tr>
+<tr>
+  <td>低</td>
+  <td>高</td>
+  <td><strong>教练型 S2</strong></td>
+  <td>高管控 + 高支持</td>
+  <td>详细指导 + 鼓励学习、频繁检查、手把手带</td>
+</tr>
+<tr>
+  <td>高</td>
+  <td>低</td>
+  <td><strong>支持型 S3</strong></td>
+  <td>低管控 + 高支持</td>
+  <td>明确目标和标准、减少指令、增加鼓励和资源支持</td>
+</tr>
+<tr>
+  <td>高</td>
+  <td>高</td>
+  <td><strong>授权型 S4</strong></td>
+  <td>低管控</td>
+  <td>给目标、给资源、定期检查、不干预过程</td>
+</tr>
+</table>
+
+<div class="key-point">
+<strong>关键认知：</strong>管控程度不是固定的，而是随下属的成长动态调整的。一个成员在A模块上是S4（授权型），在B模块上可能是S2（教练型）。管理者的判断力在于准确评估每个成员在每个具体任务上的能力和意愿，而非给成员贴固定标签。
+</div>
+
+<!-- ============================================================ -->
+<h2>2. FOCUS项目团队分层管理</h2>
+
+<p>FOCUS项目有5-10名直接下属、30-80名间接管理人员。根据情境领导理论，不同层级的成员需要不同的管控方式。以下基于团队实际分层设计管理策略：</p>
+
+<h3>2.1 核心骨干（叶伟隆、叶健、彭功林等）</h3>
+
+<div class="key-point">
+<strong>风格：授权型（S4）</strong><br>
+<strong>定位：</strong>技术决策者、模块Owner、问题终结者
+</div>
+
+<ul>
+  <li><strong>做法：</strong>给目标、给资源、定期检查——不干预技术方案细节，关注结果而非过程</li>
+  <li><strong>检查频率：</strong>每周1次进展同步（30分钟即可）</li>
+  <li><strong>决策权限：</strong>技术方案选择、模块内任务分配、代码实现方式均可自主决定</li>
+  <li><strong>升级条件：</strong>延期超过3天、资源不足、跨部门阻塞时升级</li>
+</ul>
+
+<div class="success">
+<strong>对核心骨干的信任要体现在行动上：</strong>不在技术细节上指手画脚，不在其决策后"二次审批"，遇到问题先听其方案再表态。信任是最好的激励。
+</div>
+
+<h3>2.2 中坚力量（陈智勇、史梦洁、吴梓彦等）</h3>
+
+<div class="key-point">
+<strong>风格：支持型（S3）</strong><br>
+<strong>定位：</strong>执行主力、可靠的交付者
+</div>
+
+<ul>
+  <li><strong>做法：</strong>明确任务、提供支持、关键节点检查——任务目标和验收标准要清晰，遇到困难及时介入</li>
+  <li><strong>检查频率：</strong>每周2次进展同步（周一确认计划、周三/四中期检查）</li>
+  <li><strong>决策权限：</strong>具体实现方式可自主决定，技术方案需讨论确认，资源调配需请示</li>
+  <li><strong>升级条件：</strong>阻塞超过1天、质量门禁不通过、需要跨组协调时升级</li>
+</ul>
+
+<h3>2.3 待提升成员</h3>
+
+<div class="key-point">
+<strong>风格：教练型（S2）</strong><br>
+<strong>定位：</strong>需要关注和支持的成员
+</div>
+
+<ul>
+  <li><strong>做法：</strong>详细指导、频繁检查、手把手带——拆解任务为更小的子任务，降低每步的难度</li>
+  <li><strong>检查频率：</strong>每日同步（15分钟站会或简短check-in）</li>
+  <li><strong>决策权限：</strong>按照指导方案执行，遇到不确定的情况先沟通再行动</li>
+  <li><strong>升级条件：</strong>任何不确定的情况都应及时沟通，不要"憋着"</li>
+</ul>
+
+<div class="warning">
+<strong>注意：</strong>分层是动态的。随着成员的成长，管控方式应逐步从S2向S3、S4过渡。管理者应定期（每季度）重新评估每个成员的管控层级。
+</div>
+
+<!-- ============================================================ -->
+<h2>3. 管理节奏设计</h2>
+
+<p>管控和放权需要一个"节奏"来落地——什么时候检查、什么时候沟通、什么时候介入，都需要提前设计，而非等问题冒出来再反应。</p>
+
+<h3>3.1 每日节奏</h3>
+
+<table>
+<tr>
+  <th style="width:20%">活动</th>
+  <th style="width:15%">时长</th>
+  <th style="width:65%">内容与目的</th>
+</tr>
+<tr>
+  <td><strong>站会（可选）</strong></td>
+  <td>15分钟</td>
+  <td>关键阶段（提测前一周、上线前一周）启用。每人回答三个问题：昨天完成了什么？今天计划做什么？有什么阻塞？目的是暴露问题，不是汇报工作</td>
+</tr>
+<tr>
+  <td><strong>阻塞问题处理</strong></td>
+  <td>按需</td>
+  <td>当天发现的阻塞问题当天处理。管理者的核心职责之一是"扫除障碍"——跨部门协调、资源争取、决策确认</td>
+</tr>
+</table>
+
+<h3>3.2 每周节奏</h3>
+
+<table>
+<tr>
+  <th style="width:15%">时间</th>
+  <th style="width:20%">活动</th>
+  <th style="width:65%">内容与目的</th>
+</tr>
+<tr>
+  <td><strong>周一</strong></td>
+  <td>本周计划确认</td>
+  <td>确认本周目标、任务分配、优先级排序。确保每个人知道自己本周"最重要的三件事"</td>
+</tr>
+<tr>
+  <td><strong>周三/四</strong></td>
+  <td>中期检查</td>
+  <td>检查关键任务进展，发现偏差及时调整。核心骨干可跳过此项</td>
+</tr>
+<tr>
+  <td><strong>周五</strong></td>
+  <td>本周进展回顾</td>
+  <td>总结本周完成情况、未完成项、下周计划。识别风险和阻塞</td>
+</tr>
+<tr>
+  <td><strong>周五</strong></td>
+  <td>周报</td>
+  <td>数据化进展汇报——完成率、bug数、阻塞项、风险项。向上汇报用，也是自己的管理仪表盘</td>
+</tr>
+</table>
+
+<h3>3.3 每版本节奏（2606/2609/2612）</h3>
+
+<div class="flow-diagram">┌──────────────────────────────────────────────────────────────────────┐
+│                          版本管理节奏                                 │
+│                                                                      │
+│  ┌──────────┐    ┌──────────────┐    ┌──────────────┐    ┌────────┐  │
+│  │ 版本计划会 │───→│ 开发+测试阶段 │───→│ 版本评审会    │───→│ 上线发布 │  │
+│  │          │    │              │    │              │    │        │  │
+│  │ 确定目标  │    │ 每周节奏     │    │ 质量门禁检查  │    │        │  │
+│  │ 分配任务  │    │ 风险跟踪     │    │ Go/No-Go决策 │    │        │  │
+│  │ 识别风险  │    │ 进展同步     │    │              │    │        │  │
+│  └──────────┘    └──────────────┘    └──────────────┘    └───┬────┘  │
+│                                                              │       │
+│                         ┌──────────────┐                     │       │
+│                         │ 版本回顾会    │←────────────────────┘       │
+│                         │ Retrospective│                            │
+│                         │              │                            │
+│                         │ 做得好的     │                            │
+│                         │ 需要改进的   │                            │
+│                         │ 行动项跟踪   │                            │
+│                         └──────────────┘                            │
+└──────────────────────────────────────────────────────────────────────┘</div>
+
+<ul>
+  <li><strong>版本计划会：</strong>明确版本目标、任务拆解、资源分配、风险识别。所有直接下属参加</li>
+  <li><strong>版本评审会：</strong>版本发布前的质量门禁检查，Go/No-Go决策。核心骨干和测试负责人参加</li>
+  <li><strong>版本回顾会（Retrospective）：</strong>版本发布后复盘，总结做得好的和需要改进的，产出可执行的行动项。全员参加</li>
+</ul>
+
+<h3>3.4 每月节奏</h3>
+
+<table>
+<tr>
+  <th style="width:20%">活动</th>
+  <th style="width:80%">内容与目的</th>
+</tr>
+<tr>
+  <td><strong>月度总结</strong></td>
+  <td>汇总本月各版本进展、关键指标（质量、进度、团队状态）。向领导汇报用，也是团队回顾的节点</td>
+</tr>
+<tr>
+  <td><strong>风险评审</strong></td>
+  <td>系统性梳理项目风险清单，评估风险等级变化，调整应对策略。重点关注跨部门依赖和资源风险</td>
+</tr>
+<tr>
+  <td><strong>资源盘点</strong></td>
+  <td>盘点人力、环境、工具等资源状况。识别瓶颈，提前协调下月资源需求</td>
+</tr>
+</table>
+
+<div class="key-point">
+<strong>管理节奏的核心原则：</strong>固定的节奏减少"救火式管理"。当你有了每周的检查点，就不再需要每天追问"做得怎么样了"。节奏本身就是管控，它让团队知道"什么时候要交付什么"，也让管理者知道"什么时候去检查什么"。
+</div>
+
+<!-- ============================================================ -->
+<h2>4. 管控点设计</h2>
+
+<p>管控和放权的边界，本质上是"哪些事必须管"和"哪些事可以不管"的划分。划分的原则：影响范围大、不可逆、涉及外部的事情必须管控；影响范围小、可逆、内部的事情可以放权。</p>
+
+<h3>4.1 必须管控的点（不能放权）</h3>
+
+<div class="danger">
+<strong>以下事项的决策权和知情权必须在管理者手中，不能放权：</strong>
+</div>
+
+<table>
+<tr>
+  <th style="width:20%">管控点</th>
+  <th style="width:40%">为什么必须管控</th>
+  <th style="width:40%">FOCUS项目示例</th>
+</tr>
+<tr>
+  <td><strong>里程碑节点</strong></td>
+  <td>里程碑延期直接影响整体计划和外部承诺，需要管理者提前感知风险并介入</td>
+  <td>2606版本提测节点、UAT开始时间、上线日期——任何一个延期都需要升级处理</td>
+</tr>
+<tr>
+  <td><strong>质量门禁</strong></td>
+  <td>质量标准是底线，放权可能导致标准被放松，最终影响生产环境稳定性</td>
+  <td>Code Review通过率、测试覆盖率、提测bug数——必须达标才能进入下一阶段</td>
+</tr>
+<tr>
+  <td><strong>资源调配</strong></td>
+  <td>资源是全局的，局部最优不等于全局最优。管理者需要站在全局视角调配</td>
+  <td>从A模块调人支援B模块、申请外部测试资源、加班资源的分配决策</td>
+</tr>
+<tr>
+  <td><strong>风险升级</strong></td>
+  <td>重大风险需要管理者判断是否升级到上级、是否需要调整计划</td>
+  <td>清算规则变更导致方案返工、第三方接口延期、关键人员离职风险</td>
+</tr>
+<tr>
+  <td><strong>跨部门协调</strong></td>
+  <td>对外接口需要管理者的组织级别影响力，普通开发无法推动</td>
+  <td>与深交所、登记公司、业务部门的接口对接和进度协调</td>
+</tr>
+</table>
+
+<h3>4.2 可以放权的点</h3>
+
+<div class="success">
+<strong>以下事项可以放权给团队自主决定，管理者只看结果：</strong>
+</div>
+
+<table>
+<tr>
+  <th style="width:20%">放权点</th>
+  <th style="width:40%">为什么可以放权</th>
+  <th style="width:40%">管理者的关注点</th>
+</tr>
+<tr>
+  <td><strong>技术方案选择</strong></td>
+  <td>技术方案没有唯一正确答案，团队成员在一线更了解细节，其判断可能更准确</td>
+  <td>关注方案评审的结果，而非参与选择过程。确保方案经过评审且满足非功能需求</td>
+</tr>
+<tr>
+  <td><strong>日程安排</strong></td>
+  <td>每个人有自己的工作节奏和效率高峰，强制统一未必最优</td>
+  <td>关注里程碑是否按时达成，而非每天几点在干什么</td>
+</tr>
+<tr>
+  <td><strong>代码实现细节</strong></td>
+  <td>代码实现是技术活，管理者不应该、也不需要管到每一行代码</td>
+  <td>关注Code Review的质量和覆盖率，确保代码符合团队规范</td>
+</tr>
+<tr>
+  <td><strong>测试用例设计</strong></td>
+  <td>测试用例设计需要对业务和技术的深入理解，一线人员更擅长</td>
+  <td>关注测试覆盖率和关键场景是否覆盖，不参与具体用例编写</td>
+</tr>
+<tr>
+  <td><strong>文档编写</strong></td>
+  <td>文档的具体内容和格式可以由团队自行决定</td>
+  <td>关注文档是否按时完成、是否满足审计和维护需求</td>
+</tr>
+</table>
+
+<div class="warning">
+<strong>放权不等于放手不管：</strong>放权是指不干预过程，但结果仍然要检查。放权的前提是有明确的验收标准和检查机制。没有验收标准的放权是失职，不是信任。
+</div>
+
+<!-- ============================================================ -->
+<h2>5. 建立清晰的管理边界</h2>
+
+<p>管控和放权的边界需要明确告诉团队，而不是让团队猜。边界模糊会导致两种后果：团队反复请示小事（过度管控的信号），或者出了问题才知道（过度放权的信号）。</p>
+
+<h3>5.1 边界定义模板</h3>
+
+<div class="code-block">对于 [任务/模块]：
+- 负责人：     [姓名]
+- 管控方式：   [授权 / 支持 / 教练 / 指令]
+- 检查频率：   [每日 / 每周 / 每版本]
+- 升级条件：   [什么情况下需要升级]
+- 决策权限：   [可以自主决定什么，需要请示什么]</div>
+
+<h3>5.2 FOCUS项目边界定义示例</h3>
+
+<table>
+<tr>
+  <th style="width:15%">模块</th>
+  <th style="width:10%">负责人</th>
+  <th style="width:12%">管控方式</th>
+  <th style="width:12%">检查频率</th>
+  <th style="width:18%">升级条件</th>
+  <th style="width:33%">决策权限</th>
+</tr>
+<tr>
+  <td><strong>期权系统改造</strong></td>
+  <td>叶伟隆</td>
+  <td>授权型</td>
+  <td>每周1次</td>
+  <td>延期 &gt; 3天</td>
+  <td>自主决定：技术方案、任务分配、代码实现<br>请示：资源需求、计划变更、跨部门协调</td>
+</tr>
+<tr>
+  <td><strong>CCE测试模式切换</strong></td>
+  <td>史梦洁</td>
+  <td>支持型</td>
+  <td>每周2次</td>
+  <td>阻塞 &gt; 1天</td>
+  <td>自主决定：测试用例设计、日程安排<br>请示：技术方案选择、资源调配、进度变更</td>
+</tr>
+<tr>
+  <td><strong>跨部门协调</strong></td>
+  <td>詹廷蔚</td>
+  <td>指令型</td>
+  <td>每日</td>
+  <td>无进展即升级</td>
+  <td>自主决定：沟通时间安排、会议纪要整理<br>请示：所有跨部门承诺、进度对接、资源请求</td>
+</tr>
+<tr>
+  <td><strong>清算引擎核心模块</strong></td>
+  <td>叶健</td>
+  <td>授权型</td>
+  <td>每周1次</td>
+  <td>性能指标不达标</td>
+  <td>自主决定：架构设计、代码实现、技术选型<br>请示：非功能需求变更、外部依赖协调</td>
+</tr>
+<tr>
+  <td><strong>对账模块开发</strong></td>
+  <td>陈智勇</td>
+  <td>支持型</td>
+  <td>每周2次</td>
+  <td>阻塞 &gt; 1天</td>
+  <td>自主决定：实现细节、日程安排<br>请示：方案变更、资源需求、升级问题</td>
+</tr>
+</table>
+
+<div class="key-point">
+<strong>边界定义的核心价值：</strong>当团队成员清楚地知道自己"可以决定什么"和"需要请示什么"时，既不会频繁请示小事（因为边界告诉他可以自己决定），也不会擅自做重大决定（因为边界告诉他需要请示）。管理者的工作量大幅降低，团队的主动性显著提升。
+</div>
+
+<!-- ============================================================ -->
+<h2>6. 避免两个极端</h2>
+
+<p>管控和放权的平衡是一个动态调整的过程。管理者需要识别自己是否偏向了某个极端，及时纠偏。</p>
+
+<h3>6.1 过度管控的信号</h3>
+
+<div class="danger">
+<strong>如果你看到以下信号，说明你管得太多了：</strong>
+<ul>
+  <li>团队成员频繁请示小事——"这个变量名用什么？""这个异常怎么处理？"</li>
+  <li>你每天都在救火——因为所有决策都汇集到你这里，你成了瓶颈</li>
+  <li>团队缺乏主动性——成员只做你安排的事，不会主动发现问题和解决问题</li>
+  <li>你成为瓶颈——团队的进度取决于你的审批速度，而非团队的执行速度</li>
+  <li>你比团队更累——加班最多的是你，而不是团队成员</li>
+</ul>
+</div>
+
+<h4>纠偏策略</h4>
+<ul>
+  <li>明确告诉团队："这类事情你自己决定就好，不需要问我"</li>
+  <li>逐步放权——不要一次放完，从风险低的事情开始</li>
+  <li>建立验收标准——只要结果达标，过程不限制</li>
+  <li>容许小错——允许团队犯不影响里程碑的小错，从错误中学习</li>
+</ul>
+
+<h3>6.2 过度放权的信号</h3>
+
+<div class="danger">
+<strong>如果你看到以下信号，说明你放权太多了：</strong>
+<ul>
+  <li>问题发现太晚——出了问题你才知道，而团队成员早已知道但没说</li>
+  <li>质量不达标——提测bug数超标、Code Review流于形式、测试覆盖率不足</li>
+  <li>进度失控——里程碑延期你是在到期时才知道，没有提前预警</li>
+  <li>团队方向偏离——团队做的和你预期的不一样，说明目标没有对齐</li>
+  <li>关键决策被遗漏——团队做了超出其权限的决定，影响了其他模块或外部关系</li>
+</ul>
+</div>
+
+<h4>纠偏策略</h4>
+<ul>
+  <li>增加关键节点的检查频率——不是增加日常干预，而是在关键时间点介入</li>
+  <li>建立升级机制——明确什么情况下必须告诉你，不说就追责</li>
+  <li>数据驱动——用数据而非感觉判断进展（周报、燃尽图、bug趋势）</li>
+  <li>定期一对一——通过1:1了解真实状态，而非只看表面汇报</li>
+</ul>
+
+<div class="flow-diagram">              过度管控                              过度放权
+                 │                                    │
+   团队频繁请示小事  │                                    │  问题发现太晚
+   你成为瓶颈      │                                    │  质量不达标
+   团队缺乏主动性  │                                    │  进度失控
+                 │                                    │
+                 ▼                                    ▼
+          ┌──────────────────────────────────────────────┐
+          │                                              │
+          │           最佳平衡点（动态调整）               │
+          │                                              │
+          │   · 关键节点管控 + 日常放权                    │
+          │   · 明确的边界定义                             │
+          │   · 数据驱动的检查机制                         │
+          │   · 灵活的分层管理                             │
+          │                                              │
+          └──────────────────────────────────────────────┘</div>
+
+<!-- ============================================================ -->
+<h2>7. 管理自检清单</h2>
+
+<p>管控和放权的平衡需要持续自检。每周花10分钟回答以下问题，判断自己的管理状态是否健康：</p>
+
+<div class="code-block">每周管理自检清单：
+
+□ 我是否知道每个关键任务的最新状态？
+  （如果某个任务的状态是"不清楚"，说明检查机制有缺失）
+
+□ 我是否在正确的管控点介入？
+  （是否有我应该介入但没有介入的事？是否有我不该介入但介入了的事？）
+
+□ 我是否给了团队足够的自主空间？
+  （团队成员是否在请示不需要请示的事？我是否在干预不该干预的细节？）
+
+□ 我是否及时处理了升级的问题？
+  （是否有团队升级上来的问题我还没处理？升级是否及时？）
+
+□ 我是否向上汇报了关键信息？
+  （领导是否从我这里知道了项目的关键状态？是否有风险我应该但没有向上汇报？）</div>
+
+<div class="key-point">
+<strong>自检的核心原则：</strong>如果5个问题中有2个以上答案是"否"，说明你的管理节奏需要调整。不需要大改，只需要在下周针对性地改进一个方面。持续的小改进比一次性的大调整更有效。
+</div>
+
+<!-- ============================================================ -->
+<h2>8. 课程总结</h2>
+
+<p>恭喜你完成了"国企中层管理技巧"全部12课的学习。以下是课程的整体框架回顾：</p>
+
+<h3>第一部分：方法论基础（第1-3课）</h3>
+<ul>
+  <li><strong>第1课 PMBOK框架：</strong>项目管理的"语法"——五大过程组、十大知识领域，建立结构化的管理思维</li>
+  <li><strong>第2课 敏捷与看板：</strong>适应变化的管理工具——Kanban可视化、WIP限制、持续交付，在计划驱动中引入灵活性</li>
+  <li><strong>第3课 国企特殊性：</strong>国企项目的"隐藏规则"——合规审计、多层级汇报、审批流程，在正式管理体系中嵌入非正式影响力</li>
+</ul>
+
+<h3>第二部分：项目管控（第4-6课）</h3>
+<ul>
+  <li><strong>第4课 WBS与关键路径：</strong>把大项目拆成可控的小任务——WBS分解、关键路径识别、缓冲设计，让进度可预测</li>
+  <li><strong>第5课 质量门禁：</strong>把质量管控嵌入流程而非靠人盯——定义质量标准、设计检查点、数据驱动的质量管理</li>
+  <li><strong>第6课 风险管理：</strong>提前识别和应对不确定性——风险识别、评估、应对策略、风险登记册，变被动救火为主动预防</li>
+</ul>
+
+<h3>第三部分：团队战斗力（第7-9课）</h3>
+<ul>
+  <li><strong>第7课 工时估算：</strong>让进度预测更准确——估算方法（类比、参数、三点估算）、估算陷阱、缓冲管理，避免"拍脑袋"式排期</li>
+  <li><strong>第8课 代码质量管控：</strong>技术债的系统治理——Code Review、代码规范、技术债管理，让代码可维护</li>
+  <li><strong>第9课 激励与绩效：</strong>从"要我做"到"我要做"——激励理论、OKR/KPI、非物质激励、分层管理、反馈辅导</li>
+</ul>
+
+<h3>第四部分：通用管理技能（第10-12课）</h3>
+<ul>
+  <li><strong>第10课 向上管理：</strong>管理领导的期望和信息流——预期管理、汇报技巧、资源争取，变被动接受为主动引导</li>
+  <li><strong>第11课 跨部门协调：</strong>在没有权力的情况下推动协作——利益分析、影响力策略、沟通技巧，突破组织壁垒</li>
+  <li><strong>第12课 管控与放权：</strong>建立清晰的管理节奏——情境领导、分层管理、节奏设计、边界定义，找到管控与放权的平衡</li>
+</ul>
+
+<div class="key-point">
+<strong>课程核心理念：</strong>中层管理不是"什么都管"，也不是"什么都不管"。而是在正确的时间、对正确的事情、用正确的方式介入。管理的最高境界是：团队觉得"没有你也能运转"，但"有你会运转得更好"。
+</div>
+
+<!-- ============================================================ -->
+<h2>9. 课后自检题</h2>
+
+<details class="quiz">
+<summary>题目1：根据情境领导理论，一位技术能力强但因家庭原因最近工作意愿下降的资深开发，应该采用哪种领导风格？</summary>
+<div class="quiz-body">
+<p>A. 指令型（S1）——增加监督和检查频率</p>
+<p>B. 教练型（S2）——给予详细指导和鼓励</p>
+<p>C. 支持型（S3）——减少指令，增加关心和支持</p>
+<p>D. 授权型（S4）——完全放权，让其自主安排</p>
+<div class="answer">
+<strong>答案：C</strong><br>
+该成员属于"高能力、低意愿"的情况，对应支持型（S3）。能力强不需要详细指导，但意愿下降需要管理者关注——了解原因、提供支持、适当减轻压力、给予理解和空间。指令型（A）会加重其反感；教练型（B）的高任务行为对其能力来说是多余的；授权型（D）可能让其感到被忽视。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目2：FOCUS项目中，以下哪个事项应该管控而不是放权？</summary>
+<div class="quiz-body">
+<p>A. 叶伟隆选择清算引擎的缓存方案（Redis vs Memcached）</p>
+<p>B. 史梦洁设计CCE测试模式切换的测试用例</p>
+<p>C. 2606版本提测前的质量门禁达标确认</p>
+<p>D. 陈智勇安排对账模块的每日开发任务</p>
+<div class="answer">
+<strong>答案：C</strong><br>
+质量门禁属于"必须管控"的事项——它影响版本发布的质量底线，放权可能导致标准被放松。A（技术方案选择）、B（测试用例设计）、D（日程安排）都属于"可以放权"的事项——影响范围有限、可逆、属于团队内部决策。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目3：你发现团队成员遇到技术问题时第一反应是找你而不是自己先尝试解决。这最可能是哪种管理问题？</summary>
+<div class="quiz-body">
+<p>A. 过度放权——团队缺乏方向感</p>
+<p>B. 过度管控——团队缺乏自主性</p>
+<p>C. 沟通不足——团队不理解目标</p>
+<p>D. 能力不足——团队真的解决不了</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+团队成员遇到问题不尝试自己解决就直接请示，是过度管控的典型信号——长期被微观管理后，团队形成了"等指令"的习惯，缺乏自主解决问题的意识和信心。纠偏策略：明确告诉团队"这类问题先自己尝试解决，实在不行再找我"；允许犯小错；建立分级问题处理机制。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目4：以下哪种管理节奏设计最合理？</summary>
+<div class="quiz-body">
+<p>A. 每天开1小时全员会议，确保信息同步</p>
+<p>B. 每周一次周报，其他时间不主动沟通，等问题出现再处理</p>
+<p>C. 周一确认计划，周三中期检查，周五回顾总结，关键阶段启用15分钟站会</p>
+<p>D. 每月一次总结，其他时间全部放权给团队</p>
+<div class="answer">
+<strong>答案：C</strong><br>
+C选项体现了"固定节奏 + 灵活调整"的管理设计——每周有三个关键检查点（周一确认方向、周三检查进展、周五回顾总结），关键阶段增加站会频率。A（每天1小时）是过度管控，浪费团队时间；B和D都是过度放权，问题发现太晚。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目5：作为FOCUS项目经理，你要将跨部门协调工作交给詹廷蔚。根据授权矩阵，应该采用什么管控方式？为什么？</summary>
+<div class="quiz-body">
+<p>A. 授权型——完全放权，让其自主决定</p>
+<p>B. 支持型——明确目标，提供支持</p>
+<p>C. 教练型——详细指导，频繁检查</p>
+<p>D. 指令型——明确指令，每日跟进</p>
+<div class="answer">
+<strong>答案：D</strong><br>
+跨部门协调是"必须管控"的事项（影响范围大、涉及外部关系、承诺不可逆），且该工作对FOCUS项目来说属于高风险领域。即使是能力强的成员，也应采用指令型——明确告知沟通策略和底线，每日跟进进展，所有对外承诺必须经过管理者确认。放权可能导致过度承诺或遗漏关键信息。
+</div>
+</div>
+</details>
+
+<!-- ============================================================ -->
+<h2>课程完成</h2>
+
+<div class="congrats">
+<h3>恭喜完成全部课程！</h3>
+<p>你已完成"国企中层管理技巧"全部12课的学习。</p>
+<p>从PMBOK理论框架到FOCUS项目实战，从项目管控到团队管理，从向上管理到跨部门协调——</p>
+<p>你已经建立了一套完整的中层管理方法论。</p>
+<p style="margin-top: 1rem;"><strong>核心收获回顾：</strong></p>
+<p>方法论基础：PMBOK + 敏捷 + 国企特殊性</p>
+<p>项目管控：WBS + 质量门禁 + 风险管理</p>
+<p>团队战斗力：估算 + 代码质量 + 激励绩效</p>
+<p>通用管理：向上管理 + 跨部门协调 + 管控放权</p>
+<p style="margin-top: 1rem;"><strong>记住核心理念：</strong>管理的最高境界不是"什么都管"，而是在正确的时间、对正确的事情、用正确的方式介入。</p>
+</div>
+
+<!-- 底部导航 -->
+<nav class="bottom-nav">
+  <a href="0011-cross-department.html">&larr; 上一课</a>
+  <a href="index.html">课程索引</a>
+  <span class="disabled" style="color: #bbb; padding: 0.5rem 1rem;">最后一课</span>
+</nav>
+
+<div class="source-note">
+  知识来源：《情境领导》（Hersey & Blanchard）、《高效能人士的七个习惯》（Covey）<br>
+  FOCUS项目场景为教学示例，基于国企IT项目管理实践提炼
+</div>
+
+</div>
+</body>
+</html>

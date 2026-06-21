@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1课：PMBOK核心框架——项目管理的"宪法" | 国企中层管理技巧</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.7; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+  h2 { font-size: 1.35rem; color: #16213e; margin: 2.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid #3f51b5; }
+  h3 { font-size: 1.1rem; color: #283593; margin: 1.5rem 0 0.6rem; }
+  h4 { font-size: 1rem; color: #3949ab; margin: 1rem 0 0.4rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  .part-tag { display: inline-block; font-size: 0.75rem; background: #e3f2fd; color: #1565c0; padding: 0.15rem 0.5rem; border-radius: 3px; margin-bottom: 1rem; }
+  p { margin-bottom: 0.8rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { color: #1a1a2e; }
+  em { color: #555; }
+
+  /* 关键点 */
+  .key-point { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  /* 注意事项 */
+  .warning { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  /* 最佳实践 */
+  .success { background: #e8f5e9; border-left: 4px solid #43a047; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  /* 常见陷阱 */
+  .danger { background: #ffebee; border-left: 4px solid #e53935; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  /* 代码块 */
+  .code-block { background: #1e1e2e; color: #cdd6f4; padding: 1rem; margin: 1rem 0; border-radius: 6px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.88rem; overflow-x: auto; white-space: pre; line-height: 1.5; }
+  /* 流程图 */
+  .flow-diagram { background: #fafafa; border: 1px solid #e0e0e0; padding: 1rem; margin: 1rem 0; border-radius: 6px; font-family: "SF Mono", "Fira Code", "Consolas", monospace; font-size: 0.85rem; overflow-x: auto; white-space: pre; line-height: 1.4; color: #333; }
+
+  /* 表格 */
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: #3f51b5; color: #fff; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+  td { padding: 0.6rem 0.8rem; border: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7ff; }
+  tr:hover td { background: #e8eaf6; }
+
+  /* 自检题 */
+  details.quiz { background: #fff; border: 1px solid #ddd; border-radius: 6px; margin: 1rem 0; }
+  details.quiz summary { padding: 0.8rem 1rem; cursor: pointer; font-weight: 600; color: #16213e; background: #f5f5f5; border-radius: 6px; user-select: none; }
+  details.quiz summary:hover { background: #e8eaf6; }
+  details.quiz[open] summary { border-bottom: 1px solid #ddd; border-radius: 6px 6px 0 0; }
+  details.quiz .quiz-body { padding: 1rem; }
+  details.quiz .quiz-body p { margin-bottom: 0.6rem; }
+  details.quiz .answer { background: #e8f5e9; border-left: 3px solid #43a047; padding: 0.6rem 0.8rem; margin-top: 0.8rem; border-radius: 0 4px 4px 0; }
+
+  /* 底部导航 */
+  nav.bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; gap: 1rem; }
+  nav.bottom-nav a { color: #3f51b5; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border-radius: 4px; transition: background 0.2s; }
+  nav.bottom-nav a:hover { background: #e8eaf6; }
+  nav.bottom-nav a.disabled { color: #bbb; pointer-events: none; }
+  nav.bottom-nav .center-link { text-align: center; }
+
+  /* 来源标注 */
+  .source-note { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.8rem; text-align: center; }
+
+  /* 响应式 */
+  @media (max-width: 600px) {
+    .container { padding: 1rem; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.2rem; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.4rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第1课：PMBOK核心框架——项目管理的"宪法"</h1>
+<span class="part-tag">第一部分：管理方法论框架</span>
+<p class="subtitle">掌握项目管理的全局地图，建立系统化的管理思维</p>
+
+<!-- ============================================================ -->
+<h2>1. 什么是PMBOK</h2>
+
+<p><strong>PMBOK</strong>（Project Management Body of Knowledge）是 <strong>PMI</strong>（Project Management Institute，美国项目管理协会）发布的项目管理知识体系，是全球最广泛认可的项目管理标准。</p>
+
+<div class="key-point">
+<strong>核心变化：第七版的范式转换</strong><br>
+PMBOK第六版强调 49 个过程（Process），按五大过程组组织——这是"过程导向"。<br>
+PMBOK第七版转向"原则导向"（Principle-based），不再规定具体过程，而是提供 <strong>12条原则</strong> + <strong>8个绩效域</strong>，让你根据项目环境灵活选择方法。
+</div>
+
+<p>对于FOCUS二批次项目，第七版的原则导向更契合实际——你面对的是瀑布+敏捷混合环境，没有一套固定的流程模板能覆盖所有场景，必须根据原则灵活决策。</p>
+
+<div class="flow-diagram">PMBOK版本演进：
+
+第六版（2017）              第七版（2021）
+┌─────────────┐            ┌─────────────┐
+│ 5大过程组    │            │ 12条原则     │
+│ 10大知识领域 │    ──→     │ 8个绩效域    │
+│ 49个过程     │            │ 方法论无关    │
+└─────────────┘            └─────────────┘
+  过程导向                    原则导向
+  "按流程做"                  "按原则决策"</div>
+
+<!-- ============================================================ -->
+<h2>2. 12条项目管理原则（Principles）</h2>
+
+<p>PMBOK第七版定义了12条原则，作为项目管理决策的指导方针。以下逐条列出，并标注与FOCUS项目的关联度。</p>
+
+<h3>原则一览</h3>
+
+<table>
+<tr>
+  <th style="width:30%">原则</th>
+  <th style="width:35%">含义</th>
+  <th style="width:35%">FOCUS项目关联</th>
+</tr>
+<tr>
+  <td><strong>1. 勤勉、尊重和关心他人</strong><br><em>Stewardship</em></td>
+  <td>以负责任的态度管理组织资源，遵守职业道德，关注合规</td>
+  <td><span style="color:#e53935;font-weight:600;">高</span> — 国企合规审批、预算管控、数据安全</td>
+</tr>
+<tr>
+  <td><strong>2. 营造协作的团队环境</strong><br><em>Team</em></td>
+  <td>建立信任、促进协作、关注团队文化和成员成长</td>
+  <td><span style="color:#e53935;font-weight:600;">高</span> — 技术开发一部、系统运行部等多部门协作</td>
+</tr>
+<tr>
+  <td><strong>3. 识别干系人并与之互动</strong><br><em>Stakeholders</em></td>
+  <td>识别所有干系人，理解其期望，持续管理参与度</td>
+  <td><span style="color:#e53935;font-weight:600;">高</span> — 深交所、香港结算、业务部门、管理层</td>
+</tr>
+<tr>
+  <td><strong>4. 聚焦价值</strong><br><em>Value</em></td>
+  <td>始终关注项目交付的商业价值，而非仅完成任务</td>
+  <td><span style="color:#f9a825;font-weight:600;">中</span> — 项目价值需与业务目标对齐</td>
+</tr>
+<tr>
+  <td><strong>5. 识别、评估和响应系统交互</strong><br><em>Systems Thinking</em></td>
+  <td>将项目视为一个系统，理解各部分之间的相互影响</td>
+  <td><span style="color:#e53935;font-weight:600;">高</span> — 7个子系统间的依赖和交互</td>
+</tr>
+<tr>
+  <td><strong>6. 展现领导力行为</strong><br><em>Leadership</em></td>
+  <td>领导力不局限于项目经理，团队成员都应展现领导力</td>
+  <td><span style="color:#e53935;font-weight:600;">高</span> — 副总监角色需要向上管理和横向协调</td>
+</tr>
+<tr>
+  <td><strong>7. 根据环境进行裁剪</strong><br><em>Tailoring</em></td>
+  <td>根据项目特征、组织环境裁剪方法论，而非照搬模板</td>
+  <td><span style="color:#f9a825;font-weight:600;">中</span> — 国企流程需要在敏捷与合规间平衡</td>
+</tr>
+<tr>
+  <td><strong>8. 将质量融入过程和成果</strong><br><em>Quality</em></td>
+  <td>质量不是最后的检查，而是贯穿全过程的实践</td>
+  <td><span style="color:#e53935;font-weight:600;">高</span> — 自测→提测→测试→仿真→全网的质量链</td>
+</tr>
+<tr>
+  <td><strong>9. 驾驭复杂性</strong><br><em>Complexity</em></td>
+  <td>识别和管理项目中的复杂性因素，保持灵活性</td>
+  <td><span style="color:#f9a825;font-weight:600;">中</span> — 多版本并行、多团队协调的复杂性</td>
+</tr>
+<tr>
+  <td><strong>10. 优化风险应对</strong><br><em>Risk</em></td>
+  <td>积极识别风险和机会，制定应对策略，持续监控</td>
+  <td><span style="color:#e53935;font-weight:600;">高</span> — 待决策事项、依赖链风险、进度风险</td>
+</tr>
+<tr>
+  <td><strong>11. 拥抱适应性和韧性</strong><br><em>Adaptability</em></td>
+  <td>面对变化保持韧性，快速调整计划和策略</td>
+  <td><span style="color:#f9a825;font-weight:600;">中</span> — 需求变更、排期调整的应对能力</td>
+</tr>
+<tr>
+  <td><strong>12. 为实现预期的未来状态而驱动变革</strong><br><em>Change</em></td>
+  <td>主动推动变革，帮助组织适应新流程和新工具</td>
+  <td><span style="color:#f9a825;font-weight:600;">中</span> — 推动团队接受新的管理方法和工具</td>
+</tr>
+</table>
+
+<div class="key-point">
+<strong>与FOCUS项目高度相关的5条原则：</strong><br>
+1. <strong>Stewardship</strong> — 国企合规是底线<br>
+2. <strong>Team</strong> — 跨部门协作是日常<br>
+3. <strong>Systems Thinking</strong> — 7个子系统必须全局思考<br>
+4. <strong>Leadership</strong> — 副总监不是只有管理权，更要展现领导力<br>
+5. <strong>Risk</strong> — 风险管理不足是项目延期的主因之一
+</div>
+
+<!-- ============================================================ -->
+<h2>3. 8个绩效域（Performance Domains）</h2>
+
+<p>绩效域是项目管理中相互关联的活动集合，贯穿项目全生命周期。它们不是独立的阶段，而是并行存在的关注领域。</p>
+
+<table>
+<tr>
+  <th style="width:22%">绩效域</th>
+  <th style="width:38%">核心关注</th>
+  <th style="width:40%">FOCUS项目场景</th>
+</tr>
+<tr>
+  <td><strong>干系人</strong><br><em>Stakeholder</em></td>
+  <td>识别干系人，理解期望和影响力，制定参与策略</td>
+  <td>技术开发一部（执行）、系统运行部（运维）、深交所（监管方）、香港结算（业务方）——各方诉求不同，需要差异化管理</td>
+</tr>
+<tr>
+  <td><strong>团队</strong><br><em>Team</em></td>
+  <td>建设高效团队，明确角色职责，培养协作文化</td>
+  <td>5-10名直接下属（组长/高级开发），30-80名间接管理的开发人员——需要分层管理机制</td>
+</tr>
+<tr>
+  <td><strong>开发方法和生命周期</strong><br><em>Development Approach &amp; Lifecycle</em></td>
+  <td>选择合适的开发方法（预测型/适应型/混合型），定义生命周期阶段</td>
+  <td>瀑布+敏捷混合——整体排期用瀑布（版本节点），开发执行用敏捷（迭代交付）</td>
+</tr>
+<tr>
+  <td><strong>规划</strong><br><em>Planning</em></td>
+  <td>制定项目计划，定义范围、进度、资源分配</td>
+  <td>WBS分解、关键路径识别、资源分配——2606/2609/2612三版本的规划</td>
+</tr>
+<tr>
+  <td><strong>项目工作</strong><br><em>Project Work</em></td>
+  <td>管理日常工作流，协调资源，处理变更</td>
+  <td>日常站会、代码评审、跨部门协调、变更审批——保持执行节奏</td>
+</tr>
+<tr>
+  <td><strong>交付</strong><br><em>Delivery</em></td>
+  <td>确保交付物满足质量要求，实现预期价值</td>
+  <td>2606/2609/2612版本交付——从开发到全网上线的完整交付链</td>
+</tr>
+<tr>
+  <td><strong>度量</strong><br><em>Measurement</em></td>
+  <td>定义度量指标，跟踪绩效，支持决策</td>
+  <td>进度偏差（SV/SPI）、缺陷密度、测试覆盖率——用数据驱动管理决策</td>
+</tr>
+<tr>
+  <td><strong>不确定性</strong><br><em>Uncertainty</em></td>
+  <td>识别和应对不确定性，包括风险和机会</td>
+  <td>技术风险（复杂度高）、依赖风险（外部系统）、资源风险（人员变动）——提前识别和应对</td>
+</tr>
+</table>
+
+<div class="warning">
+<strong>理解要点：</strong>8个绩效域不是线性的8个阶段，而是在项目全生命周期中并行存在的8个关注维度。作为中层管理者，你需要同时关注所有8个域，但在不同阶段侧重不同。
+</div>
+
+<!-- ============================================================ -->
+<h2>4. 十大知识领域（经典框架）</h2>
+
+<p>PMBOK第六版定义的十大知识领域在实践中仍被广泛使用，是PMP考试和日常项目管理的基础框架。第七版虽转向原则导向，但知识领域仍是组织管理知识的有效方式。</p>
+
+<table>
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:20%">知识领域</th>
+  <th style="width:35%">核心问题</th>
+  <th style="width:40%">FOCUS项目场景</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><strong>整合管理</strong><br><em>Integration</em></td>
+  <td>如何协调所有要素，确保项目整体一致？</td>
+  <td>版本计划的整体统筹，变更影响的全局评估，跨子系统的协调决策</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><strong>范围管理</strong><br><em>Scope</em></td>
+  <td>做什么？不做什么？如何防止范围蔓延？</td>
+  <td>需求评审、变更控制委员会（CCB）、版本功能冻结——防止"需求镀金"</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><strong>进度管理</strong><br><em>Schedule</em></td>
+  <td>何时完成？如何跟踪和控制进度？</td>
+  <td>2606/2609/2612三个版本的时间线管理，里程碑跟踪，进度偏差预警</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><strong>成本管理</strong><br><em>Cost</em></td>
+  <td>花多少钱？如何控制预算？</td>
+  <td>人力成本、外部采购、预算审批——国企预算管理的合规要求</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><strong>质量管理</strong><br><em>Quality</em></td>
+  <td>如何确保交付物满足质量标准？</td>
+  <td>自测→提测→测试→仿真→全网的五级质量链，代码评审，质量门禁</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><strong>资源管理</strong><br><em>Resource</em></td>
+  <td>需要什么资源？如何获取和管理？</td>
+  <td>6+部门协调、人员调配、外部依赖卡点——资源争夺是常态</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><strong>沟通管理</strong><br><em>Communication</em></td>
+  <td>谁需要什么信息？何时？如何传递？</td>
+  <td>向上汇报（周报/月报）、跨部门协调（邮件/会议）、团队内沟通（站会/看板）</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><strong>风险管理</strong><br><em>Risk</em></td>
+  <td>可能出什么问题？如何预防和应对？</td>
+  <td>待决策事项跟踪、依赖链风险识别、技术风险评估——风险登记册是核心工具</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><strong>采购管理</strong><br><em>Procurement</em></td>
+  <td>需要外部采购什么？如何管理供应商？</td>
+  <td>硬件采购、外部技术服务、合同管理——国企采购流程的合规要求</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><strong>干系人管理</strong><br><em>Stakeholder</em></td>
+  <td>如何识别和管理干系人的期望？</td>
+  <td>干系人分析矩阵、参与度评估、沟通策略——对不同干系人用不同策略</td>
+</tr>
+</table>
+
+<div class="success">
+<strong>实用建议：</strong>十大知识领域是一个检查清单（Checklist）。当你觉得项目出了问题但不确定是什么问题时，逐一检查10个领域，通常能快速定位薄弱环节。
+</div>
+
+<!-- ============================================================ -->
+<h2>5. FOCUS项目全景映射</h2>
+
+<p>下面这张表将PMBOK框架系统地映射到FOCUS二批次项目的实际场景，帮助你建立理论与实践的连接。右列"你的痛点"是根据常见项目问题总结的——对照检查，看看哪些是你的真实挑战。</p>
+
+<table>
+<tr>
+  <th style="width:15%">知识领域</th>
+  <th style="width:40%">FOCUS项目中的体现</th>
+  <th style="width:25%">常见痛点</th>
+  <th style="width:20%">PMBOK原则</th>
+</tr>
+<tr>
+  <td><strong>整合管理</strong></td>
+  <td>7个子系统的版本计划统筹、变更影响评估、跨团队协调决策</td>
+  <td>变更影响评估不充分，子系统间接口不一致</td>
+  <td>Systems Thinking, Leadership</td>
+</tr>
+<tr>
+  <td><strong>范围管理</strong></td>
+  <td>版本功能冻结、需求评审机制、变更控制流程</td>
+  <td>需求蔓延、"需求镀金"、功能冻结后仍加需求</td>
+  <td>Value, Tailoring</td>
+</tr>
+<tr>
+  <td><strong>进度管理</strong></td>
+  <td>2606→2609→2612三版本时间线、里程碑、关键路径</td>
+  <td><span style="color:#e53935;font-weight:600;">进度延期常态化</span>，计划乐观、执行偏差大</td>
+  <td>Adaptability, Risk</td>
+</tr>
+<tr>
+  <td><strong>成本管理</strong></td>
+  <td>人力成本、硬件采购、外部服务、预算审批</td>
+  <td>预算审批周期长，成本超支难追加</td>
+  <td>Stewardship</td>
+</tr>
+<tr>
+  <td><strong>质量管理</strong></td>
+  <td>自测→提测→测试→仿真→全网的五级质量链</td>
+  <td><span style="color:#e53935;font-weight:600;">自测不充分</span>，测试阶段大量返工，质量门禁形同虚设</td>
+  <td>Quality</td>
+</tr>
+<tr>
+  <td><strong>资源管理</strong></td>
+  <td>6+部门协调、人员调配、关键岗位依赖</td>
+  <td><span style="color:#e53935;font-weight:600;">外部依赖卡点</span>，关键人员被其他项目抢占</td>
+  <td>Team, Leadership</td>
+</tr>
+<tr>
+  <td><strong>沟通管理</strong></td>
+  <td>向上汇报（管理层）、横向协调（跨部门）、向下传达（团队）</td>
+  <td><span style="color:#e53935;font-weight:600;">争取资源难</span>，信息不对称，决策滞后</td>
+  <td>Stakeholders, Leadership</td>
+</tr>
+<tr>
+  <td><strong>风险管理</strong></td>
+  <td>待决策事项跟踪、依赖链风险、技术风险、人员风险</td>
+  <td><span style="color:#e53935;font-weight:600;">风险识别不足</span>，问题发生后才应对，缺乏前瞻性</td>
+  <td>Risk, Complexity</td>
+</tr>
+<tr>
+  <td><strong>采购管理</strong></td>
+  <td>硬件设备采购、外部技术服务外包、许可证管理</td>
+  <td>采购流程长、供应商交付延迟</td>
+  <td>Stewardship</td>
+</tr>
+<tr>
+  <td><strong>干系人管理</strong></td>
+  <td>深交所（监管）、香港结算（业务）、管理层（决策）、团队（执行）</td>
+  <td>干系人期望管理不足，变更响应被动</td>
+  <td>Stakeholders, Value</td>
+</tr>
+</table>
+
+<div class="danger">
+<strong>常见陷阱：只关注进度和质量，忽略其他领域</strong><br>
+很多技术出身的中层管理者只盯进度和质量，忽略沟通管理、干系人管理和风险管理。结果是：项目延期了才知道风险没识别，资源被抢了才知道没提前沟通。PMBOK的十大知识领域是系统化管理的检查清单——定期逐项审视，才能避免"救火式管理"。
+</div>
+
+<!-- ============================================================ -->
+<h2>6. 课后自检题</h2>
+
+<details class="quiz">
+<summary>题目1：PMBOK第七版与第六版的核心区别是什么？</summary>
+<div class="quiz-body">
+<p>A. 第七版增加了更多过程</p>
+<p>B. 第七版从"过程导向"转向"原则导向"</p>
+<p>C. 第七版删除了十大知识领域</p>
+<p>D. 第七版只适用于敏捷项目</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+第七版的核心变化是从过程导向（49个过程）转向原则导向（12条原则 + 8个绩效域）。十大知识领域在实践中仍被广泛使用，但不再是第七版的核心组织结构。第七版是方法论无关的（methodology-agnostic），适用于预测型、敏捷型和混合型项目。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目2：在FOCUS项目中，以下哪个绩效域与"2606/2609/2612三个版本的时间线管理"最直接相关？</summary>
+<div class="quiz-body">
+<p>A. 干系人绩效域（Stakeholder）</p>
+<p>B. 交付绩效域（Delivery）</p>
+<p>C. 规划绩效域（Planning）</p>
+<p>D. 度量绩效域（Measurement）</p>
+<div class="answer">
+<strong>答案：C</strong><br>
+版本时间线管理属于规划绩效域的核心关注范围——定义项目的时间线、里程碑和资源分配。交付绩效域关注的是确保交付物满足质量要求，度量绩效域关注的是跟踪和报告绩效数据。当然，三个绩效域是相互关联的，但时间线管理最直接对应的是规划。
+</div>
+</div>
+</details>
+
+<details class="quiz">
+<summary>题目3：作为FOCUS项目的副总监，你发现2609版本可能延期2周。根据PMBOK框架，你首先应该采取以下哪个行动？</summary>
+<div class="quiz-body">
+<p>A. 立即加班赶进度</p>
+<p>B. 按照十大知识领域逐一排查，定位问题根源</p>
+<p>C. 向管理层报告延期，等待指示</p>
+<p>D. 砍掉部分需求来保证进度</p>
+<div class="answer">
+<strong>答案：B</strong><br>
+PMBOK强调系统化思考（Systems Thinking）。进度延期可能有多种原因：范围蔓延（范围管理）、资源不足（资源管理）、风险未识别（风险管理）、质量问题返工（质量管理）等。首先用十大知识领域作为检查清单定位根源，然后才能对症下药。直接加班（A）或砍需求（D）是治标不治本，等指示（C）是放弃管理职责。
+</div>
+</div>
+</details>
+
+<!-- 底部导航 -->
+<nav class="bottom-nav">
+  <a class="disabled">&larr; 上一课</a>
+  <a href="index.html">课程索引</a>
+  <a href="0002-agile-kanban-hybrid.html">下一课 &rarr;</a>
+</nav>
+
+<div class="source-note">
+  知识来源：PMBOK第七版（PMI, 2021）<br>
+  FOCUS项目场景为教学示例，基于国企IT项目管理实践提炼
+</div>
+
+</div>
+</body>
+</html>

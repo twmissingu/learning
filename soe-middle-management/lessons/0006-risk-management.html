@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第六课：风险管理——识别、评估、应对、监控</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; background: #f5f5f5; }
+  h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; font-size: 1.6rem; }
+  h2 { color: #1e40af; margin-top: 36px; font-size: 1.3rem; }
+  h3 { color: #374151; margin-top: 24px; font-size: 1.1rem; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0 10px 24px; }
+  li { margin: 4px 0; }
+  .key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  .warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  .success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  .danger { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  .code-block { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9em; margin: 16px 0; }
+  .flow-diagram { background: #f8fafc; border: 2px solid #e5e7eb; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; font-family: monospace; line-height: 1.6; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+  th { background: #f8fafc; font-weight: 600; }
+  tr:nth-child(even) { background: #fafbfc; }
+  .quiz { background: #f0fdf4; border: 2px solid #22c55e; padding: 16px; border-radius: 8px; margin: 20px 0; }
+  .quiz summary { cursor: pointer; font-weight: 600; }
+  .quiz p { margin: 8px 0 0 0; }
+  nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  nav a { color: #2563eb; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .source { margin-top: 32px; padding-top: 12px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 0.85em; }
+  .risk-high { color: #dc2626; font-weight: 700; }
+  .risk-extreme { color: #7f1d1d; font-weight: 700; background: #fef2f2; }
+  .risk-medium { color: #d97706; font-weight: 600; }
+  .risk-low { color: #16a34a; }
+  .matrix-cell { text-align: center; font-weight: 600; }
+  .strategy-card { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .strategy-card strong { color: #1e40af; }
+</style>
+</head>
+<body>
+
+<h1>第六课：风险管理——识别、评估、应对、监控</h1>
+<p><strong>学习目标</strong>：掌握风险管理四步法（识别、评估、应对、监控），能用风险登记册管理项目风险，学会在国企环境下推动风险决策。</p>
+
+<!-- ==================== 1. 基础概念 ==================== -->
+<h2>1. 风险管理基础概念</h2>
+
+<h3>1.1 风险 vs 问题</h3>
+
+<div class="key-point">
+<strong>核心区分</strong>：风险（Risk）是<strong>可能发生</strong>的事；问题（Issue）是<strong>已经发生</strong>的事。风险管理是事前工作，问题管理是事后补救。
+</div>
+
+<table>
+<tr><th>维度</th><th>风险 Risk</th><th>问题 Issue</th></tr>
+<tr><td>时态</td><td>将来时——还没发生</td><td>过去/现在时——已经发生</td></tr>
+<tr><td>管理方式</td><td>预防为主，制定应对计划</td><td>解决为主，采取行动修复</td></tr>
+<tr><td>责任人</td><td>风险责任人（Risk Owner）</td><td>问题处理人（Issue Assignee）</td></tr>
+<tr><td>典型动作</td><td>识别、评估、制定预案</td><td>分析根因、执行修复、关闭</td></tr>
+</table>
+
+<h3>1.2 风险的两面性</h3>
+
+<p>风险不只是"坏事"。PMBOK定义风险是"不确定的事件或条件，一旦发生，会对项目目标产生正面或负面的影响"。</p>
+
+<table>
+<tr><th>类型</th><th>含义</th><th>FOCUS项目举例</th></tr>
+<tr><td>威胁（Threat）</td><td>负面风险——可能造成损失</td><td>版本延期导致整体计划推迟</td></tr>
+<tr><td>机会（Opportunity）</td><td>正面风险——可能带来收益</td><td>新架构提前成熟，加速后续批次</td></tr>
+</table>
+
+<div class="warning">
+<strong>注意</strong>：国企环境下，多数管理者只关注威胁，忽略机会。优秀的中层管理者应该同时识别两者——抓住机会同样是风险管理的职责。
+</div>
+
+<h3>1.3 风险管理四步法</h3>
+
+<div class="flow-diagram">
+<pre>
+┌─────────────────────────────────────────────────────────┐
+│                风险管理四步法                              │
+│                                                         │
+│   ① 识别          ② 评估          ③ 应对        ④ 监控   │
+│  Identify   →   Assess    →   Respond   →   Monitor     │
+│                                                         │
+│  "有什么风险？"  "多严重？"  "怎么办？"  "变化了吗？"      │
+│                                                         │
+│  输出：            输出：        输出：        输出：       │
+│  风险登记册       优先级排序    应对计划      风险周报      │
+│                                                         │
+│  ◄──────────── 持续循环，贯穿项目全生命周期 ──────────►   │
+└─────────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<!-- ==================== 2. 风险识别 ==================== -->
+<h2>2. 风险识别</h2>
+
+<h3>2.1 识别方法</h3>
+
+<table>
+<tr><th>方法</th><th>适用场景</th><th>操作要点</th></tr>
+<tr><td><strong>头脑风暴</strong></td><td>项目启动阶段</td><td>召集核心团队，不批判、只记录，先发散再收敛</td></tr>
+<tr><td><strong>检查清单</strong><br>（Checklist）</td><td>成熟项目类型</td><td>基于历史项目总结，逐项排查常见风险</td></tr>
+<tr><td><strong>SWOT分析</strong></td><td>战略层面</td><td>分析优势、劣势、机会、威胁，识别内外部风险</td></tr>
+<tr><td><strong>历史项目复盘</strong></td><td>同类型项目</td><td>翻看以往项目的问题清单，哪些问题本可以提前识别</td></tr>
+<tr><td><strong>专家访谈</strong></td><td>技术不确定性高</td><td>找有经验的人聊"你觉得哪里会出问题"</td></tr>
+</table>
+
+<h3>2.2 FOCUS项目风险识别——风险登记册</h3>
+
+<div class="key-point">
+<strong>风险登记册（Risk Register）</strong>是风险管理的核心工具。它不是填完就放抽屉的文档——它要活的，每周更新，每次站会都过一遍。
+</div>
+
+<table>
+<tr><th>风险ID</th><th>风险描述</th><th>类别</th><th>影响</th></tr>
+<tr><td>R01</td><td>2606版本延期导致并行跟账推迟</td><td>进度</td><td class="risk-high">高</td></tr>
+<tr><td>R02</td><td>跨部门配合不及时（系统运行部资源紧张）</td><td>资源</td><td class="risk-high">高</td></tr>
+<tr><td>R03</td><td>需求变更（领导加需求）</td><td>范围</td><td class="risk-medium">中</td></tr>
+<tr><td>R04</td><td>关键人员离职</td><td>资源</td><td class="risk-high">高</td></tr>
+<tr><td>R05</td><td>技术方案不成熟（新架构风险）</td><td>技术</td><td class="risk-medium">中</td></tr>
+<tr><td>R06</td><td>外部依赖（交易所接口变更）</td><td>外部</td><td class="risk-medium">中</td></tr>
+<tr><td>R07</td><td>待决策事项未及时决策</td><td>决策</td><td class="risk-high">高</td></tr>
+</table>
+
+<div class="warning">
+<strong>识别盲区提醒</strong>：最常见的风险不是技术风险，而是<strong>人的风险</strong>和<strong>决策的风险</strong>。FOCUS项目中R02（跨部门配合）和R07（决策延迟）的威胁程度往往超过技术风险。
+</div>
+
+<!-- ==================== 3. 风险评估 ==================== -->
+<h2>3. 风险评估</h2>
+
+<h3>3.1 定性分析：概率-影响矩阵（Probability-Impact Matrix）</h3>
+
+<p>把每个风险按"发生概率"和"发生后的影响"两个维度打分，确定优先级。</p>
+
+<table>
+<tr><th>概率 \ 影响</th><th>低</th><th>中</th><th>高</th></tr>
+<tr><td><strong>高</strong></td><td class="matrix-cell risk-medium">中</td><td class="matrix-cell risk-high">高</td><td class="matrix-cell risk-extreme">极高</td></tr>
+<tr><td><strong>中</strong></td><td class="matrix-cell risk-low">低</td><td class="matrix-cell risk-medium">中</td><td class="matrix-cell risk-high">高</td></tr>
+<tr><td><strong>低</strong></td><td class="matrix-cell risk-low">低</td><td class="matrix-cell risk-low">低</td><td class="matrix-cell risk-medium">中</td></tr>
+</table>
+
+<h3>3.2 FOCUS项目风险评估</h3>
+
+<table>
+<tr><th>风险</th><th>概率</th><th>影响</th><th>等级</th></tr>
+<tr><td>R01 进度延期</td><td>高</td><td>高</td><td class="risk-extreme">极高</td></tr>
+<tr><td>R02 跨部门配合</td><td>高</td><td>高</td><td class="risk-extreme">极高</td></tr>
+<tr><td>R05 技术方案</td><td>中</td><td>高</td><td class="risk-high">高</td></tr>
+<tr><td>R07 决策延迟</td><td>高</td><td>中</td><td class="risk-high">高</td></tr>
+</table>
+
+<div class="key-point">
+<strong>评估的核心输出</strong>：不是精确数字，而是<strong>优先级排序</strong>。资源有限，你只能重点关注3-5个高风险项。极高风险必须有应对计划，高风险至少要有预案。
+</div>
+
+<h3>3.3 定量分析（可选）</h3>
+
+<p>当项目规模大、不确定性高时，可以用定量方法辅助决策：</p>
+
+<table>
+<tr><th>方法</th><th>说明</th><th>适用场景</th></tr>
+<tr><td><strong>蒙特卡洛模拟</strong><br>Monte Carlo Simulation</td><td>通过大量随机模拟，计算项目完成时间的概率分布</td><td>进度估算不确定性大时</td></tr>
+<tr><td><strong>决策树分析</strong><br>Decision Tree</td><td>画出决策分支，计算各方案的期望值（EMV）</td><td>需要在多个方案间做选择时</td></tr>
+</table>
+
+<div class="warning">
+<strong>实践建议</strong>：对FOCUS项目这种规模的项目，定性分析已经够用。定量分析在大型基建项目或投资决策中更有价值。不要为了"精确"而过度投入——风险管理的目标是<strong>做对决策</strong>，不是<strong>算对数字</strong>。
+</div>
+
+<!-- ==================== 4. 风险应对 ==================== -->
+<h2>4. 风险应对策略</h2>
+
+<h3>4.1 四种基本策略</h3>
+
+<div class="strategy-card">
+<strong>规避（Avoid）</strong>——改变计划，从根本上消除风险<br>
+适用条件：风险影响极大，且可以通过改变方案来规避<br>
+FOCUS案例：原计划引入全新架构，评估后发现技术成熟度不够，改为在现有架构上优化，规避技术风险
+</div>
+
+<div class="strategy-card">
+<strong>转移（Transfer）</strong>——把风险的后果转嫁给第三方<br>
+适用条件：风险可以用钱解决，或有专业第三方能更好应对<br>
+FOCUS案例：购买项目保险、将非核心模块外包给有经验的供应商<br>
+注意：转移不等于消失，你仍然需要管理转移过程本身的风险
+</div>
+
+<div class="strategy-card">
+<strong>减轻（Mitigate）</strong>——降低风险发生的概率或影响<br>
+适用条件：大多数风险的首选策略<br>
+FOCUS案例：增加时间buffer、提前协调资源、建立联合工作组
+</div>
+
+<div class="strategy-card">
+<strong>接受（Accept）</strong>——主动接受风险，不采取预防措施<br>
+适用条件：风险影响小，或应对成本高于风险本身<br>
+分为两种：<br>
+- <strong>主动接受</strong>：预留应急预算或时间<br>
+- <strong>被动接受</strong>：不采取任何措施，等风险发生再处理
+</div>
+
+<h3>4.2 FOCUS项目具体应对方案</h3>
+
+<table>
+<tr><th>风险</th><th>应对策略</th><th>具体措施</th></tr>
+<tr>
+  <td>R01 进度延期</td>
+  <td>减轻</td>
+  <td>
+    <ul>
+      <li>前紧后松：前期加压，为后期留buffer</li>
+      <li>关键路径优先：集中资源攻克关键路径任务</li>
+      <li>每日站会：及时暴露进度偏差</li>
+    </ul>
+  </td>
+</tr>
+<tr>
+  <td>R02 跨部门配合</td>
+  <td>减轻</td>
+  <td>
+    <ul>
+      <li>提前协调：在需求阶段就锁定各方资源</li>
+      <li>建立联合工作组：跨部门人员定期开会</li>
+      <li>领导出面：必要时请上级协调资源冲突</li>
+    </ul>
+  </td>
+</tr>
+<tr>
+  <td>R05 技术方案</td>
+  <td>规避</td>
+  <td>
+    <ul>
+      <li>充分技术预研：在正式开发前做POC验证</li>
+      <li>原型验证：用最小成本验证核心技术点</li>
+      <li>准备Plan B：核心模块保留旧方案作为兜底</li>
+    </ul>
+  </td>
+</tr>
+<tr>
+  <td>R07 决策延迟</td>
+  <td>减轻</td>
+  <td>
+    <ul>
+      <li>给领导选择题：不问"怎么办"，问"选A还是B"</li>
+      <li>设置决策deadline：明确告知"如果X日前不决策，将影响Y"</li>
+      <li>书面记录：决策过程留痕，避免事后追责</li>
+    </ul>
+  </td>
+</tr>
+</table>
+
+<div class="success">
+<strong>应对策略选择原则</strong>：能规避的优先规避（改方案），不能规避的尽量减轻（加buffer），减轻不了的考虑转移（外包/保险），实在不行就主动接受（预留应急资源）。
+</div>
+
+<!-- ==================== 5. 风险监控 ==================== -->
+<h2>5. 风险监控</h2>
+
+<p>风险管理不是一次性工作。识别和评估只是起点，真正的价值在于<strong>持续监控</strong>。</p>
+
+<h3>5.1 风险监控机制</h3>
+
+<table>
+<tr><th>机制</th><th>频率</th><th>内容</th><th>责任人</th></tr>
+<tr><td><strong>风险周报</strong></td><td>每周</td><td>更新风险状态：新增、关闭、等级变化</td><td>PM</td></tr>
+<tr><td><strong>风险预警</strong></td><td>实时</td><td>风险升级机制：从"可能"变成"正在发生"</td><td>风险责任人</td></tr>
+<tr><td><strong>风险复盘</strong></td><td>双周/月</td><td>回顾应对措施的效果，调整策略</td><td>PM + 核心团队</td></tr>
+<tr><td><strong>新风险识别</strong></td><td>持续</td><td>每次站会、评审会都问"有没有新风险"</td><td>全体成员</td></tr>
+</table>
+
+<h3>5.2 风险状态跟踪</h3>
+
+<p>每个风险的状态应该是动态的：</p>
+
+<div class="flow-diagram">
+<pre>
+已识别 → 应对中 → 已缓解 → 已关闭
+  │         │         │
+  │         │         └── 风险等级降至可接受范围
+  │         └── 正在执行应对措施
+  └── 已进入登记册，待制定应对计划
+
+  特殊状态：
+  已触发 → 转为问题管理（Issue Management）
+</pre>
+</div>
+
+<div class="key-point">
+<strong>风险变问题</strong>：当风险从"可能发生"变成"已经发生"，它就不再是风险，而是问题。此时需要从风险登记册转移到问题登记册，启动问题管理流程。
+</div>
+
+<h3>5.3 FOCUS项目风险监控实践</h3>
+
+<ul>
+  <li><strong>周一风险评审</strong>：每周一站会前15分钟，过一遍风险登记册，更新状态</li>
+  <li><strong>即时预警</strong>：发现风险升级迹象，当天就通知相关方，不等周报</li>
+  <li><strong>决策跟踪</strong>：R07（决策延迟）单独跟踪，每次汇报时更新决策进展</li>
+  <li><strong>新风险入口</strong>：任何人发现新风险，随时填入登记册，下次评审时评估</li>
+</ul>
+
+<!-- ==================== 6. 问题管理 ==================== -->
+<h2>6. 问题管理（Issue Management）</h2>
+
+<h3>6.1 问题 vs 风险的区别</h3>
+
+<table>
+<tr><th>维度</th><th>风险 Risk</th><th>问题 Issue</th></tr>
+<tr><td>状态</td><td>尚未发生</td><td>已经发生</td></tr>
+<tr><td>目标</td><td>预防——不让它发生</td><td>解决——处理后果</td></tr>
+<tr><td>时间压力</td><td>中——有时间制定计划</td><td>高——需要立即行动</td></tr>
+<tr><td>典型例子</td><td>"2606版本可能延期"</td><td>"2606版本已经延期两周"</td></tr>
+</table>
+
+<h3>6.2 问题登记和跟踪</h3>
+
+<p>问题登记册（Issue Log）的格式：</p>
+
+<table>
+<tr><th>问题ID</th><th>问题描述</th><th>严重程度</th><th>责任人</th><th>目标关闭日期</th><th>状态</th></tr>
+<tr><td>I01</td><td>系统运行部无法按期提供测试环境</td><td>高</td><td>张三</td><td>6月20日</td><td>处理中</td></tr>
+<tr><td>I02</td><td>UAP全量账户方案待确认</td><td>高</td><td>李四</td><td>6月18日</td><td>升级中</td></tr>
+</table>
+
+<h3>6.3 问题升级机制</h3>
+
+<div class="flow-diagram">
+<pre>
+┌────────────────────────────────────────────────────────────┐
+│                    问题升级机制                               │
+│                                                            │
+│  Level 1: 项目组内解决                                      │
+│  ├── 责任人自行处理                                         │
+│  └── 时限：3个工作日内                                      │
+│                                                            │
+│  Level 2: PM介入协调                                        │
+│  ├── PM组织跨组协调会                                       │
+│  └── 时限：5个工作日内                                      │
+│                                                            │
+│  Level 3: 上级领导介入                                      │
+│  ├── PM汇报给分管领导，请求决策                              │
+│  └── 时限：领导决策周期内                                    │
+│                                                            │
+│  Level 4: 党委会/总经理办公会                                │
+│  └── 重大事项上会决策                                       │
+└────────────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<h3>6.4 问题关闭标准</h3>
+
+<ul>
+  <li>问题的直接影响已经消除</li>
+  <li>根本原因已经分析清楚（至少做了5 Why分析）</li>
+  <li>防止复发的措施已经到位</li>
+  <li>相关方确认关闭</li>
+</ul>
+
+<div class="danger">
+<strong>国企常见坑</strong>：问题"表面上关闭"但根因没解决，过几周又冒出来。每次关闭问题时问一句："下次还会发生吗？"如果答案是"可能"，说明根因没解决。
+</div>
+
+<!-- ==================== 7. 课后自检题 ==================== -->
+<h2>7. 课后自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>Q1: 项目周会上，开发组长说"这个接口可能会有问题"。这属于风险还是问题？应该怎么处理？</summary>
+<p>这是<strong>风险</strong>——"可能会有"说明还没发生。应该：(1) 记入风险登记册；(2) 评估概率和影响；(3) 指定风险责任人；(4) 制定应对计划（比如提前做接口联调验证）。</p>
+</details>
+</div>
+
+<div class="quiz">
+<details>
+<summary>Q2: FOCUS项目中，R02（跨部门配合不及时）概率高、影响高，为什么选择"减轻"而不是"规避"？</summary>
+<p>因为跨部门配合是<strong>项目必需的</strong>——你不能通过改变方案来"规避"和其他部门合作。规避策略适用于可以通过改变计划消除的风险，但协作型风险无法消除，只能通过提前协调、建立机制来<strong>减轻</strong>其发生的概率和影响。</p>
+</details>
+</div>
+
+<div class="quiz">
+<details>
+<summary>Q3: 领导突然要求在FOCUS项目中增加一个新功能，这算风险还是问题？怎么应对？</summary>
+<p>如果领导还没正式提出，只是有风声——这是<strong>风险</strong>（R03 需求变更），应该提前准备应对方案。如果领导已经正式提出——这是<strong>问题</strong>，需要评估影响范围，走变更控制流程（Change Control），向领导说明增加需求对进度、资源的影响，给出选择题："加功能需要延期两周"或"加功能需要增加两个人"。</p>
+</details>
+</div>
+
+<div class="quiz">
+<details>
+<summary>Q4: 风险登记册应该由谁维护？更新频率是什么？</summary>
+<p><strong>PM负责维护</strong>，但风险信息来自全体项目成员。更新频率：(1) 常规更新：每周一次，结合周会/站会；(2) 即时更新：发现新风险或现有风险状态变化时立即更新。关键原则：风险登记册必须是"活的"文档，填完放抽屉等于没做。</p>
+</details>
+</div>
+
+<div class="quiz">
+<details>
+<summary>Q5: FOCUS项目待决策事项（切换策略、UAP全量账户、未托管红利等）迟迟无法决策，作为PM应该怎么办？</summary>
+<p>这是R07（决策延迟）的典型场景。应对措施：(1) <strong>给选择题</strong>：不问"怎么办"，而是准备好A/B方案，列出各方案的利弊和影响；(2) <strong>设置deadline</strong>：明确告知"如果X日前不决策，将影响Y节点"；(3) <strong>书面记录</strong>：每次汇报都记录"待决策事项+影响"，留痕保护自己；(4) <strong>升级</strong>：如果关键路径受阻，及时向上级汇报，请求决策支持。</p>
+</details>
+</div>
+
+<!-- ==================== 导航 ==================== -->
+<nav>
+  <a href="0005-quality-gate.html">上一课：质量门禁机制</a>
+  <a href="index.html">课程索引</a>
+  <a href="0007-estimation-management.html">下一课：估时管理</a>
+</nav>
+
+<div class="source">
+  <strong>知识来源</strong>：PMBOK第七版（风险管理）、《项目风险管理》（Chris Chapman）、国企项目管理实践
+</div>
+
+</body>
+</html>

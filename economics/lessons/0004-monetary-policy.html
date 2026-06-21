@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第四课：货币政策——央行如何调控经济</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .tool-box { background: white; border: 2px solid #3498db; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
+  .tool-box h4 { color: #2980b9; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第四课：货币政策</h1>
+<p class="subtitle">央行如何调控经济 ｜ 学习时间：约40分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+理解央行有哪些"工具"可以调控经济，这些工具如何影响利率、汇率、股市、债市，以及如何预判央行的下一步动作。
+</div>
+
+<h2>一、央行是谁，它想干什么</h2>
+
+<div class="card-grid">
+<div class="card">
+<h4>中国人民银行（PBOC）</h4>
+<ul>
+<li>目标：保持物价稳定、促进经济增长</li>
+<li>特色：接受国务院领导，政策独立性较弱</li>
+<li>常用工具：MLF、LPR、存款准备金率</li>
+</ul>
+</div>
+<div class="card">
+<h4>美联储（Fed）</h4>
+<ul>
+<li>目标：充分就业+物价稳定（双重使命）</li>
+<li>特色：独立于政府，政策自主性强</li>
+<li>常用工具：联邦基金利率、QE/QT</li>
+</ul>
+</div>
+</div>
+
+<div class="story">
+央行就像经济体的"驾驶员"。经济过热（通胀高）→ 踩刹车（加息）；经济太冷（衰退）→ 踩油门（降息）。驾驶员的目标是让经济平稳行驶，不要飙车也不要熄火。
+</div>
+
+<h2>二、货币政策三大工具</h2>
+
+<h3>工具一：利率</h3>
+
+<div class="tool-box">
+<h4>利率工具</h4>
+<p><strong>原理：</strong>央行调整基准利率，影响整个金融体系的借贷成本。</p>
+<p><strong>降息：</strong>借钱更便宜 → 企业投资↑ + 消费↑ → 经济升温</p>
+<p><strong>加息：</strong>借钱更贵 → 企业投资↓ + 消费↓ → 经济降温</p>
+</div>
+
+<div class="flow-diagram">
+      央行降息（如LPR从4.2%降到3.8%）
+                    ↓
+        ┌───────────┼───────────┐
+        ↓           ↓           ↓
+    房贷利率↓    企业贷款↓    理财收益↓
+        ↓           ↓           ↓
+    买房更划算    扩张成本低    钱流向股市
+        ↓           ↓           ↓
+        └───────────┼───────────┘
+                    ↓
+              经济升温
+</div>
+
+<div class="invest-link">
+<strong>利率变化对资产的影响：</strong><br>
+- 降息：利好股市（资金流入）、利好债券（价格上涨）、利好房产（房贷便宜）<br>
+- 加息：利空股市（资金流出）、利空债券（价格下跌）、利空房产（房贷贵）
+</div>
+
+<h3>工具二：存款准备金率</h3>
+
+<div class="tool-box">
+<h4>存款准备金率（RRR）</h4>
+<p><strong>原理：</strong>银行必须把一定比例的钱存到央行，不能放贷。降低这个比例 → 银行可放贷的钱更多 → 市场流动性增加。</p>
+<p><strong>降准：</strong>释放流动性 → 银行有钱可贷 → 利好经济</p>
+<p><strong>升准：</strong>回收流动性 → 银行钱变少 → 抑制过热</p>
+</div>
+
+<div class="story">
+银行像一个水池，存款是进水，贷款是出水。存款准备金率就是"水池底部必须保留的水量"。降准 = 把底部的水放出来 = 池子里能流动的水更多了。
+</div>
+
+<div class="invest-link">
+降准通常被视为"宽松信号"，对股市短期利好。但降准不等于降息——降准释放的是流动性，降息降低的是资金成本。两者配合效果更好。
+</div>
+
+<h3>工具三：公开市场操作</h3>
+
+<div class="tool-box">
+<h4>公开市场操作（OMO）</h4>
+<p><strong>原理：</strong>央行在市场上买卖债券，调节短期流动性。</p>
+<p><strong>买入债券：</strong>央行把钱给市场 → 流动性增加（放水）</p>
+<p><strong>卖出债券：</strong>央行从市场收钱 → 流动性减少（收水）</p>
+</div>
+
+<div class="key-point">
+<strong>中国的特殊工具</strong>
+<ul>
+<li><strong>MLF（中期借贷便利）：</strong>央行借钱给银行，期限1年，利率是LPR的锚</li>
+<li><strong>SLF（常备借贷便利）：</strong>银行紧急借钱的"贴现窗口"</li>
+<li><strong>逆回购：</strong>短期借钱（7天、14天），调节日常流动性</li>
+</ul>
+</div>
+
+<h2>三、美联储的"核武器"：QE和QT</h2>
+
+<div class="card-grid">
+<div class="card">
+<h4>QE（量化宽松）</h4>
+<p>美联储直接印钱买国债和MBS（抵押贷款支持证券）。</p>
+<p><strong>效果：</strong>长期利率下降 + 市场流动性大增</p>
+<p><strong>场景：</strong>利率降到0还不够，需要更多刺激</p>
+</div>
+<div class="card">
+<h4>QT（量化紧缩）</h4>
+<p>美联储减少持有的债券，让债券到期不续作。</p>
+<p><strong>效果：</strong>长期利率上升 + 市场流动性减少</p>
+<p><strong>场景：</strong>经济过热，需要收紧流动性</p>
+</div>
+</div>
+
+<div class="case-study">
+<h4>案例：2020年美联储"无限QE"</h4>
+<div class="timeline">
+<p><strong>2020年3月：</strong>疫情冲击，美股四次熔断</p>
+<p><strong>美联储行动：</strong>两周内降息至0 + 启动"无上限"QE</p>
+<p><strong>结果：</strong>美联储资产负债表从4万亿膨胀到9万亿美元</p>
+<p><strong>影响：</strong>美股V型反转，纳斯达克从6600点涨到16000点</p>
+</div>
+</div>
+
+<div class="warning">
+<strong>QE的副作用</strong>
+<ul>
+<li><strong>资产泡沫：</strong>钱太多，推高股市、房市估值</li>
+<li><strong>贫富分化：</strong>富人持有资产受益，穷人靠工资没受益</li>
+<li><strong>通胀风险：</strong>钱多了但商品没多 → 物价上涨</li>
+</ul>
+<p>2022年全球通胀，部分原因就是2020年的QE"放水太多"。</p>
+</div>
+
+<h2>四、如何预判央行动作</h2>
+
+<h3>关注这些信号</h3>
+
+<table>
+<tr><th>信号</th><th>含义</th><th>可能的动作</th></tr>
+<tr><td>CPI持续高于目标</td><td>通胀压力大</td><td>可能加息</td></tr>
+<tr><td>GDP增速大幅下滑</td><td>经济衰退</td><td>可能降息</td></tr>
+<tr><td>PMI连续低于50</td><td>制造业收缩</td><td>可能降准降息</td></tr>
+<tr><td>社融持续低迷</td><td>信贷需求不足</td><td>可能降息刺激</td></tr>
+<tr><td>汇率大幅贬值</td><td>资本外流压力</td><td>可能加息稳汇率</td></tr>
+</table>
+
+<div class="invest-link">
+<strong>实战技巧：关注央行表态</strong><br><br>
+- "稳健的货币政策要灵活适度" → 中性偏松<br>
+- "保持流动性合理充裕" → 偏宽松<br>
+- "管好货币总闸门" → 偏紧<br>
+- "防范通胀风险" → 可能收紧<br><br>
+措辞的微妙变化，往往预示政策转向。
+</div>
+
+<h2>五、中美货币政策的联动</h2>
+
+<div class="flow-diagram">
+        美联储加息
+              ↓
+        美元升值
+              ↓
+    ┌─────────┼─────────┐
+    ↓                   ↓
+资本流向美国        人民币贬值压力
+    ↓                   ↓
+新兴市场资金外流    中国央行两难：
+    ↓               - 跟着加息？经济受不了
+新兴市场股市承压    - 不加息？汇率撑不住
+</div>
+
+<div class="case-study">
+<h4>案例：2022年中美政策分化</h4>
+<div class="timeline">
+<p><strong>美国：</strong>通胀高企，美联储激进加息（0→5.5%）</p>
+<p><strong>中国：</strong>经济低迷，央行降息刺激</p>
+<p><strong>结果：</strong>中美利差倒挂（中国利率低于美国），人民币贬值（6.3→7.3），A股承压</p>
+<p><strong>教训：</strong>中国货币政策不能完全独立于美联储</p>
+</div>
+</div>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li>央行有三大工具：利率、准备金率、公开市场操作</li>
+<li>降息降准 = 宽松 = 利好股市；加息升准 = 紧缩 = 利空股市</li>
+<li>QE是"核武器"，效果强但副作用大</li>
+<li>预判央行动作要看CPI、GDP、PMI、社融等数据 + 表态措辞</li>
+<li>中美货币政策相互影响，不能孤立看</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. 央行降息和降准有什么区别？</summary>
+<div class="answer">
+<p><strong>降息</strong>降低的是资金成本（借钱更便宜），直接影响贷款利率。<br>
+<strong>降准</strong>释放的是流动性（银行可贷的钱更多），但不改变借贷成本。<br>
+两者常常配合使用，效果更好。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 为什么美联储QE会导致全球资产价格上涨？</summary>
+<div class="answer">
+<p>美联储印钱买债券 → 美国市场流动性大增 → 资金寻找更高回报 → 流向全球股市、房市、大宗商品。美元是全球储备货币，美联储"放水"影响的是全世界。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 如果中国CPI上升到4%，你认为央行会怎么反应？</summary>
+<div class="answer">
+<p>中国央行的通胀目标通常是3%左右。CPI到4%意味着通胀压力较大，央行可能会：<br>
+- 减少降息降准的操作<br>
+- 通过公开市场操作回收流动性<br>
+- 措辞从"合理充裕"转向"管好总闸门"<br>
+但如果经济同时很差，央行会陷入两难。</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0003-economic-cycle.html">← 上一课</a>
+<a href="0005-fiscal-policy.html">下一课：财政政策 →</a>
+</div>
+
+<div class="source">
+知识来源：中国人民银行官网、美联储官网、《货币金融学》米什金
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一课：经济学核心概念——供需、价格、GDP、CPI、通胀、利率</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger {
+    border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0;
+  }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .highlight { background: #fff3cd; padding: 0.1rem 0.3rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第一课：经济学核心概念</h1>
+<p class="subtitle">供需 · 价格 · GDP · CPI · 通胀 · 利率 ｜ 学习时间：约35分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+学完这节课，你将能看懂财经新闻中60%以上的专业术语，并理解它们和投资的关系。
+</div>
+
+<h2>一、供需：一切价格的底层逻辑</h2>
+
+<p>经济学的核心问题只有一个：<strong>东西为什么值这个价？</strong></p>
+
+<p>答案藏在供需关系里。</p>
+
+<div class="card-grid">
+<div class="card">
+<h4>供给（Supply）</h4>
+<p>市场上有多少东西在卖。供给量取决于生产成本、技术、政策等。</p>
+<p><strong>直觉：</strong>苹果大丰收 → 供给多 → 价格跌</p>
+</div>
+<div class="card">
+<h4>需求（Demand）</h4>
+<p>有多少人想买。需求量取决于收入、偏好、替代品价格等。</p>
+<p><strong>直觉：</strong>夏天来了 → 想买空调的人多 → 需求涨 → 价格涨</p>
+</div>
+</div>
+
+<div class="story">
+想象一个小镇的西瓜市场。夏天，人人都想吃西瓜（需求高），但瓜农的产量有限（供给低）→ 瓜价上涨。冬天，没人想吃瓜（需求低），但冷库里还堆着很多（供给高）→ 瓜价下跌。<strong>价格就是供需的"裁判"</strong>，它自动调节谁买得到、谁卖得掉。
+</div>
+
+<div class="flow-diagram">
+        需求增加           供给不变
+            ↓                ↓
+        买的人多了，东西不够分
+                  ↓
+            价格上涨
+                  ↓
+        价格涨到一定程度，部分人不买了
+                  ↓
+           达成新平衡
+</div>
+
+<div class="invest-link">
+房价为什么涨？核心就是"想买的人多，能盖的房子少"。为什么有些城市房价跌？人口流出（需求减少）+ 新房大量供应（供给增加）。理解供需，你就抓住了资产定价的第一把钥匙。
+</div>
+
+<h2>二、价格：供需的信号灯</h2>
+
+<p>价格不是"商家定的数字"，它是<strong>供需关系的结果</strong>。</p>
+
+<div class="key-point">
+<strong>核心公式</strong>
+供不应求 → 价格涨 → 刺激生产、抑制需求 → 供需平衡<br>
+供过于求 → 价格跌 → 抑制生产、刺激需求 → 供需平衡
+</div>
+
+<p>这个自动调节机制叫做<strong>"看不见的手"</strong>（亚当·斯密提出）。政府有时候会干预这个过程（比如限价、补贴），这会在第二阶段讲到。</p>
+
+<h3>案例：2020年口罩价格</h3>
+
+<div class="case-study">
+<h4>疫情初期的口罩市场</h4>
+<div class="timeline">
+<p><strong>2020年1月：</strong>疫情爆发，人人想买口罩（需求暴增），工厂产能有限（供给不足）→ 口罩价格从1元涨到5元甚至10元</p>
+<p><strong>2020年3-4月：</strong>大量工厂转产口罩（供给暴增），疫情得到控制后需求回落 → 价格暴跌，甚至低于疫情前</p>
+</div>
+<p>这就是供需力量在真实世界中的演示。价格是信号——它告诉生产者"快来生产"，也告诉消费者"省着点用"。</p>
+</div>
+
+<h2>三、GDP：一个国家的"总收入"</h2>
+
+<div class="key-point">
+<strong>GDP（国内生产总值）</strong>
+一个国家在一定时期内生产的所有最终商品和服务的市场价值总和。
+</div>
+
+<p>通俗理解：<strong>GDP就是一个国家一年赚了多少钱</strong>。</p>
+
+<div class="warning">
+<strong>重要区分</strong>
+GDP是"流量"概念（一年赚了多少），不是"存量"概念（家里有多少积蓄）。一个人年薪50万，不代表他存款50万。国家也一样。
+</div>
+
+<h3>GDP的三种算法（了解即可）</h3>
+
+<table>
+<tr><th>方法</th><th>逻辑</th><th>通俗比喻</th></tr>
+<tr><td>生产法</td><td>各行业增加值之和</td><td>所有企业一共"创造"了多少价值</td></tr>
+<tr><td>支出法</td><td>消费+投资+政府支出+净出口</td><td>钱花在了哪些地方</td></tr>
+<tr><td>收入法</td><td>工资+利润+利息+租金</td><td>钱被谁赚走了</td></tr>
+</table>
+
+<div class="invest-link">
+GDP增速是判断经济好坏最常用的指标。中国GDP增速从10%降到5%，意味着经济在"减速"。投资者会据此调整预期——增速放缓时，央行可能降息刺激经济，这对股市和债市都有影响。具体怎么影响，第二阶段会深入讲。
+</div>
+
+<h2>四、CPI：你感受到的物价</h2>
+
+<div class="key-point">
+<strong>CPI（消费者物价指数）</strong>
+衡量一篮子商品和服务价格变化的指标。简单说，就是"老百姓日常消费的物价涨了多少"。
+</div>
+
+<p>CPI的一篮子包括：食品、住房、交通、医疗、教育等。各国权重不同，中国食品权重较高（约30%），美国住房权重较高（约35%）。</p>
+
+<div class="story">
+你去超市买菜，发现猪肉从20块涨到25块，蔬菜也贵了，但手机反而便宜了。CPI就是把所有这些价格变化加权平均后得出的一个数字。如果CPI同比上涨3%，意思是"和去年比，整体物价涨了3%"。
+</div>
+
+<div class="warning">
+<strong>为什么CPI和你的感受不一样？</strong>
+官方CPI是"一篮子"平均值。如果你主要花钱在猪肉和房租上，而这些涨幅远超平均，你的感受就是"物价飞涨"，但CPI可能只显示3%。这是统计方法的问题，不代表数据造假。
+</div>
+
+<div class="invest-link">
+CPI是央行决定是否加息的关键依据。CPI太高（通胀），央行可能加息抑制；CPI太低（通缩风险），央行可能降息刺激。加息降息直接影响你的房贷、理财收益、股市估值。
+</div>
+
+<h2>五、通胀与通缩：物价的两种病</h2>
+
+<div class="card-grid">
+<div class="card">
+<h4>通胀（Inflation）</h4>
+<p>物价持续上涨，钱越来越不值钱。</p>
+<p><strong>例子：</strong>1988年的1万元能买一套房，2024年的1万元只够买一平米。</p>
+<p><strong>温和通胀（2-3%）是正常的</strong>，恶性通胀（>50%）是灾难。</p>
+</div>
+<div class="card">
+<h4>通缩（Deflation）</h4>
+<p>物价持续下跌，钱越来越值钱。</p>
+<p><strong>听起来不错？</strong>但如果大家都等着更便宜再买，企业卖不出东西 → 裁员 → 收入下降 → 更不买 → 恶性循环。</p>
+<p><strong>通缩比通胀更可怕。</strong></p>
+</div>
+</div>
+
+<div class="case-study">
+<h4>案例：日本"失去的三十年"</h4>
+<div class="timeline">
+<p><strong>1990年代：</strong>日本泡沫破裂，物价持续下跌，经济陷入通缩</p>
+<p><strong>结果：</strong>人们不消费（等更便宜），企业不投资（没有需求），工资不涨，经济停滞长达30年</p>
+<p><strong>教训：</strong>适度通胀是经济的"润滑剂"，通缩是经济的"刹车"</p>
+</div>
+</div>
+
+<div class="invest-link">
+通胀环境下：现金贬值，实物资产（房产、黄金）保值能力更强。<br>
+通缩环境下：现金为王，持有现金反而更值钱，但经济衰退会拖累股市。<br>
+判断当前是通胀还是通缩，是资产配置的第一步。
+</div>
+
+<h2>六、利率：资金的价格</h2>
+
+<div class="key-point">
+<strong>利率</strong>
+借钱的成本。你把钱存银行，银行付你利息（存款利率）；你向银行借钱，你付银行利息（贷款利率）。
+</div>
+
+<p>利率本质上是<strong>"时间的价格"</strong>——今天借100万，一年后还105万，那5万就是你为"提前使用这笔钱"付出的代价。</p>
+
+<h3>利率由谁决定？</h3>
+
+<div class="flow-diagram">
+      央行（中国人民银行 / 美联储）
+                  ↓
+         设定基准利率
+                  ↓
+    ┌─────────────┼─────────────┐
+    ↓             ↓             ↓
+  银行存款      银行贷款      债券收益率
+  利率下调      利率下调        下调
+    ↓             ↓             ↓
+ 存钱不划算    借钱更便宜    债券吸引力下降
+    ↓             ↓             ↓
+ 钱流向市场    企业愿意投资    资金流向股市
+</div>
+
+<div class="invest-link">
+利率是所有资产定价的"锚"。<br><br>
+<strong>利率下降</strong> → 借钱便宜 → 企业扩张 → 股市利好；同时债券收益率下降 → 资金寻找更高回报 → 流向股市<br><br>
+<strong>利率上升</strong> → 借钱贵 → 企业收缩 → 股市承压；同时债券收益率上升 → 资金回流银行 → 股市利空<br><br>
+这就是为什么每次美联储或央行开会，全世界投资者都盯着看。
+</div>
+
+<div class="case-study">
+<h4>案例：2022年美联储激进加息</h4>
+<div class="timeline">
+<p><strong>背景：</strong>美国CPI飙升到9.1%（40年最高），通胀严重</p>
+<p><strong>行动：</strong>美联储从2022年3月开始，连续加息，利率从0.25%升到5.5%</p>
+<p><strong>结果：</strong>美股纳斯达克指数跌超30%，科技股暴跌，全球股市承压</p>
+<p><strong>逻辑：</strong>利率飙升 → 资金回流银行 → 股市被"抽水" → 估值下跌</p>
+</div>
+</div>
+
+<h2>总结：六个概念的关系网</h2>
+
+<div class="flow-diagram">
+                    供需
+                     ↓
+                   价格
+                ↙       ↘
+             通胀率      利率
+              ↘         ↙
+               央行决策
+              ↙       ↘
+           货币政策    财政政策
+              ↘       ↙
+               经济周期
+                  ↓
+              GDP / CPI
+                  ↓
+           你的投资决策
+</div>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li><strong>供需</strong>决定价格，这是所有经济现象的底层逻辑</li>
+<li><strong>GDP</strong>衡量国家经济总量，增速是判断经济好坏的核心指标</li>
+<li><strong>CPI</strong>衡量物价变化，是央行决策的关键依据</li>
+<li><strong>通胀/通缩</strong>影响资产配置方向（通胀→实物，通缩→现金）</li>
+<li><strong>利率</strong>是所有资产定价的"锚"，央行通过利率调控经济</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. 如果某个城市的房子突然大量上市（供给增加），但买房的人没变（需求不变），房价会怎么变？</summary>
+<div class="answer">
+<p><strong>房价会下跌。</strong>供给增加 + 需求不变 → 供过于求 → 价格下降。这就是为什么三四线城市房价容易跌——人口没增加，但盖了太多房子。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 为什么央行不希望CPI太高，也不希望CPI太低？</summary>
+<div class="answer">
+<p><strong>CPI太高（通胀）</strong>→ 钱贬值，老百姓购买力下降，社会不稳定。<br>
+<strong>CPI太低（通缩风险）</strong>→ 人们不消费、企业不投资，经济可能陷入衰退。<br>
+<strong>理想状态：</strong>温和通胀（2-3%），经济健康增长。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 如果美联储宣布降息，你认为股市会涨还是跌？为什么？</summary>
+<div class="answer">
+<p><strong>通常会涨。</strong>降息 → 借钱更便宜 → 企业更容易扩张 → 利好股市。同时，存款收益下降 → 资金从银行流向股市寻找更高回报。<br>
+<strong>但有例外：</strong>如果降息是因为经济已经很差了（"救市"），市场可能先跌再涨。</p>
+</div>
+</details>
+
+<details>
+<summary>4. 为什么说"温和通胀是经济的润滑剂"？</summary>
+<div class="answer">
+<p>温和通胀意味着物价在涨 → 人们倾向于现在买（而不是等更贵） → 消费活跃 → 企业有收入 → 就业稳定 → 经济循环健康。<br>
+如果物价不涨甚至下跌 → 人们等着更便宜再买 → 消费停滞 → 企业裁员 → 经济收缩。这就是通缩的恶性循环。</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="../MISSION.md">← 课程索引</a>
+<a href="0002-economic-cycle.html">下一课：经济周期 →</a>
+</div>
+
+<div class="source">
+知识来源：曼昆《经济学原理》、中国人民银行官网、美联储官网
+</div>
+
+</div>
+</body>
+</html>

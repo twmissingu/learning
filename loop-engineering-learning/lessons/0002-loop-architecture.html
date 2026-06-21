@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>第二课：Loop 架构六要素</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; }
+h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; }
+h2 { color: #1e40af; margin-top: 30px; }
+h3 { color: #374151; }
+.code-block { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9em; }
+.key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.danger { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+th { background: #f8fafc; }
+.flow-diagram { background: #f8fafc; border: 2px solid #e5e7eb; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; font-family: monospace; }
+.nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; }
+.nav a { color: #2563eb; text-decoration: none; }
+.quiz { background: #f0fdf4; border: 2px solid #22c55e; padding: 16px; border-radius: 8px; margin: 20px 0; }
+.quiz summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>第二课：Loop 架构六要素</h1>
+<p><strong>学习目标</strong>：掌握 Addy Osmani 的 Loop 六要素模型，能对照自己的工具链检查缺什么。</p>
+
+<h2>1. 六要素总览</h2>
+
+<p>Google Chrome 工程负责人 Addy Osmani 总结了一个 production-ready loop 需要的六个组件：</p>
+
+<div class="flow-diagram">
+┌──────────────────────────────────────────────────────┐
+│                   Loop 架构                           │
+│                                                      │
+│   ┌─────────────┐  ┌─────────────┐  ┌─────────────┐ │
+│   │ Automations │  │   Skills    │  │   Memory    │ │
+│   │  (触发器)    │  │  (知识层)    │  │  (持久状态)  │ │
+│   └──────┬──────┘  └──────┬──────┘  └──────┬──────┘ │
+│          │                │                │        │
+│          ▼                ▼                ▼        │
+│   ┌─────────────────────────────────────────────┐   │
+│   │              Agent 决策引擎                   │   │
+│   └─────────────────────────────────────────────┘   │
+│          │                │                │        │
+│          ▼                ▼                ▼        │
+│   ┌─────────────┐  ┌─────────────┐  ┌─────────────┐ │
+│   │  Worktrees  │  │   Plugins   │  │ Sub-agents  │ │
+│   │  (隔离环境)  │  │  (工具集成)  │  │ (子agent)   │ │
+│   └─────────────┘  └─────────────┘  └─────────────┘ │
+└──────────────────────────────────────────────────────┘
+</div>
+
+<h2>2. 逐个拆解</h2>
+
+<h3>Automations — 触发器</h3>
+<p>loop 什么时候开始跑？三种模式：</p>
+<table>
+<tr><th>触发类型</th><th>例子</th><th>你的对应</th></tr>
+<tr><td>事件驱动</td><td>PR 创建、CI 失败、文件变更</td><td>Webhook / GitHub Actions</td></tr>
+<tr><td>定时</td><td>每天早上 9 点、每小时</td><td>Hermes cronjob</td></tr>
+<tr><td>人工</td><td>用户输入命令</td><td>Claude Code /goal</td></tr>
+</table>
+
+<div class="key-point">
+<strong>选择建议</strong>：内容分发用定时触发，代码维护用事件触发，内容生产用人工触发（初期）。
+</div>
+
+<h3>Skills — 知识层</h3>
+<p>让 agent 不用每次从零学你的项目。包括：</p>
+<ul>
+<li>项目规范（编码风格、命名规则）</li>
+<li>测试命令（怎么跑测试）</li>
+<li>发布流程（怎么部署）</li>
+<li>历史教训（踩过的坑）</li>
+</ul>
+<p>你已有 <code>CLAUDE.md</code> 和 Hermes skills，这一层基础扎实。</p>
+
+<h3>Memory — 持久状态</h3>
+<p>跨迭代的信息保存。agent 上一轮的结果要能影响下一轮的决策。</p>
+<table>
+<tr><th>记忆类型</th><th>作用</th><th>你的场景</th></tr>
+<tr><td>情景记忆</td><td>记录之前做了什么、结果如何</td><td>Hermes session_search</td></tr>
+<tr><td>语义记忆</td><td>领域知识和规范</td><td>CLAUDE.md / Skills</td></tr>
+<tr><td>文件状态</td><td>项目当前状态</td><td>Git 仓库本身</td></tr>
+</table>
+
+<h3>Plugins — 工具集成</h3>
+<p>agent 能调用的外部能力。你已有的：</p>
+<ul>
+<li>AiToEarn MCP — 多平台内容发布</li>
+<li>Agnes AI — 图片/视频生成</li>
+<li>GitHub CLI — 代码仓库操作</li>
+<li>RSSHub — 信息源</li>
+</ul>
+
+<h3>Sub-agents — 子 agent</h3>
+<p>专项 agent 各司其职，由主 agent 协调。例如：</p>
+<ul>
+<li>代码 agent：写代码、修 bug</li>
+<li>审查 agent：review PR、检查规范</li>
+<li>内容 agent：生成文案、配图</li>
+<li>分发 agent：适配格式、发布到各平台</li>
+</ul>
+<p>Hermes 的 <code>delegate_task</code> 天然支持这个模式。</p>
+
+<h3>Worktrees — 隔离环境</h3>
+<p>并行运行时防止互相干扰。代码场景用 Git worktree，内容场景用独立草稿组。</p>
+
+<div class="warning">
+<strong>常见错误</strong>：跳过 Worktree 直接并行，导致后写的覆盖先写的。内容分发 loop 一定要用独立草稿。
+</div>
+
+<h2>3. 你的六要素清单</h2>
+
+<table>
+<tr><th>要素</th><th>你的工具</th><th>就绪度</th><th>需要补什么</th></tr>
+<tr><td>Automations</td><td>Hermes cronjob</td><td>✅ 就绪</td><td>为分发 loop 设计触发时机</td></tr>
+<tr><td>Skills</td><td>CLAUDE.md + Skills</td><td>✅ 就绪</td><td>补充分发平台的格式规范</td></tr>
+<tr><td>Memory</td><td>memory + session_search</td><td>✅ 就绪</td><td>—</td></tr>
+<tr><td>Plugins</td><td>AiToEarn MCP + Agnes</td><td>✅ 就绪</td><td>—</td></tr>
+<tr><td>Sub-agents</td><td>delegate_task</td><td>✅ 就绪</td><td>定义各子 agent 职责边界</td></tr>
+<tr><td>Worktrees</td><td>独立草稿组</td><td>⚠️ 需配置</td><td>为分发 loop 创建专用草稿组</td></tr>
+</table>
+
+<div class="success">
+<strong>结论</strong>：六要素中五个已就绪，只差 Worktree 的具体配置。这说明你已经具备搭建 loop 的硬件条件，缺的是软件——loop 的逻辑设计。
+</div>
+
+<h2>自检题</h2>
+<div class="quiz">
+<details>
+<summary>Q1: 为什么 Skills 层这么重要？没有会怎样？</summary>
+<p>没有 Skills，agent 每次启动都要重新理解项目规范，浪费 token 且容易犯已知错误。好的 Skills 让 loop "越跑越聪明"，因为每次都能基于已有知识做决策。</p>
+</details>
+<details>
+<summary>Q2: Memory 和 Skills 的区别是什么？</summary>
+<p>Skills 是你主动写入的规范和流程（静态）；Memory 是 agent 在运行中积累的经验（动态）。Skills 告诉 agent"应该怎么做"，Memory 告诉 agent"之前做了什么"。</p>
+</details>
+<details>
+<summary>Q3: 你的内容分发 loop 需要几个 sub-agent？分别做什么？</summary>
+<p>至少 2 个：格式适配 agent（把内容转换成各平台要求的格式）和发布 agent（调用 AiToEarn MCP 执行发布 + 验证结果）。如果内容需要审核，再加一个审核 agent。</p>
+</details>
+</div>
+
+<div class="nav">
+<a href="0001-what-is-loop-engineering.html">← 上一课：什么是 Loop Engineering</a>
+<a href="0003-designing-content-loop.html">下一课：设计你的内容分发 Loop →</a>
+</div>
+
+<p style="margin-top: 40px; color: #6b7280; font-size: 0.85em;">
+  来源：Addy Osmani 的 Loop 组件分析（引自 Louis-François Bouchard 文章）
+</p>
+
+</body>
+</html>

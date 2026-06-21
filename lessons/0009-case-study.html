@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第9课：综合案例复盘</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f5f5f5; color: #333; line-height: 1.8; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+h1 { font-size: 1.6rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+.subtitle { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+h2 { font-size: 1.25rem; color: #16213e; margin: 2rem 0 1rem; padding-left: 0.5rem; border-left: 4px solid #e94560; }
+h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.8rem; }
+.core-question { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; font-size: 1.1rem; }
+.core-question strong { display: block; font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.3rem; }
+.key-point { background: #e8f4f8; border-left: 4px solid #2196F3; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.warning { background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.success { background: #e8f5e9; border-left: 4px solid #4caf50; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.quiz { background: #f3e5f5; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.quiz summary { cursor: pointer; font-weight: 700; color: #7b1fa2; }
+.quiz .answer { margin-top: 0.8rem; color: #444; }
+table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+th, td { border: 1px solid #ddd; padding: 0.6rem 0.8rem; text-align: left; font-size: 0.9rem; }
+th { background: #16213e; color: #fff; }
+tr:nth-child(even) { background: #f9f9f9; }
+p { margin-bottom: 1rem; }
+ul, ol { margin: 0.8rem 0 1rem 1.5rem; }
+li { margin-bottom: 0.4rem; }
+.nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+.nav a { color: #e94560; text-decoration: none; font-weight: 600; }
+.nav a:hover { text-decoration: underline; }
+.source { color: #999; font-size: 0.8rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; }
+.case-study { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+.case-study h3 { color: #e94560; font-size: 1.1rem; margin-bottom: 0.8rem; }
+.timeline { position: relative; padding-left: 2rem; margin: 1.5rem 0; }
+.timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 2px; background: #e94560; }
+.timeline-item { position: relative; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+.timeline-item::before { content: ''; position: absolute; left: -1.5rem; top: 0.5rem; width: 12px; height: 12px; background: #e94560; border-radius: 50%; border: 2px solid #fff; }
+.timeline-item h4 { color: #16213e; margin-bottom: 0.3rem; }
+.timeline-item .amount { color: #e94560; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>第9课：综合案例复盘</h1>
+<p class="subtitle">用一个虚构但典型的企业，串联全部融资知识点</p>
+
+<div class="core-question">
+<strong>🎯 核心问题</strong>
+前面8课的知识点如何在真实场景中串联？一个企业从创立到上市的完整融资路径是什么样的？
+</div>
+
+<h2>案例：智行科技的融资之路</h2>
+
+<div class="case-study">
+<h3>📋 公司背景</h3>
+<p><strong>智行科技</strong>是一家AI自动驾驶技术公司，成立于2018年，由3位前百度自动驾驶团队成员创立。</p>
+<ul>
+<li>创始人：李明（CEO，技术背景）、张伟（CTO，算法专家）、王芳（COO，商业运营）</li>
+<li>赛道：L4级自动驾驶解决方案</li>
+<li>目标：成为自动驾驶领域的Tier 1供应商</li>
+</ul>
+</div>
+
+<h2>1. 天使轮（2018年6月）</h2>
+
+<div class="timeline">
+<div class="timeline-item">
+<h4>融资背景</h4>
+<p>三位创始人从百度离职，带着自动驾驶的技术积累和商业计划书。</p>
+</div>
+<div class="timeline-item">
+<h4>融资金额</h4>
+<p class="amount">500万人民币</p>
+</div>
+<div class="timeline-item">
+<h4>投资方</h4>
+<p>某天使投资基金（专注AI赛道）</p>
+</div>
+<div class="timeline-item">
+<h4>估值</h4>
+<p class="amount">投后3000万人民币（出让16.7%股权）</p>
+</div>
+<div class="timeline-item">
+<h4>资金用途</h4>
+<ul>
+<li>产品研发（60%）：搭建自动驾驶原型系统</li>
+<li>团队扩充（30%）：招5名算法工程师</li>
+<li>运营成本（10%）：办公室、服务器</li>
+</ul>
+</div>
+<div class="timeline-item">
+<h4>里程碑</h4>
+<p>6个月内完成封闭场地测试，验证技术可行性</p>
+</div>
+</div>
+
+<h2>2. A轮（2019年8月）</h2>
+
+<div class="timeline">
+<div class="timeline-item">
+<h4>融资背景</h4>
+<p>封闭场地测试成功，获得某车企的POC（概念验证）合作机会。需要资金打磨产品、建立数据采集车队。</p>
+</div>
+<div class="timeline-item">
+<h4>融资金额</h4>
+<p class="amount">3000万人民币</p>
+</div>
+<div class="timeline-item">
+<h4>投资方</h4>
+<p>某头部VC（专注硬科技赛道）领投，天使基金跟投</p>
+</div>
+<div class="timeline-item">
+<h4>估值</h4>
+<p class="amount">投后2亿人民币（出让15%股权）</p>
+</div>
+<div class="timeline-item">
+<h4>关键条款</h4>
+<ul>
+<li>优先股，1x非参与型优先清算权</li>
+<li>加权平均反稀释保护</li>
+<li>创始人4年vesting，1年cliff</li>
+<li>VC获得1个董事会席位</li>
+</ul>
+</div>
+<div class="timeline-item">
+<h4>资金用途</h4>
+<ul>
+<li>产品研发（40%）：完善算法，路测数据采集</li>
+<li>团队扩充（35%）：团队从8人扩到25人</li>
+<li>市场拓展（15%）：与3家车企建立合作关系</li>
+<li>运营储备（10%）：18个月runway</li>
+</ul>
+</div>
+</div>
+
+<h2>3. B轮（2021年3月）</h2>
+
+<div class="timeline">
+<div class="timeline-item">
+<h4>融资背景</h4>
+<p>与某头部车企签订量产定点合同，年收入突破2000万。需要资金建设量产能力、扩大客户基础。</p>
+</div>
+<div class="timeline-item">
+<h4>融资金额</h4>
+<p class="amount">1.5亿人民币</p>
+</div>
+<div class="timeline-item">
+<h4>投资方</h4>
+<p>某PE机构领投，头部VC跟投，车企战投入股</p>
+</div>
+<div class="timeline-item">
+<h4>估值</h4>
+<p class="amount">投后10亿人民币（出让15%股权）</p>
+</div>
+<div class="timeline-item">
+<h4>资金用途</h4>
+<ul>
+<li>产能建设（40%）：自建测试中心、数据标注工厂</li>
+<li>市场扩张（30%）：拓展5家新车企客户</li>
+<li>研发投入（20%）：下一代算法研发</li>
+<li>团队扩充（10%）：团队从25人扩到80人</li>
+</ul>
+</div>
+</div>
+
+<h2>4. Pre-IPO轮（2023年6月）</h2>
+
+<div class="timeline">
+<div class="timeline-item">
+<h4>融资背景</h4>
+<p>年收入突破3亿，连续两年盈利。启动科创板上市计划，需要资金覆盖上市费用、优化股东结构。</p>
+</div>
+<div class="timeline-item">
+<h4>融资金额</h4>
+<p class="amount">2亿人民币（其中老股转让5000万）</p>
+</div>
+<div class="timeline-item">
+<h4>投资方</h4>
+<p>某知名PE、保险公司、Pre-IPO基金</p>
+</div>
+<div class="timeline-item">
+<h4>估值</h4>
+<p class="amount">投后30亿人民币（出让6.7%股权）</p>
+</div>
+<div class="timeline-item">
+<h4>资金用途</h4>
+<ul>
+<li>上市费用（30%）：承销费、审计费、律师费</li>
+<li>业务扩张（50%）：海外市场布局</li>
+<li>老股转让（20%）：天使基金部分退出套现</li>
+</ul>
+</div>
+</div>
+
+<h2>5. IPO（2024年12月）</h2>
+
+<div class="timeline">
+<div class="timeline-item">
+<h4>上市板块</h4>
+<p>科创板（适合硬科技企业）</p>
+</div>
+<div class="timeline-item">
+<h4>发行价</h4>
+<p class="amount">50元/市盈率25倍</p>
+</div>
+<div class="timeline-item">
+<h4>募集资金</h4>
+<p class="amount">10亿人民币（发行2000万股）</p>
+</div>
+<div class="timeline-item">
+<h4>上市首日表现</h4>
+<p>开盘价75元（+50%），首日收盘82元</p>
+</div>
+<div class="timeline-item">
+<h4>锁定期</h4>
+<ul>
+<li>创始人：36个月</li>
+<li>A/B轮VC：12个月</li>
+<li>Pre-IPO投资者：12个月</li>
+</ul>
+</div>
+</div>
+
+<h2>6. 投资者回报分析</h2>
+
+<table>
+<tr><th>投资者</th><th>入股轮次</th><th>入股价格</th><th>IPO后价值</th><th>回报倍数</th></tr>
+<tr><td>天使基金</td><td>天使轮</td><td>500万</td><td>~3.3亿</td><td>~66x</td></tr>
+<tr><td>头部VC</td><td>A轮</td><td>3000万</td><td>~5亿</td><td>~17x</td></tr>
+<tr><td>PE机构</td><td>B轮</td><td>1.5亿</td><td>~10亿</td><td>~6.7x</td></tr>
+<tr><td>Pre-IPO基金</td><td>Pre-IPO</td><td>2亿</td><td>~4亿</td><td>~2x</td></tr>
+</table>
+
+<div class="key-point">
+<strong>关键洞察：</strong>
+<ul>
+<li><strong>越早进入，回报越高：</strong>天使轮66倍 vs Pre-IPO轮2倍</li>
+<li><strong>越早进入，风险越高：</strong>天使轮可能血本无归</li>
+<li><strong>锁定期是关键变量：</strong>锁定期结束后股价可能大幅变化</li>
+</ul>
+</div>
+
+<h2>7. 创始人股权变化</h2>
+
+<table>
+<tr><th>阶段</th><th>创始人合计持股</th><th>关键稀释事件</th></tr>
+<tr><td>创立</td><td>100%</td><td>—</td></tr>
+<tr><td>天使轮后</td><td>83.3%</td><td>出让16.7%</td></tr>
+<tr><td>A轮后</td><td>70.8%</td><td>出让15% + 期权池扩大</td></tr>
+<tr><td>B轮后</td><td>56.1%</td><td>出让15%</td></tr>
+<tr><td>Pre-IPO后</td><td>52.3%</td><td>出让6.7%</td></tr>
+<tr><td>IPO后</td><td>42.0%</td><td>发行新股稀释</td></tr>
+</table>
+
+<div class="success">
+<strong>✅ 创始人控制权保持：</strong>通过4轮融资，创始人从100%稀释到42%，但仍保持相对控股地位。关键策略：每轮出让比例控制在15%以内、争取董事会多数席位、设立AB股结构（如有）。
+</div>
+
+<h2>8. 课程知识点串联</h2>
+
+<div class="case-study">
+<h3>🔗 案例中体现的核心知识点</h3>
+<table>
+<tr><th>课程</th><th>案例中的体现</th></tr>
+<tr><td>第1课 融资全景图</td><td>天使→A→B→Pre-IPO→IPO的完整链条</td></tr>
+<tr><td>第2课 天使轮</td><td>500万验证技术可行性，投人不投事</td></tr>
+<tr><td>第3课 A/B轮</td><td>A轮验证PMF，B轮规模化扩张</td></tr>
+<tr><td>第4课 Term Sheet</td><td>优先清算权、反稀释、vesting条款</td></tr>
+<tr><td>第5课 Pre-IPO</td><td>上市前优化股东结构，老股转让</td></tr>
+<tr><td>第6课 IPO</td><td>科创板上市，定价、锁定期</td></tr>
+<tr><td>第7课 再融资</td><td>IPO本身就是再融资（发行新股）</td></tr>
+<tr><td>第8课 退出机制</td><td>天使基金通过IPO退出获66倍回报</td></tr>
+</table>
+</div>
+
+<h2>🔍 自检一下</h2>
+
+<details class="quiz">
+<summary>问题1：为什么越早进入的投资者回报越高？</summary>
+<div class="answer">因为越早估值越低，同样金额能拿到更多股权。天使轮500万拿到16.7%股权，到IPO时价值3.3亿（66倍）；Pre-IPO 2亿拿到6.7%股权，到IPO时价值4亿（2倍）。高风险对应高回报。</div>
+</details>
+
+<details class="quiz">
+<summary>问题2：创始人如何在多轮融资后保持控制权？</summary>
+<div class="answer">关键策略：①每轮出让比例控制在15%以内；②争取董事会多数席位；③设立AB股结构（同股不同权）；④与投资人协商限制一票否决权范围。</div>
+</details>
+
+<details class="quiz">
+<summary>问题3：Pre-IPO轮中的老股转让有什么意义？</summary>
+<div class="answer">让早期投资者部分退出套现（如天使基金通过老股转让拿回部分收益），同时不稀释创始人股权（老股转让不发行新股）。但比例不宜太高，否则市场质疑创始人都在套现。</div>
+</details>
+
+<div class="nav">
+<a href="0008-exit-mechanisms.html">← 上一课：投资者退出机制</a>
+<a href="../reference/glossary.html">📖 术语表</a>
+</div>
+
+<div class="source">来源：综合全部课程知识点，案例为虚构但基于行业典型实践</div>
+</div>
+</body>
+</html>

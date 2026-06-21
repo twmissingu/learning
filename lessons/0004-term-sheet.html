@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4课：Term Sheet条款</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f5f5f5; color: #333; line-height: 1.8; }
+.container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+h1 { font-size: 1.6rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+.subtitle { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+h2 { font-size: 1.25rem; color: #16213e; margin: 2rem 0 1rem; padding-left: 0.5rem; border-left: 4px solid #e94560; }
+.core-question { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; font-size: 1.1rem; }
+.core-question strong { display: block; font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.3rem; }
+.key-point { background: #e8f4f8; border-left: 4px solid #2196F3; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.warning { background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.success { background: #e8f5e9; border-left: 4px solid #4caf50; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.quiz { background: #f3e5f5; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.quiz summary { cursor: pointer; font-weight: 700; color: #7b1fa2; }
+.quiz .answer { margin-top: 0.8rem; color: #444; }
+table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+th, td { border: 1px solid #ddd; padding: 0.6rem 0.8rem; text-align: left; font-size: 0.9rem; }
+th { background: #16213e; color: #fff; }
+tr:nth-child(even) { background: #f9f9f9; }
+p { margin-bottom: 1rem; }
+ul, ol { margin: 0.8rem 0 1rem 1.5rem; }
+li { margin-bottom: 0.4rem; }
+.nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+.nav a { color: #e94560; text-decoration: none; font-weight: 600; }
+.nav a:hover { text-decoration: underline; }
+.source { color: #999; font-size: 0.8rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; }
+.case-study { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+.case-study h3 { color: #e94560; font-size: 1.1rem; margin-bottom: 0.8rem; }
+.danger { background: #ffebee; border-left: 4px solid #f44336; border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>第4课：Term Sheet条款</h1>
+<p class="subtitle">对赌、优先清算、反稀释——这些条款背后各方在博弈什么？</p>
+
+<div class="core-question">
+<strong>🎯 核心问题</strong>
+投资协议里的条款看起来像天书。这些条款到底在保护谁？创始人和投资人的利益冲突在哪里？
+</div>
+
+<h2>1. Term Sheet 是什么？</h2>
+
+<p>Term Sheet（投资条款清单）是投资人和企业达成的<strong>投资意向书</strong>。它不是最终合同，但列出了交易的核心条款。</p>
+
+<div class="key-point">
+<strong>关键认知：</strong>Term Sheet是<strong>谈判的起点</strong>，不是终点。大多数条款都可以谈，但有些是"行业标准"（如优先股、反稀释），有些是可以灵活调整的（如估值、董事会席位）。
+</div>
+
+<h2>2. 核心条款一：对赌条款（VAM）</h2>
+
+<p>对赌条款是中国融资中最常见也最具争议的条款。</p>
+
+<div class="case-study">
+<h3>🎯 对赌条款的本质</h3>
+<p><strong>投资人的逻辑：</strong>"我现在按10亿估值投你，但我不确定你真的值10亿。如果你未来3年利润能达到1亿，说明你确实值这个价；如果达不到，你要补偿我的损失。"</p>
+<p><strong>创始人的逻辑：</strong>"市场变化太快，我无法保证未来3年的业绩。如果签了对赌，压力太大。"</p>
+</div>
+
+<table>
+<tr><th>对赌类型</th><th>触发条件</th><th>补偿方式</th><th>对创始人的影响</th></tr>
+<tr><td>业绩对赌</td><td>收入/利润未达标</td><td>补偿股份或现金</td><td>股权被稀释，甚至失去控制权</td></tr>
+<tr><td>上市对赌</td><td>未在约定期限内上市</td><td>回购股份</td><td>可能需要巨额现金回购</td></tr>
+<tr><td>合规对赌</td><td>未满足合规要求</td><td>补偿或回购</td><td>法律风险</td></tr>
+</table>
+
+<div class="danger">
+<strong>🚨 对赌的残酷案例：</strong>俏江南创始人张兰与鼎晖投资签订对赌协议，因未达成业绩目标，最终失去公司控制权。对赌不是"签个字"的事，它可能让创始人净身出户。
+</div>
+
+<h2>3. 核心条款二：优先清算权</h2>
+
+<p>优先清算权决定了企业被出售或清算时，<strong>钱怎么分</strong>。</p>
+
+<div class="key-point">
+<strong>优先清算权的逻辑：</strong>
+<p>企业被卖了1个亿。投资人当初投了5000万，拿了20%股权。</p>
+<ul>
+<li><strong>没有优先清算权：</strong>投资人拿1亿 × 20% = 2000万（亏了3000万）</li>
+<li><strong>有1x优先清算权：</strong>投资人先拿回5000万，剩下的5000万再按股权分</li>
+</ul>
+<p>优先清算权保护投资人在"不那么成功"的退出中不亏钱。</p>
+</div>
+
+<table>
+<tr><th>类型</th><th>含义</th><th>对创始人的影响</th></tr>
+<tr><td>1x 参与型</td><td>先拿回1倍投资额，再按股权比例分剩余</td><td>投资人双重获益，创始人收益被压缩</td></tr>
+<tr><td>1x 非参与型</td><td>要么拿回1倍投资额，要么按股权比例分（取高的）</td><td>对创始人相对友好</td></tr>
+<tr><td>2x/3x</td><td>先拿回2倍或3倍投资额</td><td>非常不利于创始人</td></tr>
+</table>
+
+<h2>4. 核心条款三：反稀释条款</h2>
+
+<p>反稀释条款保护投资人不被后续更低价格的融资"稀释"。</p>
+
+<div class="case-study">
+<h3>📊 反稀释的两种机制</h3>
+<p><strong>场景：</strong>A轮投资人按10亿估值投了1亿，拿了10%。后来B轮估值跌到5亿（Down Round）。</p>
+<table>
+<tr><th>机制</th><th>计算方式</th><th>A轮投资人股权变化</th></tr>
+<tr><td>完全棘轮</td><td>按B轮最低价格重新计算</td><td>从10%变为20%（极度不利创始人）</td></tr>
+<tr><td>加权平均</td><td>按新旧价格加权计算</td><td>从10%变为约13%（相对温和）</td></tr>
+</table>
+</div>
+
+<div class="warning">
+<strong>⚠️ Down Round的连锁反应：</strong>一旦触发Down Round和反稀释条款，创始人的股权会被大幅稀释。更严重的是，这会打击团队士气，影响后续融资。所以创始人拼命避免Down Round。
+</div>
+
+<h2>5. 其他重要条款</h2>
+
+<table>
+<tr><th>条款</th><th>含义</th><th>博弈点</th></tr>
+<tr><td>优先认购权</td><td>现有投资者有权按比例参与新一轮融资</td><td>保护投资人不被稀释，但可能限制新投资者进入</td></tr>
+<tr><td>共同出售权</td><td>创始人卖股份时，投资人有权一起卖</td><td>防止创始人套现走人</td></tr>
+<tr><td>回购权</td><td>约定期限内未上市，投资人可要求回购</td><td>给创始人设deadline，压力巨大</td></tr>
+<tr><td>一票否决权</td><td>重大事项需要投资人同意</td><td>保护投资人，但可能拖慢决策</td></tr>
+<tr><td>领售权</td><td>多数股东可以强制少数股东一起卖</td><td>防止少数股东阻止并购退出</td></tr>
+</table>
+
+<h2>6. 条款博弈的本质</h2>
+
+<div class="key-point">
+<strong>核心洞察：</strong>Term Sheet的每一条都是<strong>风险分配机制</strong>。
+<ul>
+<li>投资人要保护自己不亏钱 → 优先清算权、反稀释</li>
+<li>投资人要防止创始人偷懒/跑路 → 对赌、vesting、共同出售权</li>
+<li>投资人要确保退出渠道 → 回购权、领售权</li>
+<li>创始人要保持控制权 → 限制一票否决权范围、争取董事会多数</li>
+</ul>
+</div>
+
+<h2>🔍 自检一下</h2>
+
+<details class="quiz">
+<summary>问题1：对赌条款的本质是什么？</summary>
+<div class="answer">估值调整机制——投资人按当前估值投资，但要求未来业绩达标，否则创始人补偿差价。本质是投资人对当前估值不确定，用对赌来对冲风险。</div>
+</details>
+
+<details class="quiz">
+<summary>问题2：优先清算权如何保护投资人？</summary>
+<div class="answer">企业被出售或清算时，优先股股东先于普通股拿回投资额（通常1x）。在"不那么成功"的退出中保护投资人不亏钱。</div>
+</details>
+
+<details class="quiz">
+<summary>问题3：完全棘轮和加权平均反稀释的区别是什么？</summary>
+<div class="answer">完全棘轮按最低价格重新计算，对创始人极度不利；加权平均按新旧价格加权计算，相对温和。中国市场通常采用加权平均。</div>
+</details>
+
+<div class="nav">
+<a href="0003-series-ab.html">← 上一课：A轮/B轮</a>
+<a href="0005-pre-ipo.html">下一课：Pre-IPO轮 →</a>
+</div>
+
+<div class="source">来源：《风险投资交易条款清单全解》Brad Feld、中国裁判文书网对赌纠纷案例</div>
+</div>
+</body>
+</html>

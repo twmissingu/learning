@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第八课：黄金、原油、美元、股市的关联</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+  .asset-relation { background: white; border: 2px solid #3498db; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; text-align: center; }
+  .asset-relation .node { display: inline-block; background: #e8f4fd; border-radius: 8px; padding: 0.5rem 1rem; margin: 0.3rem; font-weight: 600; }
+  .asset-relation .arrow { display: inline-block; margin: 0 0.5rem; color: #666; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第八课：黄金、原油、美元、股市的关联</h1>
+<p class="subtitle">四大资产的联动密码 ｜ 学习时间：约45分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+理解黄金、原油、美元、股市之间的联动逻辑，学会通过一个资产的变化预判其他资产的走向。这是你特别关注的内容。
+</div>
+
+<h2>一、核心关系图</h2>
+
+<div class="flow-diagram">
+                    ┌─────────┐
+                    │   原油   │
+                    └────┬────┘
+                         │ 通胀预期
+                         ↓
+    ┌─────────┐    ┌─────────┐    ┌─────────┐
+    │   美元   │←──→│   黄金   │←──→│   股市   │
+    └─────────┘    └─────────┘    └─────────┘
+         ↑                             ↑
+         │        利率/流动性          │
+         └─────────────────────────────┘
+</div>
+
+<div class="key-point">
+<strong>记住这几对核心关系：</strong><br>
+1. 美元 ↔ 黄金：反向（美元强则黄金弱）<br>
+2. 原油 → 通胀 → 黄金：正向（油价涨推高通胀，利好黄金）<br>
+3. 美元 ↔ 原油：反向（美元强则油价承压）<br>
+4. 利率 → 美元、黄金、股市：复杂（需结合其他因素判断）
+</div>
+
+<h2>二、美元与黄金：经典的反向关系</h2>
+
+<h3>为什么反向？</h3>
+
+<div class="flow-diagram">
+    美元升值
+        ↓
+    黄金以美元计价
+        ↓
+    美元变贵 → 黄金相对变贵 → 需求下降
+        ↓
+    同时：美元资产回报↑ → 资金从黄金流向美元
+        ↓
+    金价下跌
+</div>
+
+<div class="story">
+黄金是"反美元"资产。当美元强势（美国经济好、美联储加息），资金流向美元资产，黄金被冷落。当美元弱势（美国经济差、美联储放水），资金寻找替代品，黄金受追捧。
+</div>
+
+<div class="invest-link">
+<strong>判断黄金走势，先看美元指数（DXY）：</strong><br>
+- 美元指数上涨 → 黄金承压<br>
+- 美元指数下跌 → 黄金利好<br><br>
+<strong>美元指数</strong>衡量美元对一篮子货币的强弱，以100为基准。
+</div>
+
+<div class="case-study">
+<h4>案例：2022-2023年美元与黄金</h4>
+<div class="timeline">
+<p><strong>2022年：</strong>美联储激进加息（0→4.5%），美元指数飙升至114，金价从2050跌至1620</p>
+<p><strong>2023年：</strong>加息接近尾声，美元指数回落至103，金价反弹至2050</p>
+<p><strong>逻辑：</strong>加息周期 → 美元强 → 黄金弱；加息预期结束 → 美元弱 → 黄金强</p>
+</div>
+</div>
+
+<h2>三、原油与通胀：油是通胀之母</h2>
+
+<div class="flow-diagram">
+    原油价格上涨
+        ↓
+    ┌───────────┼───────────┐
+    ↓           ↓           ↓
+运输成本↑    生产成本↑    能源成本↑
+    ↓           ↓           ↓
+    └───────────┼───────────┘
+                ↓
+          商品价格普遍上涨
+                ↓
+             CPI上升
+                ↓
+           通胀预期升温
+</div>
+
+<div class="key-point">
+<strong>原油是"通胀之母"</strong>
+几乎所有商品的生产和运输都需要能源。油价上涨 → 成本推动 → 物价普遍上涨 → 通胀。<br><br>
+<strong>历史规律：</strong>油价大涨的年份，CPI通常也高（如1970年代石油危机、2022年俄乌冲突）。
+</div>
+
+<div class="invest-link">
+<strong>油价上涨的投资影响：</strong><br>
+- 利好：能源股（中石油、中海油）、新能源（替代效应）<br>
+- 利空：航空（成本↑）、化工（成本↑）、消费（物价↑抑制需求）<br>
+- 间接影响：油价↑ → 通胀↑ → 央行可能加息 → 利空股市和债券
+</div>
+
+<h2>四、美元与原油：复杂的博弈</h2>
+
+<div class="card-grid">
+<div class="card">
+<h4>反向关系（主要逻辑）</h4>
+<p>原油以美元计价。美元升值 → 买油更贵 → 需求下降 → 油价承压。</p>
+<p>历史数据：美元指数与油价的相关系数约为-0.6~-0.8。</p>
+</div>
+<div class="card">
+<h4>例外情况</h4>
+<p>当供给冲击主导时（如战争、OPEC减产），油价可能无视美元走势独立上涨。</p>
+<p>2022年：美元强+油价高，因为俄乌冲突导致供给短缺。</p>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>判断油价，看两个维度：</strong><br>
+1. <strong>美元维度：</strong>美元强 → 油价承压<br>
+2. <strong>供需维度：</strong>OPEC减产、地缘冲突 → 油价上涨<br><br>
+当两个维度同向（美元弱+供给紧张），油价涨势最猛。当两个维度反向（美元强+供给紧张），走势震荡。
+</div>
+
+<h2>五、股市与其他资产的关系</h2>
+
+<h3>股市与美元</h3>
+
+<div class="flow-diagram">
+    美元升值
+        ↓
+    ┌───────────────────┐
+    │ 美元升值对美股的影响 │
+    └─────────┬─────────┘
+              ↓
+    ┌─────────┴─────────┐
+    ↓                   ↓
+美国跨国公司           新兴市场
+海外利润缩水           资金外流
+    ↓                   ↓
+利空美股              利空新兴市场
+（尤其科技股）         （A股、港股）
+</div>
+
+<div class="invest-link">
+<strong>美元强势对A股通常是利空：</strong><br>
+- 资金流向美元资产 → A股资金减少<br>
+- 人民币贬值压力 → 外资撤离<br>
+- 2022年美元指数飙升时，A股和港股都大跌
+</div>
+
+<h3>股市与黄金</h3>
+
+<div class="card-grid">
+<div class="card">
+<h4>正常时期：反向</h4>
+<p>股市好 → 风险偏好高 → 资金从黄金流向股市 → 金价承压</p>
+</div>
+<div class="card">
+<h4>危机时期：同向</h4>
+<p>当出现系统性风险（如2008年金融危机），股市和黄金可能同跌——因为投资者抛售一切换取现金。</p>
+</div>
+</div>
+
+<h3>股市与原油</h3>
+
+<div class="flow-diagram">
+    油价温和上涨
+        ↓
+    经济需求好 → 股市利好
+    （正相关）
+
+
+    油价暴涨
+        ↓
+    通胀飙升 → 央行加息 → 股市利空
+    （负相关）
+</div>
+
+<div class="warning">
+<strong>油价对股市的影响要看"程度"</strong><br>
+- 油价温和上涨（经济需求好）→ 股市正相关<br>
+- 油价暴涨（供给冲击+通胀）→ 股市负相关<br>
+- 油价暴跌（经济衰退）→ 股市负相关
+</div>
+
+<h2>六、四大资产联动的完整逻辑</h2>
+
+<div class="flow-diagram">
+场景：美联储开始降息
+        ↓
+    ┌───┴───┐
+    ↓       ↓
+  美元↓   利率↓
+    ↓       ↓
+    ↓   ┌───┴───┐
+    ↓   ↓       ↓
+    ↓ 股市↑   黄金↑
+    ↓   ↓       ↓
+    ↓   └───┬───┘
+    ↓       ↓
+    └──→ 原油？ ──→ 取决于经济预期
+        ↓
+    经济复苏 → 原油↑ → 通胀↑
+        ↓
+    通胀支撑黄金继续涨
+        ↓
+    但经济好 → 股市继续涨
+</div>
+
+<div class="case-study">
+<h4>案例：2020年3月-2021年的联动</h4>
+<div class="timeline">
+<p><strong>2020年3月：</strong>疫情冲击，股市暴跌，油价暴跌至负值，黄金短暂下跌（流动性危机），美元飙升（避险）</p>
+<p><strong>2020年4-12月：</strong>美联储放水，美元暴跌，股市V型反转，黄金创新高（2075），油价回升</p>
+<p><strong>2021年：</strong>经济复苏，油价继续涨，通胀预期升温，黄金回落（因为实际利率上升），股市继续涨</p>
+<p><strong>教训：</strong>同一阶段四大资产的走势可能完全不同，要看驱动因素是什么</p>
+</div>
+</div>
+
+<h2>七、实战决策框架</h2>
+
+<table>
+<tr><th>场景</th><th>美元</th><th>黄金</th><th>原油</th><th>股市</th></tr>
+<tr><td>美联储降息+经济复苏</td><td>↓</td><td>↑</td><td>↑</td><td>↑</td></tr>
+<tr><td>美联储加息+经济过热</td><td>↑</td><td>↓</td><td>↑</td><td>震荡</td></tr>
+<tr><td>地缘冲突+供给中断</td><td>↑（避险）</td><td>↑</td><td>↑↑</td><td>↓</td></tr>
+<tr><td>经济衰退+通缩</td><td>↑（避险）</td><td>↓</td><td>↓↓</td><td>↓↓</td></tr>
+<tr><td>滞胀（高通胀+低增长）</td><td>震荡</td><td>↑↑</td><td>↑</td><td>↓</td></tr>
+</table>
+
+<div class="invest-link">
+<strong>快速判断法：</strong><br><br>
+1. 先看美联储态度（加息/降息）→ 判断美元方向<br>
+2. 再看经济阶段（增长/衰退）→ 判断股市方向<br>
+3. 看通胀压力（高/低）→ 判断黄金和原油方向<br>
+4. 看地缘风险（高/低）→ 判断避险资产（黄金、美元）方向
+</div>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li><strong>美元与黄金：</strong>经典反向关系，判断黄金先看美元</li>
+<li><strong>原油与通胀：</strong>油价是通胀之母，油价涨→通胀升→央行可能加息</li>
+<li><strong>美元与原油：</strong>通常反向，但供给冲击可以打破</li>
+<li><strong>股市与其他资产：</strong>关系复杂，要看驱动因素</li>
+<li><strong>判断框架：</strong>先看美联储→再看经济→再看通胀→最后看地缘</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. 如果美元指数从100跌到95，你认为黄金会怎么走？为什么？</summary>
+<div class="answer">
+<p><strong>黄金大概率上涨。</strong>美元贬值 → 黄金以美元计价变得更便宜 → 需求增加 → 金价上涨。同时，美元贬值意味着资金从美元资产流出，部分资金会流入黄金避险。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 2022年为什么出现"美元强+油价高"的反常组合？</summary>
+<div class="answer">
+<p>因为2022年的油价上涨是<strong>供给冲击</strong>驱动的（俄乌冲突导致供给短缺），不是需求驱动的。供给冲击可以打破美元与油价的反向关系。同时，美联储激进加息推高美元，但地缘风险推高油价，两个力量同时作用。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 如果你预判美联储即将降息，你会如何调整黄金、美股、美债的配置？</summary>
+<div class="answer">
+<p><strong>降息预期：</strong><br>
+- 黄金：加仓（美元将走弱，利率下降降低持有成本）<br>
+- 美股：加仓（利率下降利好估值，尤其成长股）<br>
+- 美债：加仓（利率下降，债券价格上涨）<br><br>
+<strong>但注意：</strong>如果降息是因为经济衰退，美股可能先跌后涨，需要谨慎。</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0007-cycle-asset-allocation.html">← 上一课</a>
+<a href="0009-china-us-interaction.html">下一课：中美经济互动 →</a>
+</div>
+
+<div class="source">
+知识来源：世界黄金协会、EIA能源署、美联储官网、彭博终端数据
+</div>
+
+</div>
+</body>
+</html>

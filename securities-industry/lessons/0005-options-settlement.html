@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五课 · 期权结算机制</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 20px; line-height: 1.7; }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .meta { color: #6e6e73; font-size: 0.85rem; margin-bottom: 24px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 12px; color: #1d1d1f; }
+  p { margin-bottom: 14px; font-size: 0.95rem; }
+  .key-point { background: #f0f7ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .key-point::before { content: "核心要点"; display: block; font-weight: 700; color: #1a5276; margin-bottom: 4px; }
+  .warning { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .warning::before { content: "⚠️ 注意"; display: block; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+  .success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .success::before { content: "✅ 关键认知"; display: block; font-weight: 700; color: #166534; margin-bottom: 4px; }
+  .flow-diagram { background: #1d1d1f; color: #f5f5f7; padding: 20px; border-radius: 12px; margin: 16px 0; font-family: "SF Mono", "Menlo", monospace; font-size: 0.85rem; line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .quiz { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; margin: 16px 0; }
+  .quiz summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: #3b82f6; }
+  .quiz .content { padding: 0 18px 14px; font-size: 0.95rem; }
+  .analogy { background: #fdf4ff; border-left: 4px solid #a855f7; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .analogy::before { content: "💡 类比"; display: block; font-weight: 700; color: #6b21a8; margin-bottom: 4px; }
+  nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
+  nav a { color: #3b82f6; text-decoration: none; font-size: 0.9rem; }
+  .footer { margin-top: 32px; font-size: 0.75rem; color: #999; text-align: center; }
+  .oneliner { background: #1d1d1f; color: #f5f5f7; padding: 18px; border-radius: 12px; margin: 24px 0; text-align: center; font-size: 1.05rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  th { background: #f5f5f7; text-align: left; padding: 10px 14px; border-bottom: 2px solid #e5e5e5; }
+  td { padding: 10px 14px; border-bottom: 1px solid #e5e5e5; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第五课：期权结算机制</h1>
+<p class="meta">模块A · 证券市场基础架构 · 阅读约15分钟</p>
+
+<h2>期权和股票的结算有什么不同？</h2>
+
+<p>你可能已经熟悉了A股的清算交收。但期权的结算比股票复杂得多——因为期权有"行权"这个特殊环节。</p>
+
+<div class="key-point">
+  期权 = 一种"权利合约"。买方付一笔权利金，获得在未来某个时间以约定价格买入（认购）或卖出（认沽）标的资产的权利，但没有义务。
+</div>
+
+<h2>期权交易的结算流程</h2>
+
+<p>期权交易的清算交收和股票类似，但增加了保证金和行权环节：</p>
+
+<div class="flow-diagram">
+期权交易日（T日）：
+  ├── 交易所撮合期权交易
+  ├── 中国结算进行日终清算
+  │     ├── 计算义务方的保证金要求
+  │     └── 计算权利金的应收应付
+  └── 权利金 T+1 交收
+
+每日盯市（每天）：
+  ├── 中国结算根据标的资产价格重新计算保证金
+  └── 如果保证金不足，通知追缴
+
+行权日：
+  ├── 买方选择是否行权
+  ├── 中国结算处理行权指派
+  │     ├── 认购期权：卖方按约定价格卖出标的股票
+  │     └── 认沽期权：卖方按约定价格买入标的股票
+  └── 行权交收 T+1 完成
+</div>
+
+<h2>保证金：期权的核心风控</h2>
+
+<p>期权买方最大损失就是权利金，但期权卖方（义务方）的潜在损失是无限的。所以中国结算要求卖方缴纳<strong>保证金</strong>。</p>
+
+<div class="analogy">
+  保证金就像租车时的"押金"——你承诺在约定时间还车（履行义务），租车公司先收一笔押金，确保你不会跑路。
+</div>
+
+<table>
+  <tr><th>角色</th><th>保证金要求</th><th>原因</th></tr>
+  <tr><td>期权买方</td><td>不需要</td><td>最大损失已知（权利金），风险有限</td></tr>
+  <tr><td>期权卖方</td><td>必须缴纳</td><td>潜在损失无限，需要担保</td></tr>
+</table>
+
+<div class="warning">
+  保证金不是一次性的——中国结算每天根据标的资产价格重新计算（"盯市"）。如果价格波动导致保证金不足，卖方会被要求追缴，否则可能被强制平仓。
+</div>
+
+<h2>行权：期权的特殊环节</h2>
+
+<p>行权是期权独有的——买方决定是否行使权利。</p>
+
+<p>A股的期权是<strong>欧式期权</strong>，只能在到期日行权。行权后：</p>
+
+<ol style="margin: 12px 0 12px 20px; font-size: 0.95rem;">
+  <li><strong>认购期权行权</strong>：买方按约定价格（行权价）买入标的股票，卖方按行权价卖出</li>
+  <li><strong>认沽期权行权</strong>：买方按约定价格卖出标的股票，卖方按行权价买入</li>
+</ol>
+
+<div class="key-point">
+  行权后的股票交收走的是普通的A股交收流程（T+1），只是价格是事先约定的行权价，不是市场价。
+</div>
+
+<h2>中国结算在期权市场的角色</h2>
+
+<p>期权市场中，中国结算的职责比股票市场更重：</p>
+
+<table>
+  <tr><th>职责</th><th>内容</th></tr>
+  <tr><td><strong>保证金管理</strong></td><td>计算、收取、退还保证金</td></tr>
+  <tr><td><strong>每日盯市</strong></td><td>根据标的资产价格变化，重新计算保证金要求</td></tr>
+  <tr><td><strong>行权处理</strong></td><td>接收行权申报、指派义务方、完成行权交收</td></tr>
+  <tr><td><strong>风险处置</strong></td><td>卖方违约时，动用保证金完成交收</td></tr>
+</table>
+
+<div class="success">
+  期权的清算交收比股票复杂，核心在于"保证金盯市"和"行权处理"——这两个环节是期权独有的，也是风险最集中的地方。
+</div>
+
+<h2>期权 vs 股票结算对比</h2>
+
+<table>
+  <tr><th>对比项</th><th>A股股票</th><th>期权</th></tr>
+  <tr><td>交收周期</td><td>T+1</td><td>权利金T+1，行权交收T+1</td></tr>
+  <tr><td>保证金</td><td>不需要</td><td>卖方必须缴纳</td></tr>
+  <tr><td>盯市</td><td>不需要</td><td>每天重新计算</td></tr>
+  <tr><td>行权</td><td>没有</td><td>到期日买方决定是否行权</td></tr>
+  <tr><td>违约风险</td><td>较低</td><td>较高（卖方可能无力履约）</td></tr>
+</table>
+
+<h2>一句话总结</h2>
+
+<div class="oneliner">
+  期权结算比股票多了保证金盯市和行权处理两个核心环节；卖方必须缴纳保证金并接受每日盯市，行权后走标准A股交收流程。
+</div>
+
+<h2>自检题</h2>
+
+<details class="quiz">
+  <summary>Q1：为什么期权卖方需要缴纳保证金，买方不需要？</summary>
+  <div class="content">因为买方最大损失已知（权利金），风险有限；卖方潜在损失无限（如认购期权标的资产可以无限上涨），需要保证金来担保履约能力。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q2：什么是"每日盯市"？</summary>
+  <div class="content">中国结算每天根据标的资产价格变化，重新计算卖方的保证金要求。如果价格波动导致保证金不足，卖方会被要求追缴。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q3：行权后的股票交收走什么流程？</summary>
+  <div class="content">行权后的股票交收走的是普通A股交收流程（T+1），只是价格是事先约定的行权价，不是市场价。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q4：期权的交收周期是什么？</summary>
+  <div class="content">权利金T+1交收，行权交收也是T+1。两个环节分开处理。</div>
+</details>
+
+<nav>
+  <a href="0004-stock-connect-settlement.html">← 上一课：港股通结算机制</a>
+  <a href="0006-securities-firm-overview.html">下一课：证券公司业务全景 →</a>
+</nav>
+
+<div class="footer">第五课 · 期权结算机制 · 来源：中国结算期权结算规则、上交所/深交所期权业务指南</div>
+
+</div>
+</body>
+</html>

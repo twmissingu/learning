@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>第四课：护栏设计与成本控制</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; }
+h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; }
+h2 { color: #1e40af; margin-top: 30px; }
+h3 { color: #374151; }
+.code-block { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9em; }
+.key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.danger { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+th { background: #f8fafc; }
+.flow-diagram { background: #f8fafc; border: 2px solid #e5e7eb; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; font-family: monospace; }
+.nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; }
+.nav a { color: #2563eb; text-decoration: none; }
+.quiz { background: #f0fdf4; border: 2px solid #22c55e; padding: 16px; border-radius: 8px; margin: 20px 0; }
+.quiz summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>第四课：护栏设计与成本控制</h1>
+<p><strong>学习目标</strong>：掌握 Loop 的五种安全机制，能为自己的 loop 设计完整护栏。</p>
+
+<h2>1. 为什么护栏是 loop 的生死线</h2>
+
+<div class="danger">
+<strong>真实案例</strong>：一个没有迭代上限的 loop，因为 agent 反复修改同一行代码但测试始终不过，烧掉了 $200 的 token 才被人发现停掉。
+<br><br>
+<strong>核心原则</strong>：预算是架构的一部分，不是事后加的补丁。
+</div>
+
+<h2>2. 五种必备护栏</h2>
+
+<h3>① 最大迭代数（Hard Cap）</h3>
+<p>loop 最多跑几轮就强制停止。不管你有没有达成目标。</p>
+<table>
+<tr><th>场景</th><th>建议迭代数</th><th>理由</th></tr>
+<tr><td>内容分发</td><td>3 轮（首次 + 2 次重试）</td><td>发布失败通常是格式问题，2 次重试够了</td></tr>
+<tr><td>代码修复</td><td>5 轮</td><td>简单 bug 1-2 轮，复杂 bug 可能需要 3-5 轮</td></tr>
+<tr><td>内容生产</td><td>3 轮</td><td>生成→审核→修改，超过 3 轮说明需求不清</td></tr>
+</table>
+
+<h3>② Token/成本预算</h3>
+<p>设定单次 loop 和每日的 token 上限。</p>
+<div class="code-block">
+<pre>
+# 推荐预算配置
+PER_LOOP_TOKEN_LIMIT = ***    # 单次 loop 上限
+DAILY_TOKEN_LIMIT = 500000    # 每日总上限
+ALERT_AT_PERCENT = 80         # 用到 80% 时告警
+</pre>
+</div>
+
+<div class="key-point">
+<strong>实操建议</strong>：刚开始设低一点（比如 50K/loop），跑几轮看实际消耗再调整。宁可多跑几次手动，不要一次烧太多。
+</div>
+
+<h3>③ 无进展检测（Stall Detection）</h3>
+<p>agent 连续 N 轮没有实质性进展，说明它卡住了。</p>
+<div class="code-block">
+<pre>
+# 无进展判定规则
+STALL_THRESHOLD = 3  # 连续 3 轮输出几乎相同 → 判定卡住
+
+# 判定"几乎相同"的方法：
+# - 代码场景：git diff 输出行数变化 < 5
+# - 内容场景：生成结果与上轮相似度 > 95%
+# - 通用：agent 自己说"我不确定下一步"
+</pre>
+</div>
+
+<h3>④ 超时</h3>
+<p>整个 loop 的最长运行时间。</p>
+<table>
+<tr><th>场景</th><th>建议超时</th><th>理由</th></tr>
+<tr><td>内容分发</td><td>5 分钟</td><td>4 个平台并行发布，每个最多 1 分钟</td></tr>
+<tr><td>代码修复</td><td>15 分钟</td><td>包含跑测试的时间</td></tr>
+<tr><td>内容生产</td><td>10 分钟</td><td>AI 生成图片/视频需要时间</td></tr>
+</table>
+
+<h3>⑤ 失败通知</h3>
+<p>loop 失败时必须通知你，不能静默失败。</p>
+<div class="code-block">
+<pre>
+# 通知渠道
+FAILURE_NOTIFY = "feishu"  # 或 telegram / console
+
+# 通知内容必须包含：
+# - 哪个 loop 失败了
+# - 失败在哪一步
+# - 已重试几次
+# - 失败原因（错误信息）
+# - 建议的人工干预动作
+</pre>
+</div>
+
+<h2>3. 护栏的层次结构</h2>
+
+<div class="flow-diagram">
+┌─────────────────────────────────────────┐
+│         第一层：迭代上限                  │  ← 最外层，防止无限循环
+│  ┌─────────────────────────────────┐    │
+│  │       第二层：Token 预算          │    │  ← 成本控制
+│  │  ┌─────────────────────────┐    │    │
+│  │  │    第三层：无进展检测     │    │    │  ← 智能判断
+│  │  │  ┌─────────────────┐    │    │    │
+│  │  │  │  第四层：超时     │    │    │    │  ← 兜底
+│  │  │  │  ┌───────────┐  │    │    │    │
+│  │  │  │  │ Agent 决策 │  │    │    │    │  ← 核心
+│  │  │  │  └───────────┘  │    │    │    │
+│  │  │  └─────────────────┘    │    │    │
+│  │  └─────────────────────────┘    │    │
+│  └─────────────────────────────────┘    │
+└─────────────────────────────────────────┘
+         │
+         ▼
+    失败通知（任何一层触发都会通知）
+</div>
+
+<h2>4. 你的内容分发 Loop 护栏配置</h2>
+
+<div class="code-block">
+<pre>
+# content-distribution-loop.yaml
+loop:
+  name: content-distribution
+  trigger: manual  # Step 1 先手动
+  
+  goal:
+    description: "内容发布到 4 个平台"
+    verification: "查询发布记录，4 个平台状态均为已发布"
+    
+  guardrails:
+    max_iterations: 3
+    token_budget: 30000
+    timeout_seconds: 300
+    stall_detection:
+      threshold: 2
+      method: "publish_status_unchanged"
+    notify:
+      on_failure: true
+      channel: "console"  # 先在控制台，后改 feishu
+      
+  platforms:
+    - wxGzh    # 公众号
+    - xhs      # 小红书
+    - douyin   # 抖音
+    - wxSph    # 视频号
+</pre>
+</div>
+
+<h2>5. 三种"债务"——Loop 的隐性成本</h2>
+
+<div class="warning">
+<strong>Loop 越好用，三种债务越严重</strong>（来源：Linas Substack）：
+</div>
+
+<table>
+<tr><th>债务类型</th><th>表现</th><th>应对</th></tr>
+<tr><td>质量债务</td><td>loop 输出了"看起来对但实际错"的结果</td><td>验证环节不能省，宁可多检查一轮</td></tr>
+<tr><td>理解债务</td><td>你不理解 loop 为什么做了某个决策</td><td>记录每轮决策理由，定期 review</td></tr>
+<tr><td>依赖债务</td><td>过度依赖 loop，手动能力退化</td><td>定期手动跑一次，保持手感</td></tr>
+</table>
+
+<h2>自检题</h2>
+<div class="quiz">
+<details>
+<summary>Q1: 为什么说"预算是架构的一部分"？</summary>
+<p>因为没有预算的 loop 在设计上就是不完整的。预算不是"用多了再加"的限制器，而是从一开始就要考虑的架构约束，就像建筑的承重墙一样。</p>
+</details>
+<details>
+<summary>Q2: 无进展检测和最大迭代数有什么区别？</summary>
+<p>最大迭代数是"不管有没有进展，跑 N 轮就停"；无进展检测是"如果连续 N 轮没有实质性变化就停"。两者互补：迭代数防止跑太久，无进展检测防止跑空转。</p>
+</details>
+<details>
+<summary>Q3: 你的内容分发 loop 第一版应该设多大的 token 预算？为什么？</summary>
+<p>建议 30K token。内容分发主要是格式转换和 API 调用，不需要大量推理。30K 足够覆盖 4 个平台的适配+发布+验证，如果不够说明逻辑有 bug。</p>
+</details>
+</div>
+
+<div class="nav">
+<a href="0003-designing-content-loop.html">← 上一课：设计你的内容分发 Loop</a>
+<a href="0005-loop-patterns.html">下一课：五种实用 Loop 模式 →</a>
+</div>
+
+<p style="margin-top: 40px; color: #6b7280; font-size: 0.85em;">
+  来源：Louis-François Bouchard "Loop Engineering Explained"、Linas Substack "Loop Engineering Complete Guide"
+</p>
+
+</body>
+</html>

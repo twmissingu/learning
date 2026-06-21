@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4课：WBS与关键路径法——进度管控的骨架</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f5f5; color: #333; line-height: 1.8; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+  .subtitle { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+  h2 { font-size: 1.4rem; color: #16213e; margin: 2rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid #3f51b5; }
+  h3 { font-size: 1.15rem; color: #283593; margin: 1.5rem 0 0.8rem; }
+  p { margin-bottom: 1rem; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+
+  .key-point { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .key-point strong { color: #1565c0; }
+
+  .warning { background: #fff3e0; border-left: 4px solid #e65100; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .warning strong { color: #e65100; }
+
+  .success { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .success strong { color: #2e7d32; }
+
+  .danger { background: #ffebee; border-left: 4px solid #c62828; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+  .danger strong { color: #c62828; }
+
+  .code-block { background: #263238; color: #eeffff; padding: 1rem 1.2rem; margin: 1rem 0; border-radius: 4px; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9rem; overflow-x: auto; white-space: pre; line-height: 1.6; }
+  .code-block .comment { color: #546e7a; }
+  .code-block .highlight { color: #82b1ff; }
+  .code-block .milestone { color: #c792ea; }
+  .code-block .critical { color: #ff5370; }
+
+  .flow-diagram { background: #fff; border: 1px solid #ddd; padding: 1.5rem; margin: 1rem 0; border-radius: 4px; overflow-x: auto; }
+  .flow-diagram .flow-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
+  .flow-diagram .flow-node { display: inline-block; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+  .flow-diagram .flow-critical { background: #ffcdd2; color: #b71c1c; border: 2px solid #ef5350; }
+  .flow-diagram .flow-normal { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+  .flow-diagram .flow-milestone { background: #f3e5f5; color: #6a1b9a; border: 2px solid #ab47bc; }
+  .flow-diagram .flow-arrow { font-size: 1.2rem; color: #999; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: #fff; }
+  th { background: #3f51b5; color: #fff; padding: 0.7rem 1rem; text-align: left; font-weight: 600; font-size: 0.9rem; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+  tr:nth-child(even) { background: #f8f9fa; }
+  tr:hover { background: #e8eaf6; }
+
+  .quiz { background: #fff; border: 2px solid #3f51b5; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .quiz h3 { color: #3f51b5; margin-top: 0; }
+  .quiz ol { margin-left: 1.2rem; }
+  .quiz li { margin-bottom: 1rem; }
+  .quiz .answer { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 0.8rem 1rem; margin-top: 0.5rem; display: none; border-radius: 0 4px 4px 0; }
+  .quiz .show-answer { display: inline-block; background: #3f51b5; color: #fff; padding: 0.3rem 0.8rem; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem; margin-top: 0.5rem; }
+  .quiz .show-answer:hover { background: #303f9f; }
+
+  nav.bottom-nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+  nav.bottom-nav a { color: #3f51b5; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border: 1px solid #3f51b5; border-radius: 4px; }
+  nav.bottom-nav a:hover { background: #3f51b5; color: #fff; }
+
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #999; font-size: 0.8rem; text-align: center; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .col-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 1rem; }
+  .col-box h4 { color: #283593; margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+  .gantt { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.8rem; }
+  .gantt th, .gantt td { padding: 0.4rem 0.3rem; text-align: center; border: 1px solid #ddd; }
+  .gantt th { background: #e8eaf6; color: #333; font-weight: 600; }
+  .gantt .bar { background: #42a5f5; color: #fff; border-radius: 3px; font-weight: 600; }
+  .gantt .bar-critical { background: #ef5350; color: #fff; border-radius: 3px; font-weight: 600; }
+  .gantt .milestone-marker { background: #ab47bc; color: #fff; border-radius: 3px; font-weight: 600; }
+  .gantt .task-name { text-align: left; font-weight: 600; white-space: nowrap; }
+
+  .formula { background: #f5f5f5; border: 1px solid #ddd; padding: 0.8rem 1.2rem; margin: 0.8rem 0; border-radius: 4px; font-family: "SF Mono", monospace; text-align: center; font-size: 1rem; }
+
+  @media (max-width: 700px) {
+    .container { padding: 1rem; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.2rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .flow-diagram .flow-row { flex-direction: column; align-items: flex-start; }
+    .flow-diagram .flow-arrow { transform: rotate(90deg); }
+    nav.bottom-nav { flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第4课：WBS与关键路径法——进度管控的骨架</h1>
+<p class="subtitle">FOCUS二批次项目实战 · 进度管理核心工具</p>
+
+<!-- ==================== 1. WBS ==================== -->
+<h2>一、WBS（Work Breakdown Structure）工作分解结构</h2>
+
+<h3>1.1 什么是WBS</h3>
+<p>WBS是把项目<strong>自上而下逐层分解</strong>为可管理的工作包（Work Package）的层次化结构。它是进度计划、成本估算、资源分配和风险识别的共同基础。</p>
+
+<div class="key-point">
+<strong>核心定义：</strong>WBS是以<strong>可交付成果为导向</strong>的工作层级分解，不是活动清单，也不是组织架构图。最底层元素称为"工作包"（Work Package），是可以估算工期、分配资源、跟踪进度的最小单元。
+</div>
+
+<h3>1.2 WBS三大原则</h3>
+<table>
+  <tr><th>原则</th><th>含义</th><th>实操要点</th></tr>
+  <tr>
+    <td><strong>100%规则</strong></td>
+    <td>WBS必须包含项目范围的全部工作，不能遗漏也不能多余</td>
+    <td>分解完成后，把所有工作包加起来，必须等于项目整体范围</td>
+  </tr>
+  <tr>
+    <td><strong>互不重叠</strong></td>
+    <td>同层级的工作包之间不能有范围重叠（Mutually Exclusive）</td>
+    <td>如果两个工作包都能包含某项任务，说明分解逻辑有问题</td>
+  </tr>
+  <tr>
+    <td><strong>可交付成果导向</strong></td>
+    <td>每一层分解的产出是"名词"（成果），不是"动词"（活动）</td>
+    <td>"完成SDK开发"（成果）vs "开发SDK"（活动）——前者是WBS元素</td>
+  </tr>
+</table>
+
+<h3>1.3 分解层次</h3>
+<div class="code-block"><span class="comment">// WBS典型分解层次</span>
+Level 0: 项目整体          <span class="comment">// FOCUS二批次</span>
+Level 1: 阶段/子项目       <span class="comment">// 开发测试、并行跟账、仿真测试...</span>
+Level 2: 工作包            <span class="comment">// 2606版本、2609版本...</span>
+Level 3: 活动/任务         <span class="comment">// 竖井SDK开发、CCE测试模式切换...</span>
+
+<span class="comment">// 注意：WBS通常分解到Level 2（工作包），Level 3由进度计划管理</span></div>
+
+<h3>1.4 FOCUS项目WBS示例</h3>
+<div class="code-block"><span class="highlight">FOCUS二批次</span>                                   <span class="comment">// Level 0</span>
+├── <span class="highlight">开发测试</span>                                    <span class="comment">// Level 1</span>
+│   ├── <span class="milestone">2606版本</span>  <span class="comment">(7月10日发布)</span>              <span class="comment">// Level 2 工作包</span>
+│   │   ├── 竖井SDK开发                          <span class="comment">// Level 3 活动</span>
+│   │   ├── CCE测试模式切换
+│   │   └── 系统级版本发布
+│   ├── <span class="milestone">2609版本</span>  <span class="comment">(9月30日发布)</span>
+│   │   ├── 期权子系统对接
+│   │   ├── 港股通子系统对接
+│   │   └── 系统级版本发布
+│   └── <span class="milestone">2612版本</span>  <span class="comment">(12月31日发布)</span>
+│       ├── 全量子系统集成
+│       └── 最终版本发布
+├── <span class="highlight">并行跟账</span>
+│   ├── 环境准备
+│   ├── 挡板方案
+│   └── ICP评审
+├── <span class="highlight">仿真测试</span>
+├── <span class="highlight">全网测试</span>
+└── <span class="highlight">单轨切换</span></div>
+
+<div class="warning">
+<strong>国企实操提醒：</strong>FOCUS项目跨6+部门、7个子系统，WBS的分解必须在项目启动会上与所有部门对齐。各部门只认自己参与的工作包，没写进WBS的工作在国企环境里几乎不可能追加资源。
+</div>
+
+<h3>1.5 WBS词典（WBS Dictionary）</h3>
+<p>每个工作包都应有一份WBS词典条目，包含：</p>
+<table>
+  <tr><th>字段</th><th>示例（2606版本-竖井SDK开发）</th></tr>
+  <tr><td>工作包编号</td><td>1.1.1</td></tr>
+  <tr><td>工作包名称</td><td>竖井SDK开发</td></tr>
+  <tr><td>负责部门</td><td>清算开发部</td></tr>
+  <tr><td>可交付成果</td><td>7个子系统的竖井SDK包、单元测试报告</td></tr>
+  <tr><td>验收标准</td><td>SDK编译通过、单元测试覆盖率≥80%、代码Review通过</td></tr>
+  <tr><td>工期估算</td><td>3周（6.15 - 7.05）</td></tr>
+  <tr><td>前置依赖</td><td>技术方案评审通过、开发环境就绪</td></tr>
+  <tr><td>风险</td><td>SDK接口变更导致返工</td></tr>
+</table>
+
+
+<!-- ==================== 2. CPM ==================== -->
+<h2>二、关键路径法（CPM - Critical Path Method）</h2>
+
+<h3>2.1 什么是关键路径</h3>
+<p>关键路径是项目中<strong>工期最长的活动序列</strong>，它决定了项目的最短完成时间。关键路径上的任何活动延迟，都会直接导致项目整体延迟。</p>
+
+<div class="key-point">
+<strong>关键路径 = 总浮动时间为零的活动链。</strong><br>
+项目管理者最重要的工作之一：找到关键路径，然后把资源集中投在上面。
+</div>
+
+<h3>2.2 核心概念</h3>
+
+<div class="two-col">
+  <div class="col-box">
+    <h4>时间参数</h4>
+    <ul>
+      <li><strong>ES（Early Start）</strong>：最早开始时间</li>
+      <li><strong>EF（Early Finish）</strong>：最早完成时间</li>
+      <li><strong>LS（Late Start）</strong>：最晚开始时间</li>
+      <li><strong>LF（Late Finish）</strong>：最晚完成时间</li>
+      <li><strong>Duration</strong>：活动工期</li>
+    </ul>
+  </div>
+  <div class="col-box">
+    <h4>浮动时间</h4>
+    <ul>
+      <li><strong>Total Float</strong> = LS - ES = LF - EF</li>
+      <li><strong>Free Float</strong> = 后续活动ES - 本活动EF</li>
+      <li>Float = 0 → 关键路径上的活动</li>
+      <li>Float > 0 → 有缓冲，可灵活调度</li>
+    </ul>
+  </div>
+</div>
+
+<h3>2.3 正推法与逆推法</h3>
+<div class="code-block"><span class="comment">// 正推法（Forward Pass）—— 计算ES和EF</span>
+ES(起始) = 0
+EF = ES + Duration
+ES(后续活动) = max(所有前置活动的EF)    <span class="comment">// 取最大值</span>
+
+<span class="comment">// 逆推法（Backward Pass）—— 计算LS和LF</span>
+LF(终点) = 项目总工期
+LS = LF - Duration
+LF(前置活动) = min(所有后续活动的LS)    <span class="comment">// 取最小值</span>
+
+<span class="comment">// 浮动时间</span>
+Total Float = LS - ES = LF - EF
+<span class="critical">Float = 0 的活动 → 关键路径</span></div>
+
+<h3>2.4 关键路径的特性</h3>
+<table>
+  <tr><th>特性</th><th>说明</th></tr>
+  <tr><td>决定项目工期</td><td>关键路径的总工期 = 项目的最短可能工期</td></tr>
+  <tr><td>零浮动</td><td>关键路径上每个活动的总浮动时间都为0</td></tr>
+  <tr><td>延迟传导</td><td>关键路径上任何活动延迟1天 = 项目延迟1天</td></tr>
+  <tr><td>可以有多条</td><td>项目可能存在多条关键路径，都要关注</td></tr>
+  <tr><td>动态变化</td><td>非关键路径上的活动如果延迟超过浮动时间，也会变成关键路径</td></tr>
+</table>
+
+<div class="danger">
+<strong>核心公式（必须记住）：</strong><br>
+关键路径上的延迟 = 项目的延迟，没有例外。<br>
+"关键路径上的任务没有'大概按时'，只有'按时'和'延期'。"
+</div>
+
+
+<!-- ==================== 3. FOCUS关键路径分析 ==================== -->
+<h2>三、FOCUS项目关键路径分析</h2>
+
+<h3>3.1 依赖关系链</h3>
+<p>以FOCUS二批次项目的实际依赖关系，构建关键路径：</p>
+
+<div class="flow-diagram">
+  <p style="font-weight:600; margin-bottom:0.8rem; color:#c62828;">红色 = 关键路径活动，零浮动</p>
+  <div class="flow-row">
+    <span class="flow-node flow-critical">工作计划</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-critical">开发竖井SDK</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-critical">切换CCE测试模式</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-milestone">发布2606</span>
+  </div>
+  <div style="text-align:center; font-size:1.2rem; color:#999; margin:0.3rem 0;">&darr;</div>
+  <div class="flow-row">
+    <span class="flow-node flow-critical">部署并行环境</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-critical">并行跟账</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-critical">并轨运行</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-milestone">仿真测试</span>
+  </div>
+  <div style="text-align:center; font-size:1.2rem; color:#999; margin:0.3rem 0;">&darr;</div>
+  <div class="flow-row">
+    <span class="flow-node flow-critical">全网测试</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-critical">单轨切换</span>
+  </div>
+  <p style="margin-top:1rem; color:#888; font-size:0.85rem;">每个红色节点都是关键路径活动——任何一个延误，项目整体延误。</p>
+</div>
+
+<h3>3.2 时间参数计算（简化示例）</h3>
+<table>
+  <tr>
+    <th>活动</th>
+    <th>工期</th>
+    <th>ES</th>
+    <th>EF</th>
+    <th>LS</th>
+    <th>LF</th>
+    <th>Float</th>
+    <th>关键?</th>
+  </tr>
+  <tr>
+    <td>工作计划</td>
+    <td>2周</td>
+    <td>6.01</td>
+    <td>6.14</td>
+    <td>6.01</td>
+    <td>6.14</td>
+    <td>0</td>
+    <td style="color:#c62828; font-weight:700;">YES</td>
+  </tr>
+  <tr>
+    <td>开发竖井SDK</td>
+    <td>3周</td>
+    <td>6.15</td>
+    <td>7.05</td>
+    <td>6.15</td>
+    <td>7.05</td>
+    <td>0</td>
+    <td style="color:#c62828; font-weight:700;">YES</td>
+  </tr>
+  <tr>
+    <td>切换CCE测试模式</td>
+    <td>1周</td>
+    <td>7.06</td>
+    <td>7.10</td>
+    <td>7.06</td>
+    <td>7.10</td>
+    <td>0</td>
+    <td style="color:#c62828; font-weight:700;">YES</td>
+  </tr>
+  <tr>
+    <td style="background:#f3e5f5;">发布2606</td>
+    <td style="background:#f3e5f5;">里程碑</td>
+    <td style="background:#f3e5f5;">7.10</td>
+    <td style="background:#f3e5f5;">7.10</td>
+    <td style="background:#f3e5f5;">7.10</td>
+    <td style="background:#f3e5f5;">7.10</td>
+    <td style="background:#f3e5f5;">0</td>
+    <td style="background:#f3e5f5; color:#6a1b9a; font-weight:700;">MILESTONE</td>
+  </tr>
+  <tr>
+    <td>部署并行环境</td>
+    <td>2周</td>
+    <td>7.11</td>
+    <td>7.25</td>
+    <td>7.11</td>
+    <td>7.25</td>
+    <td>0</td>
+    <td style="color:#c62828; font-weight:700;">YES</td>
+  </tr>
+  <tr>
+    <td>环境准备（并行跟账前置）</td>
+    <td>1周</td>
+    <td>7.11</td>
+    <td>7.18</td>
+    <td>7.18</td>
+    <td>7.25</td>
+    <td>1周</td>
+    <td style="color:#2e7d32;">NO</td>
+  </tr>
+  <tr>
+    <td>并行跟账</td>
+    <td>8周</td>
+    <td>7.26</td>
+    <td>9.20</td>
+    <td>7.26</td>
+    <td>9.20</td>
+    <td>0</td>
+    <td style="color:#c62828; font-weight:700;">YES</td>
+  </tr>
+  <tr>
+    <td>并轨运行</td>
+    <td>2周</td>
+    <td>9.21</td>
+    <td>10.04</td>
+    <td>9.21</td>
+    <td>10.04</td>
+    <td>0</td>
+    <td style="color:#c62828; font-weight:700;">YES</td>
+  </tr>
+  <tr>
+    <td>仿真测试</td>
+    <td>4周</td>
+    <td>10.05</td>
+    <td>11.01</td>
+    <td>10.05</td>
+    <td>11.01</td>
+    <td>0</td>
+    <td style="color:#c62828; font-weight:700;">YES</td>
+  </tr>
+  <tr>
+    <td>全网测试</td>
+    <td>4周</td>
+    <td>11.02</td>
+    <td>11.29</td>
+    <td>11.02</td>
+    <td>11.29</td>
+    <td>0</td>
+    <td style="color:#c62828; font-weight:700;">YES</td>
+  </tr>
+  <tr>
+    <td style="background:#f3e5f5;">单轨切换</td>
+    <td style="background:#f3e5f5;">里程碑</td>
+    <td style="background:#f3e5f5;">12.01</td>
+    <td style="background:#f3e5f5;">12.01</td>
+    <td style="background:#f3e5f5;">12.01</td>
+    <td style="background:#f3e5f5;">12.01</td>
+    <td style="background:#f3e5f5;">0</td>
+    <td style="background:#f3e5f5; color:#6a1b9a; font-weight:700;">MILESTONE</td>
+  </tr>
+</table>
+
+<h3>3.3 关键发现</h3>
+
+<div class="success">
+<strong>2606版本发布（7月10日）是第一个关键里程碑。</strong><br>
+它决定了并行跟账能否按时启动，进而影响整个后半段进度。如果SDK开发延期，后续所有活动顺延——没有缓冲。
+</div>
+
+<div class="warning">
+<strong>环境准备有1周浮动时间：</strong><br>
+"环境准备"不是关键路径上的活动（Float = 1周），但如果超过1周未完成，它就会变成新的关键路径，把"部署并行环境"顶上去。非关键路径不等于不重要。
+</div>
+
+
+<!-- ==================== 4. 进度管控工具 ==================== -->
+<h2>四、进度管控工具</h2>
+
+<h3>4.1 甘特图（Gantt Chart）</h3>
+<p>甘特图是最直观的进度可视化工具——横轴是时间，纵轴是任务，条形长度表示工期。</p>
+
+<div style="overflow-x:auto;">
+<table class="gantt">
+  <tr>
+    <th style="text-align:left; min-width:140px;">活动</th>
+    <th>6月</th>
+    <th>7月</th>
+    <th>8月</th>
+    <th>9月</th>
+    <th>10月</th>
+    <th>11月</th>
+    <th>12月</th>
+  </tr>
+  <tr>
+    <td class="task-name">工作计划</td>
+    <td class="bar-critical" colspan="1">----</td>
+    <td></td><td></td><td></td><td></td><td></td><td></td>
+  </tr>
+  <tr>
+    <td class="task-name">开发竖井SDK</td>
+    <td class="bar-critical">----</td>
+    <td class="bar-critical">----</td>
+    <td></td><td></td><td></td><td></td><td></td>
+  </tr>
+  <tr>
+    <td class="task-name">CCE测试模式切换</td>
+    <td></td>
+    <td class="bar-critical">--</td>
+    <td></td><td></td><td></td><td></td><td></td>
+  </tr>
+  <tr>
+    <td class="task-name">2606发布</td>
+    <td></td>
+    <td class="milestone-marker">M</td>
+    <td></td><td></td><td></td><td></td><td></td>
+  </tr>
+  <tr>
+    <td class="task-name">部署并行环境</td>
+    <td></td>
+    <td class="bar-critical">----</td>
+    <td></td><td></td><td></td><td></td><td></td>
+  </tr>
+  <tr>
+    <td class="task-name">并行跟账</td>
+    <td></td>
+    <td class="bar-critical">--</td>
+    <td class="bar-critical">----</td>
+    <td class="bar-critical">----</td>
+    <td></td><td></td><td></td>
+  </tr>
+  <tr>
+    <td class="task-name">2609发布</td>
+    <td></td><td></td><td></td>
+    <td class="milestone-marker">M</td>
+    <td></td><td></td><td></td>
+  </tr>
+  <tr>
+    <td class="task-name">并轨运行</td>
+    <td></td><td></td><td></td>
+    <td class="bar-critical">--</td>
+    <td class="bar-critical">--</td>
+    <td></td><td></td>
+  </tr>
+  <tr>
+    <td class="task-name">仿真测试</td>
+    <td></td><td></td><td></td><td></td>
+    <td class="bar-critical">----</td>
+    <td class="bar-critical">--</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td class="task-name">全网测试</td>
+    <td></td><td></td><td></td><td></td><td></td>
+    <td class="bar-critical">----</td>
+    <td class="bar-critical">--</td>
+  </tr>
+  <tr>
+    <td class="task-name">2612发布</td>
+    <td></td><td></td><td></td><td></td><td></td><td></td>
+    <td class="milestone-marker">M</td>
+  </tr>
+  <tr>
+    <td class="task-name">单轨切换</td>
+    <td></td><td></td><td></td><td></td><td></td><td></td>
+    <td class="bar-critical">--</td>
+  </tr>
+</table>
+<p style="font-size:0.8rem; color:#888;">图例：<span style="color:#ef5350;">红色</span>=关键路径 | <span style="color:#ab47bc;">紫色M</span>=里程碑 | 时间为近似示意</p>
+</div>
+
+<h3>4.2 里程碑图（Milestone Chart）</h3>
+<p>里程碑是向领导汇报的最佳节点——只展示关键决策点和交付物，不展示细节。</p>
+
+<div class="flow-diagram">
+  <div class="flow-row">
+    <span class="flow-node flow-milestone">6.14<br><small>工作计划确定</small></span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-milestone">7.10<br><small>2606版本发布</small></span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-milestone">9.30<br><small>2609版本发布</small></span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-milestone">12.31<br><small>2612版本发布</small></span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-node flow-critical">单轨切换<br><small>2027 Q1</small></span>
+  </div>
+</div>
+
+<div class="key-point">
+<strong>里程碑汇报话术模板：</strong><br>
+"XX里程碑已完成/未完成。未完成原因：[具体原因]。预计恢复时间：[日期]。需要的支持：[具体资源/决策]。"<br>
+国企领导要听的是<strong>结论+方案</strong>，不是过程描述。
+</div>
+
+<h3>4.3 挣值管理（EVM - Earned Value Management）</h3>
+<p>EVM是衡量项目进度和成本绩效的量化方法，用三个基本参数就能回答"项目是否按时、在预算内"。</p>
+
+<div class="formula">
+<strong>PV（Planned Value 计划价值）</strong>：到某时间点，计划应该完成的工作价值<br>
+<strong>EV（Earned Value 挣值）</strong>：到某时间点，实际完成的工作价值<br>
+<strong>AC（Actual Cost 实际成本）</strong>：到某时间点，实际花费的成本
+</div>
+
+<table>
+  <tr><th>指标</th><th>公式</th><th>含义</th><th>FOCUS项目示例</th></tr>
+  <tr>
+    <td><strong>SPI</strong>（进度绩效指数）</td>
+    <td>SPI = EV / PV</td>
+    <td>SPI &lt; 1 进度落后，SPI &gt; 1 进度超前</td>
+    <td>SPI = 0.85 → 进度落后15%</td>
+  </tr>
+  <tr>
+    <td><strong>CPI</strong>（成本绩效指数）</td>
+    <td>CPI = EV / AC</td>
+    <td>CPI &lt; 1 成本超支，CPI &gt; 1 成本节约</td>
+    <td>CPI = 0.92 → 成本超支8%</td>
+  </tr>
+  <tr>
+    <td><strong>SV</strong>（进度偏差）</td>
+    <td>SV = EV - PV</td>
+    <td>SV &lt; 0 进度落后（金额表示）</td>
+    <td>SV = -50万 → 进度落后价值50万的工作</td>
+  </tr>
+  <tr>
+    <td><strong>CV</strong>（成本偏差）</td>
+    <td>CV = EV - AC</td>
+    <td>CV &lt; 0 成本超支</td>
+    <td>CV = -30万 → 成本超支30万</td>
+  </tr>
+</table>
+
+<div class="warning">
+<strong>FOCUS项目EVM实操：</strong>在国企环境里，"成本"往往不只是钱，更是<strong>人天</strong>。建议用"计划人天"替代PV，用"实际完成工作量对应的人天"替代EV。领导更容易理解"计划投入100人天，实际完成85人天的工作量"。
+</div>
+
+
+<!-- ==================== 5. 进度延期解决 ==================== -->
+<h2>五、解决进度延期的实操方法</h2>
+
+<p>FOCUS项目"进度延期常态化"的根本原因：需求蔓延、资源不足、依赖链过长。以下是经过验证的应对策略：</p>
+
+<h3>5.1 前紧后松（Front Loading）</h3>
+<div class="key-point">
+<strong>核心思想：</strong>给每个任务留buffer，但buffer不分散到各个任务中，而是<strong>集中管理</strong>在关键节点前。<br><br>
+示例：竖井SDK开发估算3周，实际可能2.5周完成。不要在计划里写2.5周，写3周，多出的0.5周作为项目级buffer。
+</div>
+
+<div class="danger">
+<strong>分散buffer的陷阱：</strong>如果每个任务自己留buffer，帕金森定律（工作会自动膨胀到填满可用时间）会让所有buffer都被消耗，最终项目还是延期。集中管理buffer，只在关键路径受到威胁时动用。
+</div>
+
+<h3>5.2 关键路径优先</h3>
+<p>资源分配的铁律：<strong>关键路径上的活动优先获得资源</strong>。</p>
+<ul>
+  <li>开发竖井SDK是关键路径 → 最好的开发人员投入</li>
+  <li>环境准备有1周浮动 → 可以用普通资源</li>
+  <li>如果关键路径和非关键路径争抢同一资源 → 关键路径胜出</li>
+</ul>
+
+<h3>5.3 每日站会（Daily Standup）</h3>
+<table>
+  <tr><th>要素</th><th>做法</th><th>FOCUS项目应用</th></tr>
+  <tr>
+    <td>时间</td>
+    <td>固定时间，15分钟，不超时</td>
+    <td>每天9:30，各子系统负责人轮流发言</td>
+  </tr>
+  <tr>
+    <td>三个问题</td>
+    <td>昨天完成了什么？今天计划做什么？有什么阻塞？</td>
+    <td>重点汇报关键路径活动进展和阻塞</td>
+  </tr>
+  <tr>
+    <td>升级机制</td>
+    <td>阻塞超过24小时未解决 → 升级到PM</td>
+    <td>跨部门依赖阻塞由PM协调，不等人</td>
+  </tr>
+</table>
+
+<h3>5.4 燃尽图（Burndown Chart）</h3>
+<p>燃尽图可视化"剩余工作量随时间的变化"，是发现进度偏差最直观的工具。</p>
+
+<div class="code-block"><span class="comment">// 燃尽图的读法</span>
+Y轴: 剩余工作量（故事点/任务数/人天）
+X轴: 时间（天/周）
+
+<span class="highlight">理想线</span>: 从左上角到右下角的直线
+<span class="critical">实际线</span>: 每天更新的实际剩余量
+
+实际线在理想线上方 → <span class="critical">进度落后</span>
+实际线在理想线下方 → 进度超前
+实际线突然上翘 → <span class="critical">需求变更或发现新工作</span>
+
+<span class="comment">// FOCUS项目建议：每周五下午更新一次，周会上展示</span></div>
+
+<h3>5.5 提前预警机制</h3>
+<div class="danger">
+<strong>预警阈值（FOCUS项目建议）：</strong><br>
+&bull; SPI连续2周 &lt; 0.9 → 项目级预警，PM介入<br>
+&bull; SPI连续4周 &lt; 0.9 → 升级到分管领导<br>
+&bull; 任何关键路径活动延迟超过3天 → 立即预警<br>
+&bull; 任何里程碑延迟超过1周 → 升级到项目指导委员会
+</div>
+
+<h3>5.6 进度恢复策略（当延期已发生）</h3>
+<table>
+  <tr><th>策略</th><th>适用场景</th><th>FOCUS项目示例</th></tr>
+  <tr>
+    <td><strong>赶工（Crashing）</strong></td>
+    <td>关键路径活动，增加资源可缩短工期</td>
+    <td>SDK开发加人，从3人增加到5人</td>
+  </tr>
+  <tr>
+    <td><strong>快速跟进（Fast Tracking）</strong></td>
+    <td>原计划串行的活动改为并行</td>
+    <td>2606发布和并行环境部署同步进行</td>
+  </tr>
+  <tr>
+    <td><strong>范围裁剪</strong></td>
+    <td>协商减少部分功能，保住核心交付</td>
+    <td>2606版本先上5个子系统，剩余2个放到2609</td>
+  </tr>
+  <tr>
+    <td><strong>调整里程碑</strong></td>
+    <td>经过正式审批，推迟交付日期</td>
+    <td>向项目指导委员会申请2606推迟2周</td>
+  </tr>
+</table>
+
+<div class="warning">
+<strong>国企实操提醒：</strong>"范围裁剪"和"调整里程碑"在国企环境里都需要正式审批。提前准备好数据（延期原因、影响分析、备选方案），用EVM数据说话，不要用"感觉"汇报。领导只信数字。
+</div>
+
+
+<!-- ==================== 6. 课后自检题 ==================== -->
+<h2>六、课后自检题</h2>
+
+<div class="quiz">
+<h3>自检题</h3>
+<ol>
+  <li>
+    <strong>FOCUS项目的WBS中，"并行跟账"工作包包含"环境准备"、"挡板方案"和"ICP评审"三个活动。如果新增一个"数据校验"活动，违反了WBS的哪个原则？为什么？</strong>
+    <button class="show-answer" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">显示参考答案</button>
+    <div class="answer">
+      <strong>参考答案：</strong>不一定违反原则，但需要注意两点：(1) 如果"数据校验"与现有活动有范围重叠，违反"互不重叠"原则；(2) 如果"数据校验"属于项目范围但之前遗漏了，说明原WBS违反了"100%规则"——没有覆盖全部工作。正确做法是先确认"数据校验"是否在项目范围内，再决定是作为新工作包添加还是归入现有工作包。
+    </div>
+  </li>
+  <li>
+    <strong>FOCUS项目中，"环境准备"的总浮动时间为1周。这意味着什么？如果环境准备实际花了3周才完成，对项目有什么影响？</strong>
+    <button class="show-answer" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">显示参考答案</button>
+    <div class="answer">
+      <strong>参考答案：</strong>总浮动1周意味着"环境准备"最多可以延迟1周而不影响项目总工期。原计划1周完成，最多可以2周完成。如果实际花了3周（超出计划2周），则超过浮动时间1周，会导致后续"部署并行环境"延迟1周启动，进而影响并行跟账的开始时间。此时"环境准备"会从非关键路径活动升级为关键路径活动。
+    </div>
+  </li>
+  <li>
+    <strong>FOCUS项目某子系统的SPI=0.82，已持续3周。作为PM，你应该采取哪些具体行动？按优先级排序。</strong>
+    <button class="show-answer" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">显示参考答案</button>
+    <div class="answer">
+      <strong>参考答案：</strong>优先级排序：(1) <strong>立即分析原因</strong>——是需求变更、资源不足、技术阻塞还是估算不准？(2) <strong>评估对关键路径的影响</strong>——该子系统是否在关键路径上？(3) <strong>如果在关键路径上</strong>——升级到分管领导，申请额外资源（赶工）或将部分功能推迟到下一版本（范围裁剪）；(4) <strong>如果不在关键路径上</strong>——计算剩余浮动时间，如果浮动足够则暂不升级，但必须在周报中标注预警；(5) <strong>无论哪种情况</strong>——更新风险登记表，通知相关方，调整项目计划并经审批。
+    </div>
+  </li>
+</ol>
+</div>
+
+
+<!-- ==================== 导航 ==================== -->
+<nav class="bottom-nav">
+  <a href="0003-soe-project-special.html">&larr; 上一课：国企项目管理的特殊性</a>
+  <a href="0005-quality-gate.html">下一课：质量门禁机制 &rarr;</a>
+</nav>
+<nav class="bottom-nav" style="border-top:none; margin-top:0.5rem; padding-top:0;">
+  <a href="index.html" style="border:none; padding:0.3rem 0;">课程索引</a>
+</nav>
+
+<footer>
+  知识来源：PMBOK第七版 第6章（进度管理）、《项目管理知识体系指南》<br>
+  案例基于FOCUS二批次证券清算系统迁移项目（2026.06-2027.12）
+</footer>
+
+</div>
+</body>
+</html>

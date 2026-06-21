@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五课：财政政策——政府如何花钱和收钱</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 2rem 1rem; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; color: #0f3460; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+  h3 { font-size: 1.1rem; color: #16213e; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 1rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+  .key-point, .warning, .success, .danger { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+  .key-point { background: #e8f4fd; border-left: 4px solid #2196F3; }
+  .warning { background: #fff3cd; border-left: 4px solid #ffc107; }
+  .success { background: #d4edda; border-left: 4px solid #28a745; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; }
+  .key-point strong, .warning strong, .success strong, .danger strong { display: block; margin-bottom: 0.3rem; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 8px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h4 { color: #0f3460; margin-bottom: 0.5rem; font-size: 1rem; }
+  .story { background: #f0f0f0; border-radius: 8px; padding: 1.2rem; margin: 1.5rem 0; font-style: italic; }
+  .story::before { content: "📖 "; }
+  .case-study { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+  .case-study h4 { color: #e74c3c; margin-bottom: 0.8rem; }
+  .case-study .timeline { border-left: 3px solid #3498db; padding-left: 1rem; margin: 1rem 0; }
+  .case-study .timeline p { margin-bottom: 0.5rem; }
+  .case-study .timeline strong { color: #2c3e50; }
+  .invest-link { background: #fff8e1; border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 4px solid #ff9800; }
+  .invest-link::before { content: "💰 投资视角："; font-weight: bold; display: block; margin-bottom: 0.3rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+  th { background: #f1f3f5; font-weight: 600; }
+  .quiz { margin: 2rem 0; }
+  .quiz details { background: white; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .quiz summary { padding: 1rem 1.2rem; cursor: pointer; font-weight: 500; background: #f8f9fa; }
+  .quiz summary:hover { background: #e9ecef; }
+  .quiz .answer { padding: 1rem 1.2rem; border-top: 1px solid #dee2e6; }
+  .nav { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+  .nav a { color: #0f3460; text-decoration: none; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; }
+  .source { color: #999; font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+  .flow-diagram { background: #1a1a2e; color: #e2e8f0; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第五课：财政政策</h1>
+<p class="subtitle">政府如何花钱和收钱 ｜ 学习时间：约35分钟</p>
+
+<div class="key-point">
+<strong>课程目标</strong>
+理解政府如何通过"花钱"和"收钱"来调控经济，财政政策和货币政策如何配合，以及财政政策对投资的影响。
+</div>
+
+<h2>一、财政政策是什么</h2>
+
+<p>如果说货币政策是央行"调节水龙头"（控制钱的流量），那财政政策就是政府"直接花钱"（把钱花到需要的地方）。</p>
+
+<div class="card-grid">
+<div class="card">
+<h4>收入端（收钱）</h4>
+<ul>
+<li><strong>税收：</strong>增值税、所得税、消费税等</li>
+<li><strong>非税收入：</strong>国企利润、土地出让金等</li>
+<li><strong>发债：</strong>国债、地方债</li>
+</ul>
+</div>
+<div class="card">
+<h4>支出端（花钱）</h4>
+<ul>
+<li><strong>基建投资：</strong>修路、修桥、修地铁</li>
+<li><strong>民生支出：</strong>教育、医疗、社保</li>
+<li><strong>转移支付：</strong>给地方、给企业、给个人</li>
+</ul>
+</div>
+</div>
+
+<div class="story">
+政府就像一个家庭的"家长"。收工资（税收），付房贷（基建）、买菜（民生）、给孩子零花钱（转移支付）。如果工资不够花，就刷信用卡（发债）。
+</div>
+
+<h2>二、财政政策的两种方向</h2>
+
+<div class="card-grid">
+<div class="card">
+<h4>扩张性财政（积极财政）</h4>
+<p><strong>做法：</strong>减税 + 增加支出</p>
+<p><strong>效果：</strong>企业和个人手里钱更多 → 消费投资增加 → 经济升温</p>
+<p><strong>场景：</strong>经济衰退时</p>
+<p><strong>代价：</strong>财政赤字增加，政府债务上升</p>
+</div>
+<div class="card">
+<h4>紧缩性财政（保守财政）</h4>
+<p><strong>做法：</strong>加税 + 减少支出</p>
+<p><strong>效果：</strong>政府收走更多钱 → 消费投资减少 → 经济降温</p>
+<p><strong>场景：</strong>经济过热、通胀高企时</p>
+<p><strong>好处：</strong>财政盈余，债务下降</p>
+</div>
+</div>
+
+<div class="invest-link">
+<strong>投资者关注点：</strong><br>
+- 积极财政 → 基建股、建材股、工程机械股受益<br>
+- 减税 → 企业利润增加，利好股市整体<br>
+- 发债增加 → 债券供给增加，可能压低债券价格
+</div>
+
+<h2>三、中国的财政特色：地方债和土地财政</h2>
+
+<h3>地方政府的"钱袋子"</h3>
+
+<div class="flow-diagram">
+        地方政府收入来源
+        ┌───────────┼───────────┐
+        ↓           ↓           ↓
+    税收分成     土地出让金    地方债
+    (约50%)      (约30%)     (约20%)
+        ↓           ↓           ↓
+    增值税、      卖地给       专项债
+    所得税等      开发商       一般债
+</div>
+
+<div class="warning">
+<strong>土地财政的问题</strong>
+地方政府严重依赖卖地收入（部分城市超50%）。房价涨 → 卖地收入多 → 有钱搞建设 → 基建改善 → 房价再涨。<br><br>
+但房价跌 → 卖地收入锐减 → 财政紧张 → 基建放缓 → 经济下行。<br><br>
+<strong>2022年以来的土地出让金下滑，是地方政府财政困难的重要原因。</strong>
+</div>
+
+<div class="case-study">
+<h4>案例：地方债置换（2015-2018）</h4>
+<div class="timeline">
+<p><strong>问题：</strong>地方政府通过"城投公司"借了大量隐性债务，利率高、不透明</p>
+<p><strong>解决方案：</strong>用低利率的地方政府债券置换高利率的隐性债务</p>
+<p><strong>规模：</strong>累计置换约12万亿元</p>
+<p><strong>效果：</strong>降低了地方政府利息负担，但债务总量并未减少</p>
+</div>
+</div>
+
+<h2>四、财政政策 vs 货币政策</h2>
+
+<table>
+<tr><th>维度</th><th>货币政策</th><th>财政政策</th></tr>
+<tr><td>主导方</td><td>央行</td><td>财政部/国务院</td></tr>
+<tr><td>作用方式</td><td>调节利率和流动性</td><td>直接花钱或减税</td></tr>
+<tr><td>见效速度</td><td>较快（3-6个月）</td><td>较慢（6-12个月）</td></tr>
+<tr><td>精准度</td><td>间接，通过市场传导</td><td>直接，可定向投放</td></tr>
+<tr><td>副作用</td><td>可能推高资产泡沫</td><td>增加政府债务</td></tr>
+</table>
+
+<div class="key-point">
+<strong>最佳组合：货币政策+财政政策"双宽松"</strong>
+当经济严重衰退时，单靠降息不够（企业不愿借钱），需要财政直接花钱创造需求。<br><br>
+<strong>2020年就是典型：</strong>央行降息降准 + 政府发行特别国债1万亿 + 地方专项债3.75万亿 → 快速托底经济。
+</div>
+
+<h2>五、财政政策的投资信号</h2>
+
+<h3>关注这些指标</h3>
+
+<table>
+<tr><th>指标</th><th>含义</th><th>投资信号</th></tr>
+<tr><td>财政赤字率</td><td>赤字/GDP</td><td>赤字率↑ = 积极财政 = 利好基建</td></tr>
+<tr><td>专项债额度</td><td>地方政府专项债发行计划</td><td>额度↑ = 基建投资↑ = 利好相关板块</td></tr>
+<tr><td>特别国债</td><td>中央政府发行的特殊国债</td><td>发行 = 重大刺激信号</td></tr>
+<tr><td>减税规模</td><td>全年减税降费目标</td><td>规模↑ = 企业利润↑ = 利好股市</td></tr>
+</table>
+
+<div class="invest-link">
+<strong>两会是重要的财政政策观察窗口</strong><br><br>
+每年3月的全国两会，政府工作报告会公布：<br>
+- GDP增长目标（反映政策意图）<br>
+- 财政赤字率（反映积极程度）<br>
+- 专项债额度（反映基建力度）<br>
+- 减税降费规模（反映对企业支持力度）<br><br>
+这些数字直接影响市场预期和板块表现。
+</div>
+
+<div class="case-study">
+<h4>案例：2023年"一揽子化债"</h4>
+<div class="timeline">
+<p><strong>背景：</strong>地方政府债务压力大，城投风险上升</p>
+<p><strong>政策：</strong>中央推出1.5万亿特殊再融资债券，帮助地方化债</p>
+<p><strong>影响：</strong>城投债风险下降，基建投资预期改善</p>
+<p><strong>市场反应：</strong>基建板块短期上涨，城投债利差收窄</p>
+</div>
+</div>
+
+<h2>六、财政政策的局限性</h2>
+
+<div class="warning">
+<strong>财政政策不是万能的</strong>
+<ol>
+<li><strong>挤出效应：</strong>政府借钱太多 → 推高利率 → 挤出民间投资</li>
+<li><strong>效率问题：</strong>政府花钱的效率通常低于市场</li>
+<li><strong>债务风险：</strong>过度举债可能引发债务危机</li>
+<li><strong>时滞问题：</strong>从政策出台到见效需要时间</li>
+</ol>
+</div>
+
+<div class="success">
+<strong>本课核心收获</strong>
+<ol>
+<li>财政政策 = 政府通过"收钱"和"花钱"调控经济</li>
+<li>扩张性财政（减税+增支）刺激经济，紧缩性财政（加税+减支）抑制过热</li>
+<li>中国地方债和土地财政是特色问题</li>
+<li>财政+货币"双宽松"是经济严重衰退时的最佳组合</li>
+<li>关注两会、赤字率、专项债额度等财政政策信号</li>
+</ol>
+</div>
+
+<h2>自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>1. 财政政策和货币政策的主要区别是什么？</summary>
+<div class="answer">
+<p><strong>货币政策</strong>由央行主导，通过利率和流动性间接影响经济。<br>
+<strong>财政政策</strong>由政府主导，通过直接支出和税收直接影响经济。<br>
+货币政策见效快但不精准，财政政策见效慢但可定向。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 为什么地方政府依赖土地财政是个问题？</summary>
+<div class="answer">
+<p>土地财政形成了"房价-财政"的脆弱循环：房价涨 → 卖地收入多 → 财政充裕；房价跌 → 卖地收入锐减 → 财政困难。这种依赖让地方政府有动力推高地价，但也让财政收入极不稳定。</p>
+</div>
+</details>
+
+<details>
+<summary>3. 如果政府宣布发行1万亿特别国债用于基建，你会关注哪些投资机会？</summary>
+<div class="answer">
+<p><strong>直接受益板块：</strong><br>
+- 基建股（中国建筑、中国中铁等）<br>
+- 建材股（水泥、钢铁）<br>
+- 工程机械（三一重工等）<br><br>
+<strong>间接受益：</strong>基建改善 → 经济预期好转 → 股市整体情绪改善</p>
+</div>
+</details>
+</div>
+
+<div class="nav">
+<a href="0004-monetary-policy.html">← 上一课</a>
+<a href="0006-interest-rate-asset-price.html">下一课：利率与资产价格 →</a>
+</div>
+
+<div class="source">
+知识来源：财政部官网、政府工作报告、《财政学》陈共
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第十一课：跨部门协调——国企政治智慧与协作机制</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; background: #f5f5f5; }
+  h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; font-size: 1.6rem; }
+  h2 { color: #1e40af; margin-top: 36px; font-size: 1.3rem; }
+  h3 { color: #374151; margin-top: 24px; font-size: 1.1rem; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0 10px 24px; }
+  li { margin: 4px 0; }
+  .key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  .warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  .success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  .danger { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+  .code-block { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9em; margin: 16px 0; }
+  .flow-diagram { background: #f8fafc; border: 2px solid #e5e7eb; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; font-family: monospace; line-height: 1.6; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+  th { background: #f8fafc; font-weight: 600; }
+  tr:nth-child(even) { background: #fafbfc; }
+  .quiz { background: #f0fdf4; border: 2px solid #22c55e; padding: 16px; border-radius: 8px; margin: 20px 0; }
+  .quiz summary { cursor: pointer; font-weight: 600; }
+  .quiz p { margin: 8px 0 0 0; }
+  nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  nav a { color: #2563eb; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .source { margin-top: 32px; padding-top: 12px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 0.85em; }
+  .strategy-card { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .strategy-card strong { color: #1e40af; }
+</style>
+</head>
+<body>
+
+<h1>第十一课：跨部门协调——国企政治智慧与协作机制</h1>
+<p><strong>学习目标</strong>：掌握跨部门协调的理论框架和实操技巧，能在FOCUS项目等多部门协作场景中识别利益相关方、建立协调机制、有效处理冲突。</p>
+
+<!-- ==================== 1. 跨部门协调的挑战 ==================== -->
+<h2>1. 跨部门协调的挑战</h2>
+
+<p>跨部门协调是中层管理者最头疼的工作之一。技术问题可以靠个人能力解决，但跨部门问题必须靠<strong>机制和政治智慧</strong>。</p>
+
+<h3>1.1 五大典型挑战</h3>
+
+<table>
+<tr><th>挑战</th><th>表现</th><th>FOCUS项目举例</th></tr>
+<tr><td><strong>目标不一致</strong></td><td>各部门有自己的KPI和优先级</td><td>技术开发一部赶版本发布，系统运行部要保障稳定，双方节奏冲突</td></tr>
+<tr><td><strong>资源竞争</strong></td><td>都在争同一批有限资源</td><td>服务器、测试环境、DBA支持等资源多项目共享</td></tr>
+<tr><td><strong>信息不对称</strong></td><td>不了解对方的约束和困难</td><td>你不了解系统运行部的变更审批流程有多长</td></tr>
+<tr><td><strong>责任模糊</strong></td><td>谁来做、谁负责不清晰</td><td>接口联调出问题，开发说运行环境有问题，运行说代码有bug</td></tr>
+<tr><td><strong>国企特点</strong></td><td>层级文化、"不求有功但求无过"</td><td>对方部门不愿主动配合，怕担责任，等领导发话才动</td></tr>
+</table>
+
+<div class="warning">
+<strong>关键认知</strong>：跨部门协调的本质不是"让大家配合你"，而是<strong>找到各方的利益交汇点</strong>，让配合成为对方的理性选择。你不能命令同级部门，只能通过机制、利益和关系来驱动。
+</div>
+
+<h3>1.2 国企跨部门协调的特殊性</h3>
+
+<div class="key-point">
+<strong>国企特点</strong>：(1) 部门墙更厚——部门负责人是处级/局级干部，不会轻易给同级面子；(2) 决策链更长——跨部门的事需要双方领导甚至更上级拍板；(3) "政治正确"很重要——公开场合不能让对方丢面子；(4) 人情关系是润滑剂——机制之外的关系网络往往决定成败。
+</div>
+
+<!-- ==================== 2. 跨部门协调的理论框架 ==================== -->
+<h2>2. 跨部门协调的理论框架</h2>
+
+<h3>2.1 利益相关者分析（Stakeholder Analysis）</h3>
+
+<p>跨部门协调的第一步不是"找人帮忙"，而是<strong>系统性地识别所有利益相关方</strong>，理解他们的角色、诉求和影响力。</p>
+
+<p><strong>三步分析法：</strong></p>
+<ol>
+  <li><strong>识别</strong>：列出所有相关部门和关键人物</li>
+  <li><strong>分类</strong>：按角色分为决策者、执行者、受影响者</li>
+  <li><strong>分析</strong>：理解每个部门的核心诉求和影响力</li>
+</ol>
+
+<h3>2.2 FOCUS项目利益相关者分析</h3>
+
+<table>
+<tr><th>部门</th><th>角色</th><th>核心诉求</th><th>影响力</th></tr>
+<tr><td>技术开发一部</td><td>协作方</td><td>自己的版本按时发布，不被拖累</td><td>高</td></tr>
+<tr><td>系统运行部</td><td>资源提供方</td><td>系统稳定、不出事、流程合规</td><td>高</td></tr>
+<tr><td>深交所</td><td>外部接口方</td><td>接口规范、按时对接、数据准确</td><td>中</td></tr>
+<tr><td>香港结算</td><td>外部接口方</td><td>跨境业务合规、系统互通</td><td>中</td></tr>
+<tr><td>总部信科二部</td><td>技术支撑方</td><td>技术标准统一、架构合理</td><td>中</td></tr>
+<tr><td>总部基金业务部</td><td>需求方</td><td>业务需求被满足、功能按时上线</td><td>中</td></tr>
+<tr><td>北分数据管理部</td><td>数据配合方</td><td>数据迁移准确、不影响现有业务</td><td>中</td></tr>
+<tr><td>北分技术开发三部</td><td>协作方</td><td>接口联调顺利、不影响自身进度</td><td>中</td></tr>
+</table>
+
+<div class="key-point">
+<strong>分析的价值</strong>：做利益相关者分析不是走形式。它帮你回答三个关键问题：(1) 谁能帮你推进？(2) 谁可能阻碍你？(3) 每个部门的"开关"在哪里？——知道对方要什么，你才能给出对方配合的理由。
+</div>
+
+<h3>2.3 影响力-利益矩阵（Power-Interest Grid）</h3>
+
+<table>
+<tr><th>影响力 \ 利益</th><th>高利益</th><th>低利益</th></tr>
+<tr><td><strong>高影响力</strong></td><td><strong>重点管理</strong>：密切协作、定期沟通<br>如：系统运行部、技术开发一部</td><td><strong>保持满意</strong>：尊重其权威、关键时请求支持<br>如：分管领导</td></tr>
+<tr><td><strong>低影响力</strong></td><td><strong>保持知情</strong>：定期通报进展<br>如：北分数据管理部</td><td><strong>监控</strong>：最低限度沟通<br>如：其他非相关业务部门</td></tr>
+</table>
+
+<div class="success">
+<strong>实操建议</strong>：FOCUS项目涉及6+部门，不可能平均用力。用影响力-利益矩阵把精力聚焦在"高影响力+高利益"的部门上——系统运行部和技术开发一部是关键中的关键。
+</div>
+
+<!-- ==================== 3. 协调机制建设 ==================== -->
+<h2>3. 协调机制建设</h2>
+
+<p>跨部门协调不能靠"临时找人"，必须<strong>建立机制</strong>。机制的作用是：减少沟通成本、明确责任、形成可预期的协作节奏。</p>
+
+<h3>3.1 定期沟通机制</h3>
+
+<table>
+<tr><th>机制</th><th>频率</th><th>参与者</th><th>目的</th></tr>
+<tr><td><strong>周例会</strong></td><td>每周</td><td>关键部门接口人</td><td>同步进展、暴露问题、协调下周工作</td></tr>
+<tr><td><strong>月度协调会</strong></td><td>每月</td><td>各部门负责人</td><td>跨部门问题升级处理、资源协调</td></tr>
+<tr><td><strong>专题会</strong></td><td>按需</td><td>相关人员</td><td>针对特定问题的临时会议，有结论即散</td></tr>
+</table>
+
+<div class="warning">
+<strong>会议纪律</strong>：跨部门会议最容易变成"甩锅大会"。PM必须控制会议节奏——只讨论需要协调的事项，不追责，不开成汇报会。会议要有明确的议题、议程和输出（Action Item + 责任人 + 截止日期）。
+</div>
+
+<h3>3.2 联合工作组（Joint Working Group）</h3>
+
+<p>对于关键依赖，建立联合工作组是最有效的协调方式：</p>
+
+<ul>
+  <li><strong>组成</strong>：各方指定固定接口人，代表本部门参与</li>
+  <li><strong>职责</strong>：明确各方的交付物、时间节点和质量标准</li>
+  <li><strong>频率</strong>：关键阶段每日同步，常规阶段每周同步</li>
+  <li><strong>输出</strong>：联合工作纪要，各方签字确认</li>
+</ul>
+
+<div class="key-point">
+<strong>FOCUS实践</strong>：FOCUS项目涉及证券清算系统迁移，7个子系统跨6+部门。在并行跟账阶段，应建立"并行跟账联合工作组"，由技术开发一部、系统运行部、北分技术开发三部各出接口人，每日同步跟账数据差异，确保切换前数据一致性。
+</div>
+
+<h3>3.3 问题升级机制</h3>
+
+<div class="flow-diagram">
+<pre>
+┌──────────────────────────────────────────────────────────────────┐
+│                      问题升级机制                                  │
+│                                                                  │
+│  第1步：执行层直接沟通                                             │
+│  ├── 双方接口人自行协商解决                                        │
+│  └── 时限：24小时内响应                                           │
+│                                                                  │
+│  第2步：双方负责人协调                                             │
+│  ├── 各部门科室负责人介入协商                                      │
+│  └── 时限：48小时内解决                                           │
+│                                                                  │
+│  第3步：分管领导协调                                               │
+│  ├── 双方分管领导出面协调                                          │
+│  └── 时限：1周内解决                                              │
+│                                                                  │
+│  第4步：主要领导决策                                               │
+│  └── 提交总经理办公会/党委会决策                                    │
+│                                                                  │
+│  关键原则：每一级都要限时，超时自动升级                              │
+└──────────────────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<div class="danger">
+<strong>升级不等于告状</strong>：在国企里，"升级"很容易被理解为"打小报告"。升级的正确方式是：先通知对方"如果X日前无法解决，我需要向双方领导汇报"——给对方压力，也给对方面子。突然升级会破坏信任关系。
+</div>
+
+<!-- ==================== 4. 协调技巧 ==================== -->
+<h2>4. 协调技巧</h2>
+
+<h3>4.1 找对人</h3>
+
+<p>跨部门协调的第一步是<strong>找到真正能推动事情的人</strong>。</p>
+
+<ul>
+  <li><strong>识别决策者</strong>：名义上的负责人不一定是真正的决策者，要了解对方部门的汇报关系和实际决策权</li>
+  <li><strong>找到执行者</strong>：决策者拍板后，真正干活的人是谁？直接和执行者建立联系</li>
+  <li><strong>建立关系网络</strong>：在对方部门有"熟人"，关键时刻能帮你传话、推动</li>
+</ul>
+
+<div class="key-point">
+<strong>FOCUS实践</strong>：系统运行部的资源分配，名义上由运维科负责人决定，但实际上需要分管副总签字。如果你只和运维科沟通，可能等很久。了解决策链，该找谁找谁，但要注意——越级沟通前最好先和直接负责人打招呼。
+</div>
+
+<h3>4.2 给面子</h3>
+
+<p>国企文化中，"面子"是重要的非正式货币。</p>
+
+<ul>
+  <li><strong>功劳分享</strong>：汇报时主动提及对方部门的贡献，"这个成果离不开系统运行部的大力支持"</li>
+  <li><strong>公开表扬</strong>：在跨部门会议上肯定对方的工作，私下提意见</li>
+  <li><strong>给台阶</strong>：对方犯了错，不在公开场合追究，私下沟通解决</li>
+</ul>
+
+<div class="warning">
+<strong>面子的杠杆效应</strong>：你给对方面子，对方在关键时刻也会给你面子。这不是虚伪，而是国企环境中有效的润滑机制。今天你表扬了系统运行部的配合，下次他们资源紧张时会优先考虑你。
+</div>
+
+<h3>4.3 建机制</h3>
+
+<p>用机制代替人情，让协作有章可循：</p>
+
+<ul>
+  <li><strong>会议纪要</strong>：每次协调会都形成纪要，明确Action Item、责任人、截止日期</li>
+  <li><strong>邮件确认</strong>：口头达成一致后，发邮件确认"根据今天讨论，XX由YY负责，ZZ日前完成"</li>
+  <li><strong>明确责任人</strong>：每个事项必须有唯一责任人，不能是"大家共同负责"</li>
+  <li><strong>时间节点</strong>：每个交付物有明确的截止日期，而不是"尽快"</li>
+</ul>
+
+<h3>4.4 留痕迹</h3>
+
+<div class="danger">
+<strong>国企生存法则</strong>：重要沟通必须有书面记录。这不是不信任，而是保护自己。没有书面记录的决策，事后可能被否认；没有邮件确认的承诺，可能被遗忘。"口说无凭"在国企尤其致命。
+</div>
+
+<ul>
+  <li><strong>重要沟通有书面记录</strong>：会议纪要、邮件往来、微信截图（重要事项）</li>
+  <li><strong>决策有会议纪要</strong>：谁做的决策、什么时间、基于什么信息</li>
+  <li><strong>变更走审批流程</strong>：需求变更、方案变更、计划变更，都要有正式的变更记录</li>
+</ul>
+
+<!-- ==================== 5. FOCUS项目跨部门协调实战 ==================== -->
+<h2>5. FOCUS项目跨部门协调实战</h2>
+
+<h3>5.1 场景1：系统运行部资源紧张</h3>
+
+<div class="strategy-card">
+<strong>问题</strong>：服务器资源未按时到位，影响测试环境搭建，可能推迟联调计划。
+<br><br>
+<strong>根因分析</strong>：系统运行部同时服务多个项目，资源池有限；FOCUS项目的需求优先级在对方看来不是最高的。
+<br><br>
+<strong>应对策略</strong>：
+<ul>
+  <li><strong>提前2周提需求</strong>：不临时提需求，给对方充足的排期时间</li>
+  <li><strong>给领导汇报</strong>：在项目周报中明确写"依赖系统运行部X月X日前提供服务器资源，当前状态：待确认"，让领导关注</li>
+  <li><strong>用风险驱动</strong>：向系统运行部说明"如果资源不到位，将影响X节点，风险等级为高"，让对方理解紧迫性</li>
+  <li><strong>给选择题</strong>：如果资源确实紧张，提供替代方案——"能否先给部分资源，我们先搭基础环境？"</li>
+</ul>
+</div>
+
+<h3>5.2 场景2：技术开发一部配合不及时</h3>
+
+<div class="strategy-card">
+<strong>问题</strong>：接口联调推迟，技术开发一部的接口文档迟迟未提供。
+<br><br>
+<strong>根因分析</strong>：技术开发一部有自己的版本节奏，接口联调在他们看来不是最紧急的事。
+<br><br>
+<strong>应对策略</strong>：
+<ul>
+  <li><strong>建立联合工作组</strong>：双方各出一名接口人，每日同步联调进展</li>
+  <li><strong>每周同步</strong>：在周例会上公开同步联调状态，制造"公开承诺"的压力</li>
+  <li><strong>问题升级</strong>：如果连续两周未改善，按升级机制向双方领导汇报</li>
+  <li><strong>利益绑定</strong>：强调"联调延期影响的不只是FOCUS项目，也影响贵部门的版本验收"</li>
+</ul>
+</div>
+
+<h3>5.3 场景3：深交所接口变更</h3>
+
+<div class="strategy-card">
+<strong>问题</strong>：深交所通知接口规范变更，需要修改已开发的对接模块。
+<br><br>
+<strong>根因分析</strong>：外部接口方的变更不受你控制，这是典型的外部依赖风险。
+<br><br>
+<strong>应对策略</strong>：
+<ul>
+  <li><strong>提前沟通</strong>：和深交所有定期的技术沟通机制，提前了解接口变更计划</li>
+  <li><strong>留buffer</strong>：在项目计划中为外部接口变更预留缓冲时间（通常1-2周）</li>
+  <li><strong>备选方案</strong>：设计接口适配层，将外部接口变化隔离在适配层内，减少对核心模块的影响</li>
+  <li><strong>书面确认</strong>：所有接口规范变更以正式文档为准，不接受口头通知</li>
+</ul>
+</div>
+
+<!-- ==================== 6. 冲突处理 ==================== -->
+<h2>6. 冲突处理</h2>
+
+<p>跨部门冲突不可避免。关键是选择合适的冲突处理策略。</p>
+
+<h3>6.1 五种冲突处理策略（Thomas-Kilmann模型）</h3>
+
+<table>
+<tr><th>策略</th><th>适用场景</th><th>FOCUS项目举例</th></tr>
+<tr><td><strong>合作</strong>（Collaborating）<br>双赢方案</td><td>双方利益都重要，有时间深入讨论</td><td>与系统运行部协商：既满足项目进度需求，又不违反变更审批流程</td></tr>
+<tr><td><strong>妥协</strong>（Compromising）<br>各让一步</td><td>双方势均力敌，需要快速达成一致</td><td>联调时间：你让出2天buffer，对方提前2天提供接口文档</td></tr>
+<tr><td><strong>回避</strong>（Avoiding）<br>暂时搁置</td><td>问题不紧急，或情绪化时需要冷静</td><td>对方因其他项目压力情绪激动，暂缓讨论，改日再谈</td></tr>
+<tr><td><strong>强制</strong>（Competing）<br>领导拍板</td><td>紧急情况，需要快速决策</td><td>资源冲突严重，请上级领导决定优先级</td></tr>
+<tr><td><strong>适应</strong>（Accommodating）<br>让步对方</td><td>对方更重要，或维护长期关系</td><td>深交所接口规范变更，虽然增加工作量但必须接受</td></tr>
+</table>
+
+<div class="key-point">
+<strong>选择优先级</strong>：合作（双赢）是首选，但需要时间和双方意愿。时间紧迫时用妥协；对方明显更重要时用适应；紧急且僵持不下时用强制（找领导）；情绪化或小事用回避。在国企中，"合作"需要政治智慧——不是简单地各退一步，而是找到双方都能"交差"的方案。
+</div>
+
+<h3>6.2 冲突处理的国企智慧</h3>
+
+<ul>
+  <li><strong>先私下后公开</strong>：有分歧先私下沟通，达成共识后再在会上确认。公开场合争论只会让双方都下不来台</li>
+  <li><strong>找共同上级</strong>：同级协调不了，不要硬撑。找共同上级不是"告状"，而是"请求决策支持"</li>
+  <li><strong>换位思考</strong>：站在对方角度想——"如果我是系统运行部负责人，我会怎么想？"理解对方的约束，才能找到突破口</li>
+  <li><strong>建立长期关系</strong>：冲突是暂时的，关系是长期的。不要为了一次冲突毁掉合作关系</li>
+</ul>
+
+<div class="warning">
+<strong>避免的错误</strong>：(1) 在微信群/邮件群里公开争论——留下"案底"，双方都难看；(2) 跳过对方直接找其领导——这是"越级告状"，会彻底破坏关系；(3) 只顾自己项目进度，不考虑对方的困难——下次对方也不会配合你。
+</div>
+
+<!-- ==================== 7. 课后自检题 ==================== -->
+<h2>7. 课后自检题</h2>
+
+<div class="quiz">
+<details>
+<summary>Q1: FOCUS项目需要系统运行部在X月X日前提供测试环境，但对方表示资源紧张无法保证。作为PM，你应该怎么做？</summary>
+<p>按照"找对人、给面子、建机制、留痕迹"的框架处理：(1) <strong>找对人</strong>：确认谁是资源分配的真正决策者，是否需要升级到对方科室负责人；(2) <strong>给面子</strong>：理解对方的困难，不在公开场合施压；(3) <strong>建机制</strong>：提供替代方案（分批提供、优先提供关键资源），发邮件确认双方达成的共识；(4) <strong>留痕迹</strong>：在项目周报中记录资源依赖和当前状态，让领导知情。如果确实无法解决，按升级机制向双方领导汇报。</p>
+</details>
+</div>
+
+<div class="quiz">
+<details>
+<summary>Q2: 在跨部门协调会上，技术开发一部的负责人公开质疑FOCUS项目的方案，认为会给他们的版本带来风险。你该怎么回应？</summary>
+<p>先理解后回应，不在会上争论：(1) <strong>认可对方的担忧</strong>："您提的这个风险我们确实需要关注"，给对方面子；(2) <strong>会后私下沟通</strong>：详细了解对方的具体顾虑，找到真正的痛点；(3) <strong>用数据说话</strong>：准备技术方案的详细说明，用事实和数据回应质疑；(4) <strong>寻求合作</strong>：邀请对方参与方案评审，让对方从"质疑者"变成"参与者"。</p>
+</details>
+</div>
+
+<div class="quiz">
+<details>
+<summary>Q3: 你发现某个跨部门协调事项，执行层沟通了一周没有进展，应该怎么处理？</summary>
+<p>按问题升级机制处理：(1) 首先确认是否已经和对方的直接负责人沟通（第2步），而不仅仅是执行层之间沟通；(2) 如果执行层+负责人都无法解决，通知对方"如果X日前仍无法解决，我需要向双方领导汇报"；(3) 给对方预留2天缓冲期；(4) 超期后，整理问题背景、已沟通的过程、需要领导决策的事项，向双方分管领导汇报。注意：升级时客观描述问题，不指责对方，聚焦于"需要领导决策"。</p>
+</details>
+</div>
+
+<div class="quiz">
+<details>
+<summary>Q4: 利益相关者分析的核心价值是什么？在FOCUS项目中如何应用？</summary>
+<p>核心价值是<strong>找到各方的利益交汇点</strong>，让配合成为对方的理性选择。在FOCUS项目中的应用：(1) 识别8个相关部门的角色、核心诉求和影响力；(2) 用影响力-利益矩阵确定重点管理对象（系统运行部、技术开发一部）；(3) 针对每个关键部门，找到"对方配合你的理由"——比如系统运行部的核心诉求是"系统稳定不出事"，你可以强调"资源按时到位能减少紧急变更，反而更稳定"。</p>
+</details>
+</div>
+
+<div class="quiz">
+<details>
+<summary>Q5: 国企跨部门协调中，"留痕迹"为什么特别重要？应该留哪些痕迹？</summary>
+<p>国企环境中，"留痕迹"是自我保护和推动工作的重要手段：(1) <strong>保护自己</strong>：没有书面记录的决策可能被否认，没有邮件确认的承诺可能被遗忘；(2) <strong>推动工作</strong>：书面记录形成"承诺压力"，对方知道有记录在，会更认真地执行；(3) <strong>为升级提供依据</strong>：如果需要向领导汇报，有完整的沟通过程记录，领导才能快速判断。应该留的痕迹：会议纪要（有Action Item和责任人）、邮件确认（口头承诺书面化）、变更审批记录、项目周报中的依赖跟踪。</p>
+</details>
+</div>
+
+<!-- ==================== 导航 ==================== -->
+<nav>
+  <a href="0010-upward-management.html">上一课：向上管理</a>
+  <a href="index.html">课程索引</a>
+  <a href="0012-control-delegation-balance.html">下一课：管控与授权的平衡</a>
+</nav>
+
+<div class="source">
+  <strong>知识来源</strong>：《横向领导力》（Roger Fisher）、《关键对话》（Kerry Patterson）、国企跨部门协作实践
+</div>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>第六课：代码维护 Loop 实战</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #333; }
+h1 { border-bottom: 2px solid #2563eb; padding-bottom: 10px; color: #1e40af; }
+h2 { color: #1e40af; margin-top: 30px; }
+h3 { color: #374151; }
+.code-block { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.9em; }
+.key-point { background: #dbeafe; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.warning { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.danger { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+th { background: #f8fafc; }
+.flow-diagram { background: #f8fafc; border: 2px solid #e5e7eb; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; font-family: monospace; }
+.nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; }
+.nav a { color: #2563eb; text-decoration: none; }
+.quiz { background: #f0fdf4; border: 2px solid #22c55e; padding: 16px; border-radius: 8px; margin: 20px 0; }
+.quiz summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>第六课：代码维护 Loop 实战</h1>
+<p><strong>学习目标</strong>：用 Claude Code 的 /goal 命令设计一条代码维护 loop，从 CI 失败到自动创建 PR。</p>
+
+<h2>1. Claude Code 原生支持的 Loop 能力</h2>
+
+<p>Claude Code 天然支持 loop engineering 的核心特性：</p>
+
+<table>
+<tr><th>能力</th><th>命令/机制</th><th>说明</th></tr>
+<tr><td>目标设定</td><td><code>/goal</code></td><td>设定完成条件，agent 自主运行直到达成</td></tr>
+<tr><td>持久知识</td><td><code>CLAUDE.md</code></td><td>每个 session 自动读取的项目规范</td></tr>
+<tr><td>上下文重置</td><td>新 session</td><td>避免上下文溢出，类似 Ralph Loop</td></tr>
+<tr><td>工具集成</td><td>Bash / Git / 文件系统</td><td>直接操作代码仓库</td></tr>
+</table>
+
+<div class="key-point">
+<strong>Boris Cherny 的工作方式</strong>：他运行多个 Claude Code 实例并行工作，每个实例用 /goal 设定目标，CLAUDE.md 提供项目规范。这就是生产级 loop engineering。
+</div>
+
+<h2>2. 代码维护 Loop 完整流程</h2>
+
+<div class="flow-diagram">
+┌────────────────────────────────────────────────────────────────┐
+│                   代码维护 Loop（Inner/Outer）                   │
+│                                                                │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  Outer Loop（你 + Hermes）                                │  │
+│  │  监控 CI → 发现失败 → 判断是否值得自动修 → 触发 Inner     │  │
+│  └─────────────────────────┬────────────────────────────────┘  │
+│                            │                                   │
+│                            ▼                                   │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  Inner Loop（Claude Code /goal）                          │  │
+│  │  读 CLAUDE.md → 定位问题 → 修复 → 跑测试 → 失败重试       │  │
+│  │  → 测试通过 → 创建 PR                                     │  │
+│  └──────────────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────────────┘
+</div>
+
+<h2>3. CLAUDE.md 中需要补充的 Loop 知识</h2>
+
+<p>你已有 CLAUDE.md，但需要补充 loop 运行所需的规范：</p>
+
+<div class="code-block">
+<pre>
+# CLAUDE.md 补充内容
+
+## 代码修复 Loop 规范
+- 修复范围：只改导致测试失败的代码，不重构
+- 测试命令：pytest -x --tb=short（第一个失败就停）
+- 类型检查：mypy --strict（如果项目用类型注解）
+- 提交格式：fix: &lt;简述修复内容&gt;
+- PR 描述模板：
+  - 问题：什么测试失败了
+  - 原因：根因是什么
+  - 修复：改了什么
+  - 验证：测试现在通过了
+
+## 禁止事项
+- 不修改测试来"通过"测试（除非测试本身有 bug）
+- 不引入新依赖来修 bug
+- 不重构相邻代码
+</pre>
+</div>
+
+<h2>4. 实现：Hermes 驱动的 CI Loop</h2>
+
+<p>用 Hermes cronjob 监控 CI，失败时触发 Claude Code：</p>
+
+<div class="code-block">
+<pre>
+# Hermes cronjob 配置概念
+trigger: "每 30 分钟检查 CI 状态"
+steps:
+  1. gh run list --limit 1  # 检查最新 CI
+  2. if status == "failure":
+     a. gh run view &lt;run_id&gt; --log-failed  # 获取失败日志
+     b. 判断：是测试失败还是环境问题？
+        - 环境问题 → 通知，不自动修
+        - 测试失败 → 触发 Claude Code
+     c. claude /goal "修复以下测试失败：
+        [粘贴失败日志]
+        跑 pytest 确认修复，创建 PR"
+  3. 检查 PR 状态
+     - CI 通过 → 完成
+     - CI 失败 → 最多重试 1 次
+     - 仍失败 → 通知人工
+</pre>
+</div>
+
+<h2>5. 护栏配置</h2>
+
+<table>
+<tr><th>护栏</th><th>值</th><th>理由</th></tr>
+<tr><td>最大迭代</td><td>5 轮</td><td>简单 bug 1-2 轮，复杂 bug 最多 5 轮</td></tr>
+<tr><td>Token 预算</td><td>100K</td><td>代码修复需要较多上下文</td></tr>
+<tr><td>超时</td><td>15 分钟</td><td>包含跑测试的时间</td></tr>
+<tr><td>无进展检测</td><td>连续 2 轮测试结果不变</td><td>说明修的方向不对</td></tr>
+<tr><td>自动修的范围</td><td>仅测试失败</td><td>编译错误、lint 警告不自动修</td></tr>
+</table>
+
+<div class="danger">
+<strong>安全阀</strong>：自动创建的 PR 必须有人 review 才能合并。这是代码 loop 的最后一道防线。
+</div>
+
+<h2>6. 实施路径</h2>
+
+<table>
+<tr><th>阶段</th><th>目标</th><th>怎么做</th></tr>
+<tr><td>Step 1</td><td>手动触发单次修复</td><td>CI 失败时手动用 <code>claude /goal "修复..."</code>，观察效果</td></tr>
+<tr><td>Step 2</td><td>Hermes 监控 + 手动确认</td><td>cronjob 检测 CI 失败，通知你，你确认后触发修复</td></tr>
+<tr><td>Step 3</td><td>全自动</td><td>cronjob 检测→自动触发→自动创建 PR→你只需 review</td></tr>
+</table>
+
+<h2>自检题</h2>
+<div class="quiz">
+<details>
+<summary>Q1: 为什么代码 loop 需要 Inner/Outer 双层而不是单层？</summary>
+<p>单层 loop 会让 Claude Code 直接修复所有 CI 失败，但有些失败不应该自动修（环境问题、第三方服务宕机）。Outer Loop 负责判断"这个失败是否值得自动修"，Inner Loop 负责"怎么修"。</p>
+</details>
+<details>
+<summary>Q2: 自动创建的 PR 为什么必须人工 review？</summary>
+<p>因为 agent 可能修了测试本身而不是修代码（"让测试通过"不等于"修了 bug"），或者引入了副作用。人工 review 是代码 loop 的安全底线。</p>
+</details>
+<details>
+<summary>Q3: CLAUDE.md 中"不修改测试来通过测试"这条规范为什么重要？</summary>
+<p>因为 agent 可能走捷径——直接改测试的期望值让测试通过，而不是修复实际 bug。这条规范约束 agent 的行为空间，确保它修的是代码而不是测试。</p>
+</details>
+</div>
+
+<div class="nav">
+<a href="0005-loop-patterns.html">← 上一课：五种实用 Loop 模式</a>
+<a href="index.html">← 课程索引</a>
+</div>
+
+<p style="margin-top: 40px; color: #6b7280; font-size: 0.85em;">
+  来源：Boris Cherny 的 Claude Code 工作流（引自 Louis-François Bouchard 文章）、Claude Code 官方文档
+</p>
+
+</body>
+</html>

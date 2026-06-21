@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二课 · T+1交收与结算周期</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 20px; line-height: 1.7; }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .meta { color: #6e6e73; font-size: 0.85rem; margin-bottom: 24px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 12px; color: #1d1d1f; }
+  p { margin-bottom: 14px; font-size: 0.95rem; }
+  .key-point { background: #f0f7ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .key-point::before { content: "核心要点"; display: block; font-weight: 700; color: #1a5276; margin-bottom: 4px; }
+  .warning { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .warning::before { content: "⚠️ 注意"; display: block; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+  .success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .success::before { content: "✅ 关键认知"; display: block; font-weight: 700; color: #166534; margin-bottom: 4px; }
+  .flow-diagram { background: #1d1d1f; color: #f5f5f7; padding: 20px; border-radius: 12px; margin: 16px 0; font-family: "SF Mono", "Menlo", monospace; font-size: 0.85rem; line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .quiz { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; margin: 16px 0; }
+  .quiz summary { padding: 14px 18px; cursor: pointer; font-weight: 600; color: #3b82f6; }
+  .quiz .content { padding: 0 18px 14px; font-size: 0.95rem; }
+  .analogy { background: #fdf4ff; border-left: 4px solid #a855f7; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.95rem; }
+  .analogy::before { content: "💡 类比"; display: block; font-weight: 700; color: #6b21a8; margin-bottom: 4px; }
+  nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
+  nav a { color: #3b82f6; text-decoration: none; font-size: 0.9rem; }
+  .footer { margin-top: 32px; font-size: 0.75rem; color: #999; text-align: center; }
+  .oneliner { background: #1d1d1f; color: #f5f5f7; padding: 18px; border-radius: 12px; margin: 24px 0; text-align: center; font-size: 1.05rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  th { background: #f5f5f7; text-align: left; padding: 10px 14px; border-bottom: 2px solid #e5e5e5; }
+  td { padding: 10px 14px; border-bottom: 1px solid #e5e5e5; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>第二课：T+1交收与结算周期</h1>
+<p class="meta">模块A · 证券市场基础架构 · 阅读约12分钟</p>
+
+<h2>为什么不是"即时到账"？</h2>
+
+<p>你用支付宝转账，秒到。为什么买了股票，要等到第二天才真正"到手"？</p>
+
+<p>这不是技术落后，而是<strong>制度设计</strong>。</p>
+
+<div class="key-point">
+  T+1交收 = 交易日（T日）后的第一个工作日完成交收。"T"是Trade（交易）的缩写。
+</div>
+
+<h2>T+1的一天：时间线</h2>
+
+<p>假设你在周一（T日）买入100股贵州茅台：</p>
+
+<div class="flow-diagram">
+周一 09:30    你下单买入，交易所撮合成交
+              → 交易所把成交数据发给中国结算
+
+周一 09:30-15:00  交易所持续撮合，产生更多成交
+                  所有成交数据实时发送给中国结算
+
+周一 15:00    收盘。交易所发送当日全部成交数据
+
+周一 15:00-18:00  中国结算进行"日终处理"
+                  ├── 计算每个券商的应收应付（清算）
+                  ├── 检查备付金是否充足
+                  └── 准备交收指令
+
+周一 18:00    交收指令发送给资金划付银行
+
+周二 09:00    资金和证券完成划转（交收完成）
+              → 100股茅台正式登记在你名下
+</div>
+
+<div class="analogy">
+  就像网购：你今天下单付款（T日），卖家明天发货（T+1日）。中间这一天不是"等待"，而是系统在处理清算、核对、划转等一系列操作。
+</div>
+
+<h2>为什么不用T+0？</h2>
+
+<p>很多国家的股票市场曾经用过T+3甚至T+5。中国A股从2001年起实行T+1。</p>
+
+<p>延迟交收的原因：</p>
+
+<table>
+  <tr><th>原因</th><th>解释</th></tr>
+  <tr><td><strong>清算需要时间</strong></td><td>每天上亿笔交易，需要时间核对、轧差、计算净额</td></tr>
+  <tr><td><strong>风控需要时间</strong></td><td>检查备付金是否充足、是否有违约风险</td></tr>
+  <tr><td><strong>系统需要时间</strong></td><td>数据传输、账务处理、登记变更</td></tr>
+  <tr><td><strong>制度需要缓冲</strong></td><td>如果T+0交收，一旦出错没有纠错窗口</td></tr>
+</table>
+
+<div class="warning">
+  T+0交收在技术上并非不可能，但会大幅增加系统复杂度和风险敞口。T+1给了整个体系一个"缓冲期"来确保交收的准确性。
+</div>
+
+<h2>不同业务的交收周期</h2>
+
+<p>不是所有证券都用T+1：</p>
+
+<table>
+  <tr><th>业务类型</th><th>交收周期</th><th>原因</th></tr>
+  <tr><td>A股股票</td><td>T+1</td><td>标准交收周期</td></tr>
+  <tr><td>债券（国债、企业债）</td><td>T+1 或 T+0</td><td>部分品种支持当日交收</td></tr>
+  <tr><td>港股通</td><td>T+2</td><td>涉及跨境结算，流程更复杂</td></tr>
+  <tr><td>期权</td><td>T+1</td><td>与标的股票保持一致</td></tr>
+  <tr><td>ETF申赎</td><td>T+1 或 T+2</td><td>涉及一篮子股票的交收</td></tr>
+</table>
+
+<div class="key-point">
+  港股通为什么是T+2？因为涉及两个市场、两种货币、两套结算系统。中国结算需要和香港中央结算（HKSCC）协调，多出一天是跨境协调的成本。
+</div>
+
+<h2>交收日历：工作日才是"交收日"</h2>
+
+<p>T+1的"1"指的是<strong>工作日</strong>，不是自然日。</p>
+
+<p>举例：</p>
+<ul style="margin: 12px 0 12px 20px; font-size: 0.95rem;">
+  <li>周五买入 → 下周一交收（周末不算）</li>
+  <li>节假日前一天买入 → 节后第一个工作日交收</li>
+</ul>
+
+<div class="analogy">
+  就像银行转账：周五下午转的账，可能下周一才到账——因为周末银行不处理对公业务。
+</div>
+
+<h2>交收失败怎么办？</h2>
+
+<p>如果某券商的备付金不够，交收失败了怎么办？</p>
+
+<ol style="margin: 12px 0 12px 20px; font-size: 0.95rem;">
+  <li><strong>中国结算垫付</strong>：先用自有资金完成交收，保证市场正常运转</li>
+  <li><strong>追缴</strong>：向违约券商追缴资金和罚息</li>
+  <li><strong>处置</strong>：如果券商无力偿还，动用其保证金、备付金，甚至走司法程序</li>
+</ol>
+
+<div class="success">
+  这就是CCP的核心价值：即使某一个参与者违约，整个市场的交收不会中断。中国结算承担了"最后防线"的角色。
+</div>
+
+<h2>一句话总结</h2>
+
+<div class="oneliner">
+  T+1不是技术限制，而是制度设计——给清算、风控、纠错留出时间窗口；不同业务交收周期不同，跨境业务需要更多协调时间。
+</div>
+
+<h2>自检题</h2>
+
+<details class="quiz">
+  <summary>Q1：T+1的"T"代表什么？</summary>
+  <div class="content">T代表Trade（交易日）。T+1 = 交易日后的第一个工作日完成交收。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q2：港股通为什么是T+2而不是T+1？</summary>
+  <div class="content">因为港股通涉及跨境结算——两个市场（内地和香港）、两种货币（人民币和港币）、两套结算系统（CSDC和HKSCC）。多出的一天用于跨境协调和资金换汇。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q3：周五买入的股票，什么时候交收？</summary>
+  <div class="content">下周一。因为T+1的"1"是工作日，周末不计入。</div>
+</details>
+
+<details class="quiz">
+  <summary>Q4：如果券商交收失败，市场会停摆吗？</summary>
+  <div class="content">不会。中国结算作为CCP会先垫付完成交收，然后向违约券商追缴。这就是CCP"最后防线"的作用。</div>
+</details>
+
+<nav>
+  <a href="0001-market-infra-overview.html">← 上一课：市场基础架构全景</a>
+  <a href="0003-clearing-participants-and-system.html">下一课：结算参与人体系 →</a>
+</nav>
+
+<div class="footer">第二课 · T+1交收与结算周期 · 来源：中国结算结算规则、证券登记结算管理办法</div>
+
+</div>
+</body>
+</html>
